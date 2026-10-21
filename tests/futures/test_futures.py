@@ -323,7 +323,8 @@ class T(unittest.TestCase):
         # ETH: every used field VERIFIED except step_size -> still refused
         self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1990.0)["reason"], "fixture_unverified:step_size")
         s.on_mark("BTCUSDT", 60000.0)
-        self.assertTrue(s.open("e2", "BTCUSDT", "LONG", 0.001, 60000.0, 59900.0)["reason"].startswith("fixture_unverified"))
+        # BTC: MMR now VERIFIED (R1b); only step_size remains -> still refused
+        self.assertEqual(s.open("e2", "BTCUSDT", "LONG", 0.001, 60000.0, 59900.0)["reason"], "fixture_unverified:step_size")
 
     def test_12_shipped_fixture_per_field_status(self):
         fx = json.load(open(os.path.join(FUT, "exchange_fixture.json")))
@@ -331,7 +332,7 @@ class T(unittest.TestCase):
         exp = {"BTCUSDT": dict(taker_fee=(0.0005, "VERIFIED"), maker_fee=(0.0002, "VERIFIED"),
                                min_qty=("0.001", "VERIFIED"), tick_size=("0.10", "VERIFIED"),
                                liquidation_fee=(0.0125, "VERIFIED"), min_notional=(50, "VERIFIED"),
-                               step_size=(None, "UNVERIFIED"), maintenance_margin_rate=(None, "UNVERIFIED")),
+                               step_size=(None, "UNVERIFIED"), maintenance_margin_rate=(0.004, "VERIFIED")),
                "ETHUSDT": dict(taker_fee=(0.0005, "VERIFIED"), maker_fee=(0.0002, "VERIFIED"),
                                min_qty=("0.001", "VERIFIED"), tick_size=("0.01", "VERIFIED"),
                                liquidation_fee=(0.0125, "VERIFIED"), min_notional=(20, "VERIFIED"),
@@ -353,6 +354,12 @@ class T(unittest.TestCase):
             fix = json.loads(json.dumps(FIX)); del fix["symbols"]["TESTUSDT"][field]["status"]
             s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
             self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified:" + field)
+
+    def test_12_only_step_size_unverified_in_shipped(self):
+        fx = json.load(open(os.path.join(FUT, "exchange_fixture.json")))
+        for sym, fields in fx["symbols"].items():
+            bad = sorted(k for k, e in fields.items() if e["status"] != "VERIFIED")
+            self.assertEqual(bad, ["step_size"], sym)
 
     def test_12_verified_but_null_value_refuses(self):
         fix = json.loads(json.dumps(FIX)); fix["symbols"]["TESTUSDT"]["step_size"]["value"] = None
