@@ -1,6 +1,6 @@
 """Risk wrapper over virtual_ledger_r3. Bounds are r3's, unchanged; the limit set is checksummed and
 compared with r3's constants at startup (fail closed on any mismatch)."""
-import hashlib, json
+import hashlib, json, os
 from decimal import Decimal as D, ROUND_UP
 from .core import virtual_ledger_r3 as R3
 
@@ -17,6 +17,40 @@ class RiskConfigError(RuntimeError):
     pass
 
 
+FUTURES_CONFIG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "futures", "risk_config.json")
+# Binding Futures bounds (owner-approved 2026-10-22). A config may be STRICTER, never looser.
+FUTURES_BOUNDS = {"max_notional_usd": 25.6, "min_notional_usd": 20, "stop_pct": 1.0, "max_loss_usd": 0.50,
+                  "max_leverage": 1, "max_open_positions": 1}
+
+
+def verify_futures_config(path=FUTURES_CONFIG):
+    """sha-locked futures/risk_config.json must be within FUTURES_BOUNDS. Returns its sha256."""
+    try:
+        raw = open(path, "rb").read()
+        want = open(path + ".sha256").read().split()[0].strip().lower()
+        cfg = json.loads(raw)
+    except (OSError, IndexError, ValueError) as e:
+        raise RiskConfigError("futures risk config unreadable: %s" % e)
+    d = hashlib.sha256(raw).hexdigest()
+    if d != want:
+        raise RiskConfigError("futures risk config sha256 mismatch")
+    b = FUTURES_BOUNDS
+    try:
+        bad = [k for k, ok in (
+            ("max_notional_usd", float(cfg["max_notional_usd"]) <= b["max_notional_usd"] + 1e-12),
+            ("min_notional_usd", float(cfg["min_notional_usd"]) >= b["min_notional_usd"] - 1e-12),
+            ("min_le_max_notional", float(cfg["min_notional_usd"]) <= float(cfg["max_notional_usd"])),
+            ("stop_min_pct", float(cfg["stop_min_pct"]) == b["stop_pct"]),
+            ("stop_max_pct", float(cfg["stop_max_pct"]) == b["stop_pct"]),
+            ("max_loss_usd", 0 < float(cfg["max_loss_usd"]) <= b["max_loss_usd"] + 1e-12),
+            ("max_leverage", float(cfg["max_leverage"]) == b["max_leverage"])) if not ok]
+    except (KeyError, TypeError, ValueError) as e:
+        raise RiskConfigError("futures risk config missing/invalid key: %s" % e)
+    if bad:
+        raise RiskConfigError("futures risk config outside bounds: %s" % ", ".join(bad))
+    return d
+
+
 def limits_digest(limits):
     return hashlib.sha256(json.dumps(limits, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -29,8 +63,13 @@ def r3_limits():
             "sizing_slippage": str(R3.SIZING_SLIPPAGE)}
 
 
-def verify_risk_config(limits=None):
+def verify_risk_config(limits=None, futures_config=FUTURES_CONFIG):
+    """Binding check = Futures limits (verify_futures_config). The r3 limit-set digest / constant comparison is kept
+    as an integrity check of the byte-locked core copy (r3 constants are not the binding trading limits)."""
+    verify_futures_config(futures_config)
     limits = RISK_LIMITS if limits is None else limits
+    if limits.get("max_open_positions") != FUTURES_BOUNDS["max_open_positions"]:
+        raise RiskConfigError("max_open_positions must be 1 (single ETH position)")
     d = limits_digest(limits)
     if d != RISK_LIMITS_SHA256:
         raise RiskConfigError("risk config checksum mismatch %s != %s" % (d, RISK_LIMITS_SHA256))

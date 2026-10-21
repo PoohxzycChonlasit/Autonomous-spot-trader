@@ -61,3 +61,8 @@ OK
 ```
 
 Not tested: Windows 11, Python 3.12 (UNKNOWN until run there).
+
+## G-07 runtime notes (2026-10-22)
+- Suite: `python3 -W ignore -m unittest discover -s tests -t .` -> 162 tests OK (box, Python 3.13.5).
+- Scenario 6b (`test_06b_stream_gap_real_2022_09_06`): real id structure and empty bars from 2022-09-06; prices synthetic.
+- Commit b6041f9 alone fails the runtime tests (runtime.py added in 715246d); history intentionally not rewritten.

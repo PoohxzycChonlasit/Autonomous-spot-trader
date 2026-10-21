@@ -79,3 +79,8 @@ Supersedes the R1c feasibility note. Feasible range: notional $20-25.6 (25.6*1.9
 stop up to ~1.55% at notional 20 (1.54% -> 0.498 ok; 1.55% -> exactly 0.50, accepted by <= rule; 1.56% -> 0.502 reject).
 max_notional_usd 27 is unreachable under the cap (27*1.95% = 0.5265). BTC infeasible: 50*0.95% = 0.475 add-on alone,
 + >=1.0% stop = 0.975 > 0.50, and 50 > max_notional_usd 27.
+
+## Owner-approved limits (2026-10-22): max_notional_usd 27 -> 25.6, stop_max_pct 1.7 -> 1.0
+Shipped bounds now notional $20-25.6, stop exactly 1.0% (stop_min_pct = stop_max_pct = 1.0). Worst case at the edge:
+25.6*1.95% = 0.4992 <= $0.50. Bound check now rejects 25.61 and 1.01% before the cap. Lines above that cite 27 / 1.7%
+describe the earlier R1c/directive state. Cap $0.50, stress 0.40, gap 0.5, funding 0.05, leverage 1 unchanged.
