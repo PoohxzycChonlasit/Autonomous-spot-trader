@@ -1,0 +1,69 @@
+# paperbot — M-PAPER-001 paper-only vertical slice (task T-045)
+
+ENGINEERING TEST ONLY. No strategy exists. Nothing here is strategy or performance evidence.
+Modes: REPLAY and PAPER only. TESTNET raises (not implemented); LIVE has no code path. No network code,
+no keys, no signed requests, no exchange endpoints (enforced by `tests/test_live_unreachable.py`).
+Runtime: Python stdlib + sqlite3. Target 3.12; tested only on 3.13.5 (box). Windows/3.12 is still UNKNOWN.
+Data: synthetic (seeded) or a user CSV (`ts,open,high,low,close,volume`). No Binance data is pulled.
+
+## Pipeline
+bar -> `validate` (fail closed: stale > 2x interval, future/incomplete bar, duplicate ts, out-of-order,
+missing bar, bad OHLC, misaligned -> persisted halt) -> `signal_test.NotAStrategySignal` (label
+NOT_A_STRATEGY, REPLAY/PAPER only; strategy trading is OFF by default) -> `risk.approve` (r3 bounds unchanged:
+notional 20 to 27.00 cap constant, stop 1.0-1.7%, 1 position, aggregate 0.66, net per-position loss 0.50 ->
+halt, qty rounded down, sizing fees 0.60% + 0.2% slippage ASSUMED; limit set sha256-checksummed and compared
+with r3 constants at startup) -> `lifecycle_v4.OrderManager` (deterministic cid, per-intent lock) on
+`SimExchange` -> `virtual_ledger_r3` -> SQLite log (`decisions`, `intents`, `fills`, `halts`, `anomalies`,
+`perf`, `meta`) -> restart recovery (journal reconcile; an unresolved order -> UNKNOWN_HOLD + halt).
+
+- Timing: a signal on bar t's close executes at bar t+1's open; stops are checked intrabar.
+- Intent dedupe on `intent_id` (SQLite PRIMARY KEY), because the venue accepts a reused cid after a fill (T-044).
+- Anomaly `SELL_WORSE_THAN_STOP_PLUS_SLIPPAGE` when a sell fill < stop x (1 - 0.2%) (audit 159).
+- Clock is injected (`clock.ManualClock`). REPLAY sets it to each bar's close.
+- Halts are cleared only with a matching, unused, newer Risk approval (v3/v4 provenance). Ledger RISK_BREACH halts cannot be cleared.
+
+## Layout
+`paperbot/core/` holds byte copies, hash-checked: lifecycle_v3.py (T-040, d8c143d3...), lifecycle_v4.py
+(T-041, df1cab8b...), virtual_ledger_r3.py (T-043, 4e7ad168...). Importing `paperbot` bans
+`virtual_ledger` (r1), `virtual_ledger_r2` and futures research modules.
+Other modules: config, clock, data, validate, signal_test, strategy, risk, sim_broker, journal, engine, perf, main.
+
+## Run
+    python3 -m unittest discover -s tests -t . -v
+    python3 -m paperbot --mode REPLAY --db run.sqlite --state-dir run/ --synthetic-seed 7 --bars 500 --signal NOT_A_STRATEGY
+
+## Tests: pre-registered (report §4) vs additions
+| # | Pre-registered test | Implemented as |
+|---|---|---|
+| 1 | 63 existing T-040/T-041/T-043 tests on copied core | `test_legacy_suites.test_63_legacy_tests_pass_on_copied_core` (+ `test_hashes.*`) |
+| 2 | filled, then same intent resubmitted: no send | `test_engine.test_filled_then_same_intent_resubmit_no_send` |
+| 3 | multi-exit cumulative loss halt | `test_engine.test_multi_exit_cumulative_loss` |
+| 4 | sell worse than stop+slip logs anomaly | `test_engine.test_sell_worse_than_stop_plus_slip_logs_anomaly` |
+| 5 | stale data fail-closed; gap/bad OHLC rejected | `test_data_validation.test_stale_data_fail_closed`, `test_gap_or_bad_ohlc_rejected` |
+| 6 | crash recovery | `test_engine.test_crash_recovery` |
+| 7 | NOT_A_STRATEGY mode guard, no PnL claims | `test_signal_strategy.test_not_a_strategy_mode_guard` |
+| 8 | risk limits | `test_risk.test_risk_limits` |
+| 9 | no network | `test_replay.test_no_network` |
+| 10 | baselines pre-registered | `test_replay.test_baselines_preregistered` |
+| 11 | banned imports | `test_banned_imports.*` |
+| 12 | deterministic DB hash | `test_replay.test_deterministic_db_hash` |
+
+Additions (requested by Risk, the Validator and the parent; not pre-registered):
+`test_engine.test_unauthorized_halt_clear_fails`, `test_risk.test_risk_config_checksum_fail_closed`,
+`test_live_unreachable.test_live_unreachable`, `test_live_unreachable.test_no_wall_clock_in_core`,
+`test_replay.test_no_lookahead`, data ordering checks (`test_data_validation.test_duplicate_timestamp`,
+`test_out_of_order`, `test_future_incomplete_bar`, `test_misaligned`, `test_clean_series_ok`,
+`test_synthetic_deterministic`, `test_engine.test_engine_fails_closed_on_bad_data`), timestamp-recorded
+determinism (inside #12), `test_replay.test_multi_seed_random_entry_baseline` (1000 seeds),
+`test_replay.test_unattended_full_replay`, `test_replay.test_cli_replay_subprocess`,
+`test_engine.test_restart_mid_replay_matches_single_run`, `test_engine.test_modes_refused`, and
+#16 `test_signal_strategy.test_strategy_disabled_by_default`.
+
+## Deviations from the report's design
+- SQLite runs with journal_mode=DELETE, not WAL, so the closed DB file is byte-deterministic (#12).
+- Lifecycle and ledger state stay in the copied modules' own JSON files (orders.json, ledger.json).
+  The SQLite log is the decision/performance record. The copies still call time.time()/uuid for halt and hold
+  metadata in those JSON files (they are unmodified by mandate). No wall-clock value reaches SQLite.
+- #1: T-041's legacy suites import the banned r1/r2 ledgers. The harness copies them from the artifacts dir
+  into a temp dir for that subprocess only. They are never in paperbot/ and stay banned there.
+- `Engine._halt` calls v4's private `OrderManager._halt` so that halts persist with v4's approval provenance.
