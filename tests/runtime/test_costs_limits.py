@@ -257,3 +257,54 @@ class TestOvernightGap(Base):
         for k in range(1, 12):
             self.feed(rt, b(T0 + 7 * H + 50 * M + k * M, 2000.0))
         self.assertEqual([p.get("mark_source") for _, _, p in rt.j.events("FUNDING")], ["bar_close"])
+
+
+class TestStaleMarkFlat(Base):
+    """Session-flat with NO bars (silence past 23:55): closed at the last-known mark -> estimated price.
+    Labelled late_flat_stale_mark, excluded from main stats/expectancy, reported separately; run DATA_DEGRADED."""
+
+    def _run(self, stale):
+        rt = self.opened("LONG", start=T0 + 20 * H, runtime_config=assumed_cfg(self.d))
+        rt.signal = lambda bar, r: "EXIT" if bar["open_time"] == T0 + 20 * H + M else None
+        self.feed(rt, b(T0 + 20 * H + M, 2010.0))                      # normal trade: +0.12 - fees
+        rt.signal = lambda bar, r: "LONG" if bar["open_time"] == T0 + 22 * H + 50 * M else None
+        for k in range(170):                                            # 20:02 .. 22:51 continuous
+            self.feed(rt, b(T0 + 20 * H + 2 * M + k * M, 2000.0))
+        if stale:
+            self.clock.set(T0 + 23 * H + 56 * M); rt.on_silence()      # no bars: flat at last mark
+        return rt
+
+    def test_S1_label_and_estimated_price(self):
+        rt = self._run(True)
+        self.assertIsNone(rt.state["position"])
+        c = [p for _, _, p in rt.j.events("FILL") if p["leg"] == "close"][-1]
+        self.assertEqual(c["reason"], "late_flat_stale_mark")
+        self.assertEqual(c.get("exit_source"), "last_known_mark"); self.assertIs(c.get("price_estimated"), True)
+        m = rt.j.events("TRADE_METRICS")[-1][2]
+        self.assertIs(m.get("price_estimated"), True); self.assertEqual(m.get("exit_source"), "last_known_mark")
+
+    def test_S2_excluded_from_main_stats_reported_separately_run_degraded(self):
+        rt = self._run(True)
+        summ = getattr(rt, "summary", None); self.assertIsNotNone(summ, "summary() missing")
+        s = summ()
+        tm = [p for _, _, p in rt.j.events("TRADE_METRICS")]
+        good, bad = tm[0], tm[1]
+        self.assertEqual(s["main"]["trades"], 1)
+        self.assertAlmostEqual(s["main"]["net"], good["trade_net"], 12)
+        self.assertAlmostEqual(s["main"]["expectancy"], good["trade_net"], 12)
+        self.assertEqual(s["stale_mark"]["trades"], 1); self.assertAlmostEqual(s["stale_mark"]["net"], bad["trade_net"], 12)
+        self.assertEqual(s["run_status"], "DATA_DEGRADED")
+        st = [p for _, _, p in rt.j.events("RUN_STATUS")]
+        self.assertEqual(st[-1]["status"], "DATA_DEGRADED"); self.assertEqual(st[-1]["stale_mark_trades"], 1)
+
+    def test_S3_clean_run_ok(self):
+        rt = self._run(False)
+        summ = getattr(rt, "summary", None); self.assertIsNotNone(summ, "summary() missing")
+        s = summ()
+        self.assertEqual((s["run_status"], s["stale_mark"]["trades"], s["main"]["trades"]), ("OK", 0, 1))
+
+    def test_S4_daily_report_separates_stale(self):
+        rt = self._run(True)
+        self.clock.set(T0 + 86400 + M); rt.on_bar(b(T0 + 86400, 2000.0))
+        rep = rt.j.events("DAILY_REPORT")[0][2]
+        self.assertEqual(rep.get("stale_mark_trades"), 1); self.assertEqual(rep.get("run_status"), "DATA_DEGRADED")
