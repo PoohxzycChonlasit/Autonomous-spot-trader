@@ -12,6 +12,7 @@ from paperbot.risk import RiskConfigError, verify_risk_config
 from .journal import ChainJournal, apply, atomic_write, canonical, iso_utc
 from .health import StreamHealth, OK, STALE, bar_gap
 from .validation import validate_day
+from .funding_vision import load_vision_funding
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -133,6 +134,15 @@ class Runtime:
         self.mode = require_sim_mode(mode)                                   # G1
         self.risk_cfg = load_locked(risk_config)
         self.strat = load_locked(strategy_config)                            # G2 source
+        self.funding_source = self.cfg.get("funding_source", "assumed_replay")
+        self.funding_table = None
+        if self.funding_source == "actual_vision":
+            try:
+                self.funding_table, self.funding_meta = load_vision_funding(
+                    self.cfg["funding_vision_dir"], self.cfg["funding_vision_sha256sums"],
+                    self.cfg["funding_vision_sha256sums_sha256"], int(self.cfg["funding_vision_end_exclusive"]))
+            except (OSError, ValueError, KeyError) as e:
+                raise RefuseStart("funding data (actual_vision) failed verification: %s" % e)
         if float(self.risk_cfg.get("max_leverage", 0)) != 1.0:               # G9
             raise RefuseStart("max_leverage must be 1 (H9)")
         if self.risk_cfg.get("stop_min_pct") != self.risk_cfg.get("stop_max_pct"):
@@ -238,15 +248,18 @@ class Runtime:
         return p["notional"] * (p["stop_pct"] + buffer_pct(self.risk_cfg)) if p else 0.0
 
     # ---------- funding (wallet/G4: paid negative, received positive)
-    def _funding(self, rate, fts, mode):
+    def _funding(self, rate, fts, mode, **extra):
         p = self.state["position"]
         if not p or p["ts"] >= fts:
             return
         mark = self.mark if self.mark is not None else p["entry"]
         notional = p["qty"] * mark
-        amount = -notional * rate * SIDE[p["side"]] if mode == "actual" else -notional * rate
-        self._ev("FUNDING", {"cid": p["cid"], "funding_ts": fts, "rate": rate, "mode": mode, "notional": notional,
-                             "amount": amount, "day": str(fts // 86400)}, event_id="funding:%s:%d" % (p["cid"], fts))
+        signed = mode in ("actual", "actual_vision")
+        amount = -notional * rate * SIDE[p["side"]] if signed else -notional * rate
+        shadow = -notional * float(self.cfg["replay_funding_rate_per_8h"])     # assumed_replay, side by side
+        self._ev("FUNDING", dict(extra, cid=p["cid"], funding_ts=fts, rate=rate, mode=mode, notional=notional,
+                                 amount=amount, shadow_assumed_replay=shadow, day=str(fts // 86400)),
+                 event_id="funding:%s:%d" % (p["cid"], fts))
         self._daily_check(fts // 86400)                                  # attributed to the funding timestamp's UTC day
 
     def on_funding(self, rate, funding_ts=None):
@@ -263,7 +276,15 @@ class Runtime:
             return
         iv = int(self.cfg["funding_interval_s"]); f = (int(p["ts"]) // iv + 1) * iv
         while f <= self.clock.now():
-            self._funding(float(self.cfg["replay_funding_rate_per_8h"]), f, "assumed_replay")
+            if self.funding_table is None:
+                self._funding(float(self.cfg["replay_funding_rate_per_8h"]), f, "assumed_replay")
+            elif f in self.funding_table:
+                self._funding(self.funding_table[f], f, "actual_vision")
+            elif self.cfg.get("funding_fallback") == "stop":
+                self._halt("G5", "funding_data_unavailable", clearable="owner", halt_id="G5:funding:%d" % f)
+            else:                                                        # labelled fallback, never interpolated
+                self._funding(float(self.cfg["replay_funding_rate_per_8h"]), f, "assumed_replay",
+                              fallback=True, fallback_reason="no_vision_data_at_ts")
             f += iv
 
     def closed_gates(self, bar=None, backlog=False, fresh=True):
@@ -309,6 +330,12 @@ class Runtime:
                        "cost_base_020_info": self.state["day_base_info"].get(d, 0.0),
                        "funding": self.state["day_funding"].get(d, 0.0),
                        "funding_modes": self.state["day_funding_modes"].get(d, []),
+                       "funding_booked_mode": self.funding_source,
+                       "funding_actual_vision": self.state["day_funding_vision"].get(d, 0.0) if self.funding_table is not None else None,
+                       "funding_assumed_replay": self.state["day_funding_shadow"].get(d, 0.0),
+                       "realized_net_assumed_replay": self.state["day_net"].get(d, 0.0) - self.state["day_funding"].get(d, 0.0)
+                                                      + self.state["day_funding_shadow"].get(d, 0.0),
+                       "funding_comparison_label": "SIDE_BY_SIDE_NOT_COMPARABLE_AS_EDGE_EVIDENCE",
                        "signal_status": SIGNAL_STATUS, "flags": self.flags,
                        "total_equity_on_mark": self.equity(), "wallet_balance": self.state["wallet"],
                        "hwm": self.state["hwm"], "drawdown_pct": self.dd_pct(), "label": LABEL,

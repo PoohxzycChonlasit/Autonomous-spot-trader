@@ -17,6 +17,14 @@ def b(t, o, l=None, h=None):
     return {"open_time": t, "open": o, "high": max(o, h or o), "low": min(o, l or o), "close": o}
 
 
+def assumed_cfg(root, **upd):
+    """Locked temp copy with funding_source=assumed_replay (hand calcs at the assumed 0.01%/8h rate)."""
+    d = tempfile.mkdtemp(dir=root); p = os.path.join(d, "runtime_config.json")
+    c = json.load(open(RT.RUNTIME_CONFIG)); c.update(funding_source="assumed_replay", **upd); raw = json.dumps(c).encode()
+    open(p, "wb").write(raw); open(p + ".sha256", "w").write(hashlib.sha256(raw).hexdigest())
+    return p
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp(); self.clock = ManualClock(T0)
@@ -85,7 +93,7 @@ class TestCosts(Base):
     def test_C5_assumed_replay_funding_charged_as_paid_both_sides(self):
         for side in ("LONG", "SHORT"):
             self.d = tempfile.mkdtemp(); self.clock = ManualClock(T0)
-            rt = self.opened(side)
+            rt = self.opened(side, runtime_config=assumed_cfg(self.d))
             before = self.day(rt)
             for k in range(1, 11):                                       # crosses 08:00 once
                 self.feed(rt, b(T0 + 7 * H + 50 * M + k * M, 2000.0))
@@ -177,7 +185,7 @@ class TestLateFunding(Base):
     """Bars resume after skipping funding times: each missed 00/08/16 UTC time charged once, on ITS UTC day."""
 
     def _gap(self):
-        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M)           # open day1 15:50, notional 24
+        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M, runtime_config=assumed_cfg(self.d))   # day1 15:50, 24
         self.feed(rt, b(T0 + 86400 + 5 * M, 2000.0))                    # resumes day2 00:06 (gap)
         return rt
 
@@ -204,8 +212,8 @@ class TestLateFunding(Base):
         self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.0024, 12)
 
     def test_LF3_g4_attributed_to_funding_day(self):
-        from tests.runtime.test_runtime import halts_config
-        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M, runtime_config=halts_config(self.d))
+        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M,
+                         runtime_config=assumed_cfg(self.d, daily_loss_halt_enabled=True, dd_controls_enabled=True))
         rt.cfg = dict(rt.cfg, replay_funding_rate_per_8h=0.04)          # in-memory only: 24 x 4% = 0.96 per time
         self.feed(rt, b(T0 + 86400 + 5 * M, 2000.0))
         d1 = str(T0 // 86400)

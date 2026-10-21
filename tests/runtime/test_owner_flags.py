@@ -140,7 +140,7 @@ class TestFlags(Base):
         self.assertTrue(any(h["gate"] == "G12" for h in rt.active_halts().values()))
 
     def test_F6_trade_metrics_and_report_labels(self):
-        rt = self.rt(); t = self.warm(rt, T0 + 7 * H + 40 * M)
+        rt = self.rt(runtime_config=cfg_copy(self.d, funding_source="assumed_replay")); t = self.warm(rt, T0 + 7 * H + 40 * M)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else ("EXIT" if bar["open_time"] == t + 30 * M else None)
         for k in range(31):
             self.feed(rt, b(t + k * M, 2000.0))                          # crosses 08:00 -> assumed funding

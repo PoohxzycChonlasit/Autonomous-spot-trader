@@ -45,7 +45,8 @@ def empty_state():
             "intents": {}, "day_net": {}, "approvals_used": [], "blocked_days": [], "reports": [],
             "risk_mult": 1.0, "fills": 0, "anomalies": 0, "last_open_time": None,
             "day_fees": {}, "day_base_info": {}, "day_funding": {},
-            "day_funding_modes": {}, "consecutive_losses": 0, "last_trade_net": None}
+            "day_funding_modes": {}, "consecutive_losses": 0, "last_trade_net": None,
+            "day_funding_vision": {}, "day_funding_shadow": {}}
 
 
 def apply(state, kind, p):
@@ -79,6 +80,9 @@ def apply(state, kind, p):
         s["wallet"] += a; s["day_net"][day] = s["day_net"].get(day, 0.0) + a
         s["day_funding"][day] = s["day_funding"].get(day, 0.0) + a
         s["day_funding_modes"][day] = sorted(set(s["day_funding_modes"].get(day, [])) | {p["mode"]})
+        s["day_funding_shadow"][day] = s["day_funding_shadow"].get(day, 0.0) + float(p.get("shadow_assumed_replay", a))
+        if p["mode"] == "actual_vision":
+            s["day_funding_vision"][day] = s["day_funding_vision"].get(day, 0.0) + a
         if s["position"] and s["position"]["cid"] == p["cid"]:
             s["position"]["funding"] += a
             s["position"]["funding_modes"] = sorted(set(s["position"]["funding_modes"]) | {p["mode"]})
