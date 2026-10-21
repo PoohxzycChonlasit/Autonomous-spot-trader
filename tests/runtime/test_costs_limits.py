@@ -197,8 +197,9 @@ class TestLateFunding(Base):
         for p in ev:
             self.assertAlmostEqual(p["amount"], -24 * 0.0001, 12)
         self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.0024, 12)
-        self.assertAlmostEqual(rt.state["day_net"][d2], -0.0024, 12)
-        self.assertAlmostEqual(rt.rolling_net(7), -0.048 - 0.0048, 12)
+        # day2: 00:00 funding + late_flat close (gross 0 at 2000, stress fee 0.048) on the resume bar
+        self.assertAlmostEqual(rt.state["day_net"][d2], -0.0024 - 0.048, 12)
+        self.assertAlmostEqual(rt.rolling_net(7), -0.048 - 0.0048 - 0.048, 12)
         rep = [p for _, _, p in rt.j.events("DAILY_REPORT") if p["day"] == d1][0]
         self.assertAlmostEqual(rep["funding"], -0.0024, 12)              # day1 report includes its 16:00 charge
 
@@ -219,7 +220,9 @@ class TestLateFunding(Base):
         d1 = str(T0 // 86400)
         self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.96, 12)
         self.assertIn("G4:" + d1, rt.state["halts"])                    # halt attributed to day1 (expired by now)
-        self.assertNotIn("G4", rt.closed_gates())                       # day2 net -0.96 > -1.00
+        d2 = str(T0 // 86400 + 1)                                       # day2: -0.96 funding - 0.048 late_flat fee
+        self.assertAlmostEqual(rt.state["day_net"][d2], -0.96 - 0.048, 12)
+        self.assertIn("G4:" + d2, rt.state["halts"]); self.assertIn("G4", rt.closed_gates())
 
 
 class TestOvernightGap(Base):

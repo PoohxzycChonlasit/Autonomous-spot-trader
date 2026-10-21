@@ -385,7 +385,7 @@ class Runtime:
         self.prev = bar; self.mark = float(bar["close"])
         self.health.observe_event(now)
         self._assumed_funding()
-        self._manage_position(bar)
+        self._manage_position(bar, prev)
         self._risk_checks()
         lag = now - (bar["open_time"] + self.interval)
         fresh = lag <= self.cfg["max_event_lag_intervals"] * self.interval and not backlog
@@ -431,8 +431,24 @@ class Runtime:
             self._halt("G5", "http_451_terminal_no_retry", clearable="never", halt_id="G5:http451")
 
     # ---------- position management (never gated)
-    def _manage_position(self, bar):
+    def _late_flat_due(self, prev, bar):
+        """A flat-by time lies in (last processed bar close, this bar's open]: skipped by a gap."""
+        if prev is None or prev.get("open_time") is None:
+            return False
+        last_close = prev["open_time"] + self.interval
+        day = last_close // 86400
+        while day * 86400 <= bar["open_time"]:
+            f = day * 86400 + self.flat_by * 60
+            if last_close < f <= bar["open_time"]:
+                return True
+            day += 1
+        return False
+
+    def _manage_position(self, bar, prev=None):
         p = self.state["position"]
+        if p and self._late_flat_due(prev, bar):
+            self._exit(bar["open"], "late_flat")                         # first real price after the gap
+            return
         if p:
             if p["side"] == "LONG":
                 if bar["open"] <= p["stop"]:
