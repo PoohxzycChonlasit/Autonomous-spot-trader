@@ -2,8 +2,10 @@
 
 Formulas: LONG pnl q*(exit-entry), SHORT q*(entry-exit); unrealized at MARK, realized at FILL.
 Funding = q*mark*rate (rate>0: LONG pays, SHORT receives). Fee = taker * fill_qty * fill_price.
-Liquidation = ESTIMATE, isolated one-way: LP = (WB - side*q*EP)/(q*MMR - side*q), WB=q*EP/lev, cumB=0;
-MMR is config `mmr_UNVERIFIED` (not fetched). Day boundary UTC (epoch seconds // 86400).
+Liquidation = ESTIMATE, isolated one-way incl. liquidation fee (LF), maint amount 0:
+  margin left at LP equals q*LP*(MMR+LF):  q*EP/L + side*q*(LP-EP) = q*LP*(MMR+LF)
+  => LP = EP*(1 - side/L) / (1 - side*(MMR+LF));  1x: LONG LP = 0, SHORT LP = 2*EP/(1+MMR+LF).
+MMR and LF are per-symbol fixture fields; every used field must have status VERIFIED to open. Day boundary UTC (epoch seconds // 86400).
 """
 import hashlib, json, math
 from decimal import Decimal
@@ -13,7 +15,9 @@ EPS = 1e-12
 SIDES = {"LONG": 1, "SHORT": -1}
 KNOWN_STATES = {"NEW", "PARTIALLY_FILLED", "FILLED", "CANCELED", "EXPIRED", "REJECTED"}
 REQUIRED_CFG = ("max_leverage", "max_loss_usd", "stress_rt_pct", "gap_allowance_pct", "funding_allowance_pct",
-                "stale_after_s", "max_hold_s", "mmr_UNVERIFIED", "allowed_regime")
+                "stale_after_s", "max_hold_s", "allowed_regime")
+USED_FIELDS = ("min_notional", "step_size", "min_qty", "tick_size", "taker_fee", "liquidation_fee",
+               "maintenance_margin_rate")
 
 
 def _no(reason, **kw):
@@ -36,6 +40,7 @@ class FuturesSim:
         self.closed = st.get("closed", [])
         self.last_loss_notional = st.get("last_loss_notional")
         self.cum = st.get("cum", {"gross": 0.0, "fees": 0.0, "funding": 0.0})
+        self.active_profile = st.get("profile", "default")
 
     # ---- config / halts
     def _load_cfg(self, path):
@@ -67,7 +72,8 @@ class FuturesSim:
 
     def _save(self):
         self.j.save(dict(position=self.position, closed=self.closed,
-                         last_loss_notional=self.last_loss_notional, cum=self.cum))
+                         last_loss_notional=self.last_loss_notional, cum=self.cum,
+                         profile=self.active_profile))
 
     # ---- inputs
     def on_mark(self, symbol, mark):
@@ -97,11 +103,54 @@ class FuturesSim:
             self._halt("stale_data"); return None
         return m[0]
 
+    # ---- fixture / profiles
+    def _spec(self, symbol):
+        """Return (values, None) if every used field is VERIFIED with a value, else (None, reason)."""
+        fx = self.fix
+        if not fx or not fx.get("source") or not fx.get("timestamp"):
+            return None, "fixture_missing_source"
+        spec = fx.get("symbols", {}).get(symbol)
+        if spec is None:
+            return None, "fixture_missing_symbol"
+        vals = {}
+        for k in USED_FIELDS:
+            e = spec.get(k)
+            if not isinstance(e, dict) or e.get("status") != "VERIFIED":
+                return None, "fixture_unverified:" + k
+            if e.get("value") is None:
+                return None, "fixture_missing_" + k
+            vals[k] = e["value"]
+        return vals, None
+
+    def _stress_pct(self):
+        if self.active_profile == "default":
+            return self.cfg["stress_rt_pct"]
+        return self.cfg["profiles"][self.active_profile]["stress_rt_pct"]
+
+    def enable_profile(self, name):
+        if self.cfg is None or name not in self.cfg.get("profiles", {}):
+            return _no("unknown_profile")
+        syms = (self.fix or {}).get("symbols") or {}
+        if not syms:
+            return _no("fixture_unverified:empty")
+        for sym in sorted(syms):
+            _, why = self._spec(sym)
+            if why:
+                return _no("fixture_unverified:%s:%s" % (sym, why))
+        self.active_profile = name
+        self._save()
+        return dict(ok=True, reason="profile_enabled")
+
     # ---- helpers
-    def liq_price(self, side, entry, leverage=1.0):
-        s, mmr, q = SIDES[side], float(self.cfg["mmr_UNVERIFIED"]), 1.0
-        wb = q * entry / leverage
-        return max(0.0, (wb - s * q * entry) / (q * mmr - s * q))
+    def liq_price(self, symbol, side, entry, leverage=1.0):
+        """ESTIMATE incl. liquidation fee; uses fixture MMR/LF values (status enforced at open)."""
+        spec = ((self.fix or {}).get("symbols") or {}).get(symbol) or {}
+        try:
+            mmr = float(spec["maintenance_margin_rate"]["value"]); lf = float(spec["liquidation_fee"]["value"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        s = SIDES[side]
+        return max(0.0, entry * (1 - s / leverage) / (1 - s * (mmr + lf)))
 
     def unrealized(self):
         p = self.position
@@ -140,22 +189,19 @@ class FuturesSim:
             return _no("leverage_gt_1")
         if stop is None:
             return _no("stop_required")
-        fx = self.fix
-        if not fx or not fx.get("source") or not fx.get("timestamp"):
-            return _no("fixture_missing_source")
-        spec = fx.get("symbols", {}).get(symbol)
-        if spec is None:
-            return _no("fixture_missing_symbol")
-        if spec.get("status") != "VERIFIED":
-            return _no("fixture_unverified")
-        for k in ("min_notional", "lot_step", "taker_fee"):
-            if spec.get(k) is None:
-                return _no("fixture_missing_" + k)
-        step = Decimal(str(spec["lot_step"]))
+        spec, why = self._spec(symbol)
+        if why:
+            return _no(why)
+        step = Decimal(str(spec["step_size"]))
         q = float((Decimal(str(qty)) // step) * step)          # round DOWN, never up
         notional = q * price
+        if q < float(spec["min_qty"]) - EPS:
+            return _no("below_min_qty", qty=q)
         if q <= 0 or notional < float(spec["min_notional"]) - EPS:
             return _no("below_min_notional", qty=q)
+        tick = Decimal(str(spec["tick_size"]))
+        if Decimal(str(price)) % tick != 0 or Decimal(str(stop)) % tick != 0:
+            return _no("off_tick")
         if notional > self.equity + EPS:
             return _no("notional_gt_equity")
         if self.last_loss_notional is not None and notional > self.last_loss_notional + EPS:
@@ -163,10 +209,10 @@ class FuturesSim:
         s = SIDES[side]
         if (stop - price) * s >= 0:
             return _no("stop_wrong_side")
-        lp = self.liq_price(side, price, leverage)
+        lp = self.liq_price(symbol, side, price, leverage)
         if (s == 1 and stop <= lp) or (s == -1 and stop >= lp):
             return _no("liquidation_before_stop", liq=lp)
-        pct = (self.cfg["gap_allowance_pct"] + self.cfg["stress_rt_pct"] + self.cfg["funding_allowance_pct"]) / 100.0
+        pct = (self.cfg["gap_allowance_pct"] + self._stress_pct() + self.cfg["funding_allowance_pct"]) / 100.0
         worst = q * abs(price - stop) + notional * pct
         if worst > self.cfg["max_loss_usd"] + EPS:
             return _no("worst_case_gt_cap", worst_case=worst)
@@ -215,9 +261,11 @@ class FuturesSim:
         p = self.position
         if not p:
             return 0.0
-        mark = self._fresh_mark(p["symbol"])
-        if mark is None:
-            return 0.0
+        m = self.marks.get(p["symbol"])
+        if m is None or self.clock.now() - m[1] > self.cfg["stale_after_s"]:
+            self._halt("funding_stale_data")                   # E7: persisted halt, never a silent 0.0
+            return None
+        mark = m[0]
         amt = -SIDES[p["side"]] * p["qty"] * mark * rate
         p["funding"] += amt; self.cum["funding"] += amt
         self.j.event(self.clock.now(), "funding", amt)

@@ -1,5 +1,5 @@
 {
- "_note": "T-051 risk limits. mmr_UNVERIFIED is an unverified parameter (not fetched). Checksum in risk_config.json.sha256.",
+ "_note": "T-051 risk limits. MMR/liquidation fee now per-symbol fixture fields. Checksum in risk_config.json.sha256. Profile futures_r1 is DISABLED; enabling requires all used fixture fields VERIFIED.",
  "max_leverage": 1,
  "max_loss_usd": 0.5,
  "stress_rt_pct": 0.8,
@@ -7,6 +7,12 @@
  "funding_allowance_pct": 0.05,
  "stale_after_s": 60,
  "max_hold_s": 3600,
- "mmr_UNVERIFIED": 0.004,
- "allowed_regime": "NORMAL"
+ "allowed_regime": "NORMAL",
+ "profiles": {
+  "futures_r1": {
+   "enabled": false,
+   "base_rt_pct": 0.2,
+   "stress_rt_pct": 0.4
+  }
+ }
 }

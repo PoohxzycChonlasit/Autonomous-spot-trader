@@ -38,3 +38,24 @@ position; tests use the test-only SYNTHETIC fixture tests/futures/fixture_synthe
 
 ## Tests (tests/futures/test_futures.py) — 15 groups, hand-calculated expectations in the test bodies.
 Commit A = tests + this doc (expected failing), B = implementation, C = SHA256SUMS.
+
+## Repair round 1 (R1) — supersedes the fixture/liquidation text above where they conflict
+- Fixture is per-field `{value, status}`. Engine uses: min_notional, step_size, min_qty, tick_size, taker_fee,
+  liquidation_fee, maintenance_margin_rate; refuses to open unless every one is exactly VERIFIED with a value.
+  Current labels (Validator, T-052 screenshots): VERIFIED taker 0.05%, maker 0.02%, min_qty 0.001, tick 0.10 BTC /
+  0.01 ETH, liquidation fee 1.25%, min_notional 50/20, ETH MMR tier1 0.40% (maint amount 0). UNVERIFIED: step_size
+  (value unknown, separate from min_qty), BTC MMR. => shipped fixture still refuses to open (step_size).
+- Liquidation ESTIMATE incl. liquidation fee: LP = EP*(1 - side/L)/(1 - side*(MMR+LF)).
+  1x ETH: LONG LP = 0 (100% away); SHORT LP = 2*EP/1.0165 (96.7536% away) -> any stop 1.0-1.7% precedes LP.
+- Cost profile `futures_r1` (DISABLED): base 0.20%, stress 0.40%; worst = q*|EP-stop| + notional*(0.40+0.5+0.05)%.
+  Active/default stays stress 0.80%. enable_profile() refused unless all used fields of all fixture symbols VERIFIED.
+  Hand-calc (0.01 ETH @2120 = 21.2): stop 1.41% -> 21.2*2.36% = 0.50032 reject; on 0.01 tick stop 2149.89 gives exact
+  0.2989+0.2014 = 0.5003 reject; stop 1.40% (2149.68) -> 0.2968+0.2014 = 0.4982 accept.
+- E7: apply_funding with stale/missing mark -> persisted halt `funding_stale_data`, returns None (not 0.0).
+
+## Limitations
+- Stops fill at the observed mark (gap-through), no order book/slippage model beyond stress/gap allowances.
+- Money is float (assertions at 1e-9), not Decimal; step/tick checks use Decimal.
+- Liquidation estimate: includes MMR + liquidation fee, maint amount 0, ignores fees already paid and funding
+  accrued (slightly optimistic), single tier only; at 1x LONG it is 0 by construction.
+- Funding is applied only when called; no 8h schedule. Daily drawdown measured from first in-day equity snapshot.

@@ -1,18 +1,75 @@
 {
- "source": "REPORTED by operator in T-051/T-052 task text; NOT fetched from exchange; awaiting Validator",
- "timestamp": "2026-10-21T18:13:00Z",
+ "source": "Validator review of T-052 screenshots (operator-provided); NOT fetched from exchange. ETH MMR = tier 1, maintenance amount 0.",
+ "timestamp": "2026-10-21T18:24:00Z",
+ "status_legend": "Only VERIFIED fields may be used; engine refuses to open otherwise.",
  "symbols": {
   "BTCUSDT": {
-   "min_notional": 50,
-   "lot_step": null,
-   "taker_fee": 0.0005,
-   "status": "PENDING_VALIDATOR"
+   "taker_fee": {
+    "value": 0.0005,
+    "status": "VERIFIED"
+   },
+   "maker_fee": {
+    "value": 0.0002,
+    "status": "VERIFIED"
+   },
+   "min_qty": {
+    "value": "0.001",
+    "status": "VERIFIED"
+   },
+   "tick_size": {
+    "value": "0.10",
+    "status": "VERIFIED"
+   },
+   "liquidation_fee": {
+    "value": 0.0125,
+    "status": "VERIFIED"
+   },
+   "min_notional": {
+    "value": 50,
+    "status": "VERIFIED"
+   },
+   "step_size": {
+    "value": null,
+    "status": "UNVERIFIED"
+   },
+   "maintenance_margin_rate": {
+    "value": null,
+    "status": "UNVERIFIED"
+   }
   },
   "ETHUSDT": {
-   "min_notional": 20,
-   "lot_step": null,
-   "taker_fee": 0.0005,
-   "status": "PENDING_VALIDATOR"
+   "taker_fee": {
+    "value": 0.0005,
+    "status": "VERIFIED"
+   },
+   "maker_fee": {
+    "value": 0.0002,
+    "status": "VERIFIED"
+   },
+   "min_qty": {
+    "value": "0.001",
+    "status": "VERIFIED"
+   },
+   "tick_size": {
+    "value": "0.01",
+    "status": "VERIFIED"
+   },
+   "liquidation_fee": {
+    "value": 0.0125,
+    "status": "VERIFIED"
+   },
+   "min_notional": {
+    "value": 20,
+    "status": "VERIFIED"
+   },
+   "step_size": {
+    "value": null,
+    "status": "UNVERIFIED"
+   },
+   "maintenance_margin_rate": {
+    "value": 0.004,
+    "status": "VERIFIED"
+   }
   }
  }
 }
