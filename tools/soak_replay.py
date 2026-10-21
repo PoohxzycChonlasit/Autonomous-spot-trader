@@ -100,12 +100,26 @@ def load_bars(zpath, tmpdir, ws, we):
             for b in bars if ws <= b.ts and b.ts + INTERVAL <= we]
 
 
+SOAK_CONFIG = os.path.join(REPO, "tools", "soak_runtime_config.json")
+SOAK_CONFIG_REL = "tools/soak_runtime_config.json"
+
+
+def pinned_sha(rel=SOAK_CONFIG_REL):
+    for line in open(os.path.join(REPO, "SHA256SUMS"), encoding="utf-8"):
+        parts = line.split()
+        if len(parts) == 2 and parts[1] == rel:
+            return parts[0]
+    return None
+
+
 def soak_config(outdir):
-    c = json.load(open(RUNTIME_CONFIG)); c["unknown_order_terminal"] = True
+    """Copy the committed, SHA256SUMS-pinned soak config into the run dir (the copy is what the runtime loads)."""
+    pin, have = pinned_sha(), sha_file(SOAK_CONFIG)
+    if pin is None or have != pin:
+        raise Refused("soak config sha %s != pinned %s (SHA256SUMS)" % (have, pin))
     d = os.path.join(outdir, "config"); os.makedirs(d, exist_ok=True); p = os.path.join(d, "runtime_config_soak.json")
-    raw = json.dumps(c, indent=1, sort_keys=True).encode(); open(p, "wb").write(raw)
-    open(p + ".sha256", "w").write(hashlib.sha256(raw).hexdigest() + "\n")
-    return p
+    shutil.copyfile(SOAK_CONFIG, p); open(p + ".sha256", "w").write(pin + "\n")
+    return p, pin
 
 
 def wjson(p, o):
@@ -137,6 +151,7 @@ def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatt
             raise Refused("window runs into 2026-10")
         os.makedirs(a.state, exist_ok=True)
         bars = load_bars(a.bars, a.state, ws, we)
+        a.cfg_path, a.cfg_pin = soak_config(a.state)
     except Refused as e:
         print("REFUSED: %s" % e, file=sys.stderr)
         return 2
@@ -150,12 +165,13 @@ def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatt
 def _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_fn):
     boot = boot_fn()
     pid = os.getpid(); w0, m0 = wall(), mono()
-    cfgp = soak_config(a.state)
+    cfgp = a.cfg_path
     plan_sha = sha_file(PLAN); man = manifest(extra=(os.path.abspath(a.bars),))
     start = dict(LABELS, plan_sha256=plan_sha, pid=pid, ppid=os.getppid(), boot_id=boot, isatty=tty,
-                 git_head=git_head(), manifest=man, argv=vars(a),
+                 git_head=git_head(), manifest=man, argv={k: v for k, v in vars(a).items() if not k.startswith("cfg_")},
                  wall_start_t=w0, wall_start_utc=iso(w0), wall_start_ict=iso(w0, 7), window_start_utc=iso_utc(ws),
-                 window_end_utc=iso_utc(we), soak_config=cfgp, soak_config_sha256=sha_file(cfgp), cwd=os.getcwd())
+                 window_end_utc=iso_utc(we), soak_config=cfgp, soak_config_sha256=sha_file(cfgp),
+                 soak_config_pinned_sha256=a.cfg_pin, cwd=os.getcwd())
     wjson(os.path.join(a.state, "START.json"), start)
     clock = ManualClock(ws)
     rt = Runtime(os.path.join(a.state, "state"), clock, mode="REPLAY", interval=INTERVAL, engineering_edge_factor=1.0,

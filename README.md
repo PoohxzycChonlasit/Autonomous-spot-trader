@@ -109,7 +109,7 @@ History note: commit b6041f9 on its own fails the runtime tests (runtime.py land
 - `tools/soak_replay.py`: sole wall-clock reader; 1x pacing of a ManualClock; SocketGuard (0 network); refuses start
   without `--confirm-no-heavy-jobs`, if `/workspace/.heavy_jobs.lock` exists, on a tty, non-empty state dir, or data
   >= 2026-10. Writes START.json (pid, boot id, isatty, git HEAD, manifest, plan sha256) / END.json; plan sha also in
-  the journal START `run_meta`. Soak config copy sets `unknown_order_terminal=true` (UNKNOWN/451 => permanent HALTED).
+  the journal START `run_meta`. Soak config is the committed `tools/soak_runtime_config.json` (= runtime_config + `unknown_order_terminal=true`), pinned in SHA256SUMS; runner refuses on drift, START.json records pinned + used sha, verifier FAILs on mismatch.
 - `tools/soak_heartbeat.py`: hash-chained 60 s heartbeat (pid, boot id, UTC+ICT, min equity + ts).
 - `tools/soak_verify.py RUN_DIR`: offline verdict. PASS statement is only "runtime ran replay 24h wall-clock once on
   this machine"; labels ENGINEERING_TEST / UNVALIDATED_SIGNAL, edge factor 1. No 24/7 live-feed claim.

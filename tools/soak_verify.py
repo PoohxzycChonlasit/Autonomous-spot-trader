@@ -128,6 +128,13 @@ def verify(run_dir, min_hours=24.0):
     if halts:
         fail.append("halts: %d" % len(halts))
     fail += check_reconcile(evs)
+    try:
+        from tools.soak_replay import pinned_sha, sha_file
+        used = sha_file(start["soak_config"]); pin = pinned_sha()
+    except (OSError, KeyError) as e:
+        used, pin = "unreadable:%s" % e, None
+    if not (used == start.get("soak_config_pinned_sha256") == start.get("soak_config_sha256") == pin):
+        fail.append("soak config sha used %s != pinned %s (START %s)" % (used, pin, start.get("soak_config_pinned_sha256")))
     chk["live_mode_refused"] = live_mode_refused()
     if not chk["live_mode_refused"]:
         fail.append("LIVE mode not refused")
