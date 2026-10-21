@@ -67,3 +67,16 @@ determinism (inside #12), `test_replay.test_multi_seed_random_entry_baseline` (1
 - #1: T-041's legacy suites import the banned r1/r2 ledgers. The harness copies them from the artifacts dir
   into a temp dir for that subprocess only. They are never in paperbot/ and stay banned there.
 - `Engine._halt` calls v4's private `OrderManager._halt` so that halts persist with v4's approval provenance.
+
+## G-07 runtime (`paperbot/runtime/`, T-058 design v4)
+Standalone event-driven paper/replay runtime, ETHUSDT default (BTC INFEASIBLE, G8). No sessions, no loss-count shutdown:
+MONITOR (marks, stops, journal, heartbeat) always runs; ORDER_PERMISSION = AND of G1-G11 + G8b blocks new entries only.
+- `journal.py`: SQLite hash chain (seq +1, deterministic event_id, prev_hash/hash), state only by fold, atomic snapshot;
+  seq gap / hash break / replay != snapshot -> G5 HALT on start. Halts and approvals live in this chain (no separate store).
+- Locked configs (sha256-checked, mismatch refuses start): `futures/risk_config.json`, `runtime_config.json`
+  (risk_pct 0.5%, daily $1.00, DD 2%/4%, health thresholds), `strategy_T055_v3.json` (G2 01:00-22:55, flat 23:55 UTC).
+- `clear_halt(approval_id)` needs a record in `<state_dir>/approvals.json` (approver, reason, halt_id); writes APPROVAL
+  (approver, ts_utc, reason, halt_id) into the chain. DD-4% halt: owner only. Daily halt: expires at 00:00 UTC only. HTTP 451: terminal.
+- `validation.py` runs on every loaded day: duplicate rows dropped; dup ratio > 1% -> DATA BLOCKED (G3 closed that day).
+- `LiveSource` and LIVE/TESTNET modes raise `ModeRefused`. edge_factor 0 by default -> every entry SKIPs.
+Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants). Time-compressed replay is NOT evidence of 24h uptime.
