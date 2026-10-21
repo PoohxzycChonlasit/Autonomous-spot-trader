@@ -19,7 +19,7 @@ class T(unittest.TestCase):
         return self.m.SoakHeartbeat(self.p, interval_s=60, pid=4242, boot_id="boot-a")
 
     def test_H1_interval_and_fields(self):
-        h = self.hb(); w = 1790546400.0                       # 2026-09-28T00:00:00Z
+        h = self.hb(); w = 1790553600.0                       # 2026-09-28T00:00:00Z
         for k in range(0, 300, 1):
             h.maybe_write(w + k, {"replay_ts": 1, "min_equity": 99.5, "min_equity_ts": 7, "equity": 99.6})
         lines = [json.loads(x) for x in open(self.p)]
@@ -32,7 +32,7 @@ class T(unittest.TestCase):
     def test_H2_chain(self):
         h = self.hb()
         for k in range(4):
-            h.maybe_write(1790546400.0 + 60 * k, {"x": k})
+            h.maybe_write(1790553600.0 + 60 * k, {"x": k})
         lines = open(self.p).read().splitlines()
         self.assertEqual(self.m.verify_chain(lines), (True, "ok"))
         bad = lines[:]; obj = json.loads(bad[2]); obj["x"] = 99; bad[2] = json.dumps(obj)
@@ -41,7 +41,7 @@ class T(unittest.TestCase):
         self.assertEqual(json.loads(lines[1])["prev_sha256"], first["sha256"])
 
     def test_H3_resume_chain_across_reopen_is_same_file(self):
-        h = self.hb(); h.maybe_write(1790546400.0, {}); h2 = self.hb(); h2.maybe_write(1790546460.0, {})
+        h = self.hb(); h.maybe_write(1790553600.0, {}); h2 = self.hb(); h2.maybe_write(1790546460.0, {})
         lines = open(self.p).read().splitlines()
         self.assertEqual(self.m.verify_chain(lines), (True, "ok")); self.assertEqual(json.loads(lines[1])["seq"], 2)
 
