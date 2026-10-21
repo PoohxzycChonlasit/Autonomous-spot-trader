@@ -79,7 +79,8 @@ class TestScenarios(Base):
             hh, mm = int(r[2][11:13]), int(r[2][14:16])
             self.assertTrue(60 <= hh * 60 + mm <= 22 * 60 + 55, r[2])
         self.assertIsNone(rt.state["position"])
-        net = sum((p["gross"] if p["leg"] == "close" else 0) - p["fee"] for p in self.fills(rt))
+        net = sum((p["gross"] if p["leg"] == "close" else 0) - p["fee"] for p in self.fills(rt)) + \
+            sum(p["amount"] for _, _, p in rt.j.events("FUNDING"))
         self.assertAlmostEqual(rt.state["wallet"], 100.0 + net, 9)
         self.assert_chain(rt)
 
@@ -120,17 +121,17 @@ class TestScenarios(Base):
                            + self.fills(rt, "open")[-1]["fee"], -1.0)          # previous trade was still above -1.00
         loss_notional = [p["notional"] for p in self.fills(rt, "open")][10:]
         self.assertTrue(all(n <= min(win_notional) + 1e-9 for n in loss_notional))   # no size escalation
-        self.assertEqual(n_loss, 4)
+        self.assertEqual(n_loss, 3)                                    # 0.33552 each at 0.40% stress RT: 3 -> -1.00656
         self.assertEqual(rt.health.state, OK)
         for _ in range(6):                                                   # remaining signals blocked by G4
             t = self.lose(rt, t)
-        self.assertEqual(len(self.fills(rt, "open")), 14)
+        self.assertEqual(len(self.fills(rt, "open")), 13)
         self.assertTrue(any("G4" in p["closed_gates"] for p in self.decisions(rt, "entry_blocked")))
 
     def test_03b_drawdown_2pct_halves_4pct_halts(self):
         rt = self.rt(); t = self.warm(rt, T0 + 1 * H)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
-        self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1840.0))      # loss 1.92 + fees = 1.988 -> DD 1.988%
+        self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1845.0))      # loss 1.86 + fees 0.048+0.04428 = 1.95228 -> DD 1.952%
         self.assertLess(rt.dd_pct(), 2.0); self.assertEqual(rt.state["risk_mult"], 1.0)
         rt2d = T0 + 86400 + 1 * H; t = self.warm(rt, rt2d)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
@@ -204,6 +205,7 @@ class TestScenarios(Base):
 
     # 6 (real data). ETHUSDT aggTrades 2022-09-06 5m slice: id skip + empty bars 206/207
     def test_06b_stream_gap_real_2022_09_06(self):
+        """Real id structure and empty bars from 2022-09-06; prices synthetic."""
         fx = json.load(open(FIX))
         self.clock.set(fx["bars"][0]["open_time"])
         rt = self.rt(interval=300)
@@ -296,13 +298,13 @@ class TestScenarios(Base):
         for day in range(3):
             t = self.warm(rt, T0 + day * 86400 + 1 * H)
             for _ in range(2):
-                t = self.lose(rt, t)
+                t = self.lose(rt, t, exit_px=1990.0)       # 0.12 + 0.048 + 0.04776 = 0.21576 per loss
         self.assertEqual(len(self.fills(rt, "close")), 6)
-        self.assertTrue(all(p["reason"] == "stop" for p in self.fills(rt, "close")))
+        self.assertTrue(all(p["reason"] == "signal_exit" for p in self.fills(rt, "close")))
         self.assertEqual(rt.active_halts(), {})
         self.assertTrue(all(v > -1.0 for v in rt.state["day_net"].values())); self.assertLess(rt.dd_pct(), 2.0)
         self.assertEqual(rt.state["risk_mult"], 1.0)
-        t = self.lose(rt, t)
+        t = self.lose(rt, t, exit_px=1990.0)
         notionals = [p["notional"] for p in self.fills(rt, "open")]
         self.assertEqual(len(notionals), 7); self.assertEqual(set(notionals), {24.0})
         self.assertEqual(rt.health.state, OK)
@@ -310,9 +312,9 @@ class TestScenarios(Base):
     # 12. daily ES exhausted then restart same UTC day with an open position
     def test_12_daily_es_restart(self):
         rt = self.rt(); t = self.warm(rt, T0 + 1 * H)
-        for _ in range(3):
-            t = self.lose(rt, t)
-        t = self.lose(rt, t, exit_px=1993.0)
+        for _ in range(2):
+            t = self.lose(rt, t)                                      # 2 x 0.33552
+        t = self.lose(rt, t, exit_px=1984.0)                          # 0.287616 -> day net -0.958656
         self.assertGreater(rt.state["day_net"][str(T0 // 86400)], -1.0)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         self.feed(rt, b(t, 2000.0))                                   # entry fee pushes day net <= -1.00
@@ -325,7 +327,7 @@ class TestScenarios(Base):
         self.assertIsNone(rt.state["position"])
         for i in range(3, 10):
             self.feed(rt, b(t + i * M, 2000.0))
-        self.assertEqual(len(self.fills(rt, "open")), 5); self.assertGreater(rt.hb_seq, hb0)
+        self.assertEqual(len(self.fills(rt, "open")), 4); self.assertGreater(rt.hb_seq, hb0)
         self.clock.set(T0 + 86400 - 1); self.assertIn("G4", rt.closed_gates())
         self.clock.set(T0 + 86400); self.assertNotIn("G4", rt.closed_gates())
 

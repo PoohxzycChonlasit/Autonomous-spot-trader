@@ -21,5 +21,8 @@
  "heartbeat_s": 60,
  "unknown_resolve_s": 300,
  "max_query_attempts": 3,
- "dup_block_ratio": 0.01
+ "dup_block_ratio": 0.01,
+ "funding_interval_s": 28800,
+ "replay_funding_rate_per_8h": 0.0001,
+ "_funding_note": "Replay without funding data: 0.01%/8h (Binance USD-M baseline interest rate) x notional at each 00/08/16 UTC funding time crossed while open, charged as PAID for LONG and SHORT (conservative). Actual prints via on_funding() take precedence. Charged cost = futures/risk_config.json stress_rt_pct 0.40% RT; base_rt_cost_pct 0.20% is informational only."
 }

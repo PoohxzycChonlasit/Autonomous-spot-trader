@@ -7,6 +7,8 @@ All limits are read from sha-locked config files; a checksum mismatch refuses st
 import hashlib, json, math, os
 from paperbot.config import require_sim_mode
 from paperbot.core.lifecycle_v4 import NetworkTimeout, client_order_id
+from paperbot.core.virtual_ledger_r3 import AGG_RISK_CAP
+from paperbot.risk import RiskConfigError, verify_risk_config
 from .journal import ChainJournal, apply, atomic_write, canonical, iso_utc
 from .health import StreamHealth, OK, STALE, bar_gap
 from .validation import validate_day
@@ -47,14 +49,33 @@ def minute_of_day(t):
     return (int(t) % 86400) // 60
 
 
-def size_from_equity(equity, mark, symbol, risk_cfg, rt_cfg, edge_factor, risk_mult=1.0):
-    """T-057 v3 sec 1, ordered min, reduce-only. Leverage is not an input (locked max_leverage)."""
+def buffer_pct(risk_cfg):
+    """H3 sizing buffer (fraction): stress RT + gap + funding allowance. SIZING ONLY, never charged in P&L."""
+    return (risk_cfg["stress_rt_pct"] + risk_cfg["gap_allowance_pct"] + risk_cfg["funding_allowance_pct"]) / 100.0
+
+
+def check_order(risk_cfg, notional, stop_pct):
+    """Hard per-order limits, all read from futures/risk_config.json. None = ok, else reject reason."""
+    if notional > float(risk_cfg["max_notional_usd"]) + 1e-9:
+        return "notional_above_cfg_max"
+    if notional < float(risk_cfg["min_notional_usd"]) - 1e-9:
+        return "notional_below_cfg_min"
+    if abs(stop_pct * 100 - risk_cfg["stop_min_pct"]) > 1e-9 or abs(stop_pct * 100 - risk_cfg["stop_max_pct"]) > 1e-9:
+        return "stop_not_fixed"
+    if notional * (stop_pct + buffer_pct(risk_cfg)) > float(risk_cfg["max_loss_usd"]) + 1e-9:
+        return "worst_case_gt_cap"
+    return None
+
+
+def size_from_equity(equity, mark, symbol, risk_cfg, rt_cfg, edge_factor, risk_mult=1.0, open_risk=0.0):
+    """T-057 v3 sec 1, ordered min, reduce-only. Leverage is not an input (locked max_leverage).
+    Limits come only from futures/risk_config.json; aggregate cap is r3's AGG_RISK_CAP."""
     if symbol == "BTCUSDT":
         return {"status": "INFEASIBLE", "reason": "H13: 50 x 1.95% = 0.975 > 0.50"}
     if symbol not in rt_cfg["allowed_symbols"]:
         return {"status": "INFEASIBLE", "reason": "symbol_not_allowed"}
     stop = risk_cfg["stop_max_pct"] / 100.0
-    buf = (risk_cfg["stress_rt_pct"] + risk_cfg["gap_allowance_pct"] + risk_cfg["funding_allowance_pct"]) / 100.0
+    buf = buffer_pct(risk_cfg)
     cap = float(risk_cfg["max_loss_usd"])
     rb = min(rt_cfg["risk_pct"] * equity, cap) * risk_mult
     n = min(rb / (stop + buf), cap / (stop + buf), float(risk_cfg["max_notional_usd"]),
@@ -63,11 +84,17 @@ def size_from_equity(equity, mark, symbol, risk_cfg, rt_cfg, edge_factor, risk_m
     step = rt_cfg["qty_step"]
     qty = math.floor(n5 / (mark * step) + 1e-9) * step
     qty = round(qty, 9); notional = round(qty * mark, 9)
-    out = {"risk_budget": rb, "stop_pct": stop, "qty": qty, "notional": notional, "n_pre_edge": n}
+    worst = notional * (stop + buf)
+    out = {"risk_budget": rb, "stop_pct": stop, "qty": qty, "notional": notional, "n_pre_edge": n, "worst_case": worst}
     if n5 <= 0:
         return dict(out, status="SKIP", reason="edge_factor_0")
     if notional < float(risk_cfg["min_notional_usd"]) - 1e-9:
         return dict(out, status="SKIP", reason="notional_below_min_never_round_up")
+    bad = check_order(risk_cfg, notional, stop)
+    if bad:
+        return dict(out, status="SKIP", reason=bad)
+    if open_risk + worst > float(AGG_RISK_CAP) + 1e-9:
+        return dict(out, status="SKIP", reason="aggregate_risk_gt_%s" % AGG_RISK_CAP)
     return dict(out, status="OK", reason="ok")
 
 
@@ -103,6 +130,12 @@ class Runtime:
         self.strat = load_locked(strategy_config)                            # G2 source
         if float(self.risk_cfg.get("max_leverage", 0)) != 1.0:               # G9
             raise RefuseStart("max_leverage must be 1 (H9)")
+        if self.risk_cfg.get("stop_min_pct") != self.risk_cfg.get("stop_max_pct"):
+            raise RefuseStart("stop must be fixed (H2): stop_min_pct != stop_max_pct")
+        try:
+            self.r3_digest = verify_risk_config()                            # r3 constants incl. AGG_RISK_CAP 0.66
+        except RiskConfigError as e:
+            raise RefuseStart("verify_risk_config failed: %s" % e)
         self.entry_start, self.entry_end = hhmm(self.strat["entry_start_utc"]), hhmm(self.strat["entry_end_utc"])
         self.flat_by = hhmm(self.strat["flat_by_utc"])
         self.clock, self.symbol, self.interval, self.signal = clock, symbol, int(interval), signal
@@ -188,7 +221,45 @@ class Runtime:
         return (h - self.equity()) / h * 100.0 if h else 0.0
 
     def fee(self, qty, price):
+        """Charged cost: stress round trip (risk_config stress_rt_pct 0.40%) / 2 per side. Used in P&L and G4."""
+        return qty * price * self.risk_cfg["stress_rt_pct"] / 2 / 100.0
+
+    def base_cost_info(self, qty, price):
+        """Base round trip 0.20% / 2 per side. INFORMATIONAL ONLY, never charged."""
         return qty * price * self.cfg["base_rt_cost_pct"] / 2 / 100.0
+
+    def open_risk(self):
+        p = self.state["position"]
+        return p["notional"] * (p["stop_pct"] + buffer_pct(self.risk_cfg)) if p else 0.0
+
+    # ---------- funding (wallet/G4: paid negative, received positive)
+    def _funding(self, rate, fts, mode):
+        p = self.state["position"]
+        if not p or p["ts"] >= fts:
+            return
+        mark = self.mark if self.mark is not None else p["entry"]
+        notional = p["qty"] * mark
+        amount = -notional * rate * SIDE[p["side"]] if mode == "actual" else -notional * rate
+        self._ev("FUNDING", {"cid": p["cid"], "funding_ts": fts, "rate": rate, "mode": mode, "notional": notional,
+                             "amount": amount, "day": str(self.today())}, event_id="funding:%s:%d" % (p["cid"], fts))
+        self._daily_check()
+
+    def on_funding(self, rate, funding_ts=None):
+        """Actual funding print (e.g. replayed fundingRate file). rate>0: LONG pays, SHORT receives."""
+        fts = int(funding_ts if funding_ts is not None else self.clock.now())
+        self._funding(float(rate), fts, "actual")
+
+    def _assumed_funding(self):
+        """Replay without funding data: at each 8h funding time (00/08/16 UTC) crossed while open, charge
+        replay_funding_rate_per_8h x notional as PAID regardless of side (conservative). Actual prints win
+        (same event_id, first one recorded)."""
+        p = self.state["position"]
+        if not p:
+            return
+        iv = int(self.cfg["funding_interval_s"]); f = (int(p["ts"]) // iv + 1) * iv
+        while f <= self.clock.now():
+            self._funding(float(self.cfg["replay_funding_rate_per_8h"]), f, "assumed_replay")
+            f += iv
 
     def closed_gates(self, bar=None, backlog=False, fresh=True):
         g, now = [], self.clock.now()
@@ -227,6 +298,9 @@ class Runtime:
             d = str(self.cur_day)
             if d not in self.state["reports"]:
                 rep = {"day": d, "day_start_utc": iso_utc(self.cur_day * 86400), "realized_net": self.state["day_net"].get(d, 0.0),
+                       "fees_stress_040": self.state["day_fees"].get(d, 0.0),
+                       "cost_base_020_info": self.state["day_base_info"].get(d, 0.0),
+                       "funding": self.state["day_funding"].get(d, 0.0),
                        "total_equity_on_mark": self.equity(), "wallet_balance": self.state["wallet"],
                        "hwm": self.state["hwm"], "drawdown_pct": self.dd_pct(), "label": LABEL,
                        "display_tz": "Asia/Bangkok (UTC+7)"}
@@ -273,6 +347,7 @@ class Runtime:
         self._ev("BAR", {"open_time": bar["open_time"], "close": bar["close"]}, event_id="bar:%d" % bar["open_time"])
         self.prev = bar; self.mark = float(bar["close"])
         self.health.observe_event(now)
+        self._assumed_funding()
         self._manage_position(bar)
         self._risk_checks()
         lag = now - (bar["open_time"] + self.interval)
@@ -309,6 +384,7 @@ class Runtime:
             self._ev("DECISION", {"kind": "health", "action": a, "state": self.health.state,
                                   "delay": self.health.delays[-1] if a == "RECONNECT" else None},
                      event_id=self._uid("health"))
+        self._assumed_funding()
         self._manage_flat()
         self._heartbeat()
         return acts
@@ -341,7 +417,8 @@ class Runtime:
         p = self.state["position"]; price = float(price)
         gross = (price - p["entry"]) * p["qty"] * SIDE[p["side"]]
         self._ev("FILL", {"cid": p["cid"], "leg": "close", "side": p["side"], "qty": p["qty"], "price": price,
-                          "gross": gross, "fee": self.fee(p["qty"], price), "day": str(self.today()), "reason": reason},
+                          "gross": gross, "fee": self.fee(p["qty"], price),
+                          "base_cost_info": self.base_cost_info(p["qty"], price), "day": str(self.today()), "reason": reason},
                  event_id="fill:%s:close" % p["cid"])
         self._daily_check()
 
@@ -380,7 +457,7 @@ class Runtime:
             self._ev("DECISION", {"kind": kind, "signal_id": sid, "closed_gates": closed}, event_id="dec:" + sid)
             return
         sz = size_from_equity(self.equity(), self.mark, self.symbol, self.risk_cfg, self.cfg, self.edge,
-                              self.state["risk_mult"])
+                              self.state["risk_mult"], open_risk=self.open_risk())
         if sz["status"] != "OK":
             self._ev("DECISION", {"kind": "skip", "signal_id": sid, "sizing": sz,
                                   "label": "ENGINEERING_TEST" if self.engineering else None}, event_id="dec:" + sid)
@@ -388,7 +465,7 @@ class Runtime:
         price, qty = self.mark, sz["qty"]
         stop = price * (1 - sz["stop_pct"]) if side == "LONG" else price * (1 + sz["stop_pct"])
         cid = client_order_id(sid, self.symbol, side, qty, price)
-        order = {"side": side, "qty": qty, "price": price, "stop": stop, "notional": sz["notional"]}
+        order = {"side": side, "qty": qty, "price": price, "stop": stop, "notional": sz["notional"], "stop_pct": sz["stop_pct"]}
         self._ev("CID_CLAIM", {"cid": cid, "signal_id": sid}, event_id="claim:" + sid)
         self._ev("INTENT", {"cid": cid, "status": "SUBMITTED", "order": order}, event_id="intent:%s:SUBMITTED" % cid)
         try:
@@ -402,6 +479,8 @@ class Runtime:
     def _open_fill(self, cid, order, px):
         self._ev("FILL", {"cid": cid, "leg": "open", "side": order["side"], "qty": order["qty"], "price": px,
                           "stop": order["stop"], "notional": order["notional"], "fee": self.fee(order["qty"], px),
+                          "base_cost_info": self.base_cost_info(order["qty"], px), "ts": self.clock.now(),
+                          "stop_pct": order["stop_pct"],
                           "day": str(self.today()), "label": "ENGINEERING_TEST" if self.engineering else None},
                  event_id="fill:%s:open" % cid)
         self._ev("INTENT", {"cid": cid, "status": "FILLED", "order": order}, event_id="intent:%s:FILLED" % cid)

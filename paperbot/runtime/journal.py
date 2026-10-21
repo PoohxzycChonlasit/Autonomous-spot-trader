@@ -43,7 +43,8 @@ def atomic_write(path, text):
 def empty_state():
     return {"wallet": 0.0, "start": None, "hwm": None, "position": None, "halts": {}, "cids": [],
             "intents": {}, "day_net": {}, "approvals_used": [], "blocked_days": [], "reports": [],
-            "risk_mult": 1.0, "fills": 0, "anomalies": 0, "last_open_time": None}
+            "risk_mult": 1.0, "fills": 0, "anomalies": 0, "last_open_time": None,
+            "day_fees": {}, "day_base_info": {}, "day_funding": {}}
 
 
 def apply(state, kind, p):
@@ -60,11 +61,17 @@ def apply(state, kind, p):
         day = str(p["day"]); fee = float(p["fee"])
         if p["leg"] == "open":
             s["position"] = {"cid": p["cid"], "side": p["side"], "qty": p["qty"], "entry": p["price"],
-                             "stop": p["stop"], "notional": p["notional"]}
+                             "stop": p["stop"], "notional": p["notional"], "ts": p["ts"], "stop_pct": p["stop_pct"]}
             net = -fee
         else:
             net = float(p["gross"]) - fee; s["position"] = None
         s["wallet"] += net; s["day_net"][day] = s["day_net"].get(day, 0.0) + net; s["fills"] += 1
+        s["day_fees"][day] = s["day_fees"].get(day, 0.0) + fee
+        s["day_base_info"][day] = s["day_base_info"].get(day, 0.0) + float(p.get("base_cost_info", 0.0))
+    elif kind == "FUNDING":
+        day = str(p["day"]); a = float(p["amount"])
+        s["wallet"] += a; s["day_net"][day] = s["day_net"].get(day, 0.0) + a
+        s["day_funding"][day] = s["day_funding"].get(day, 0.0) + a
     elif kind == "HWM_UPDATE":
         s["hwm"] = float(p["hwm"])
     elif kind == "RISK_MULT":
