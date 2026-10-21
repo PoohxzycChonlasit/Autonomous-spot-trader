@@ -64,3 +64,59 @@ class TestMinEquity(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestUnknownTerminal(Base):
+    """Piece 4: soak-only locked key unknown_order_terminal (tighten only). Runtime(soak=True) requires it true."""
+
+    def mk(self, soak=False, **cfg):
+        kw = {"engineering_edge_factor": 1.0, "broker": PaperBroker(fault=lambda cid: "timeout")}
+        if cfg:
+            kw["runtime_config"] = cfg_copy(self.d, **cfg)
+        if soak:
+            kw["soak"] = True
+        return Runtime(os.path.join(self.d, "s%d" % len(os.listdir(self.d))), self.clock, **kw)
+
+    def test_U0_shipped_default_false(self):
+        self.assertIs(json.load(open(RUNTIME_CONFIG)).get("unknown_order_terminal"), False)
+
+    def test_U1_unknown_is_immediate_permanent_halt(self):
+        try:
+            rt = self.mk(soak=True, unknown_order_terminal=True)
+        except TypeError:
+            self.fail("Runtime has no soak mode")
+        t = self.warm(rt, T0 + H); rt.signal = lambda bar, r: "LONG"
+        self.feed(rt, b(t, 2000.0))
+        h = [x for x in rt.active_halts().values() if x["gate"] == "G11"]
+        self.assertEqual([x["clearable"] for x in h], ["never"])
+        self.assertEqual(rt.state["run_status"], "HALTED")
+        rt.broker.resolve(rt.state["cids"][0], "FILLED")
+        for i in range(1, 4):
+            self.feed(rt, b(t + i * M, 2000.0))
+        self.assertEqual(sum(rt.broker.submits.values()), 1); self.assertIsNone(rt.state["position"])   # no retry
+        self.assertEqual(rt.state["run_status"], "HALTED")
+
+    def test_U2_http451_marks_halted(self):
+        rt = self.mk(); rt.on_http_status(451)
+        self.assertEqual(rt.state["run_status"], "HALTED")
+
+    def test_U3_halted_is_terminal_over_data_degraded(self):
+        rt = self.mk(); rt.on_http_status(451)
+        rt._ev("RUN_STATUS", {"status": "DATA_DEGRADED", "stale_mark_trades": 1}, event_id="x")
+        self.assertEqual(rt.state["run_status"], "HALTED")
+
+    def test_U4_soak_with_loosened_key_refuses_start(self):
+        from paperbot.runtime.runtime import RefuseStart
+        for val in (False, 0, "true", None):
+            with self.assertRaises((RefuseStart, TypeError), msg=val) as c:
+                self.mk(soak=True, unknown_order_terminal=val)
+            self.assertIsInstance(c.exception, RefuseStart, val)
+
+    def test_U5_other_modes_unaffected(self):
+        rt = self.mk()                                                  # shipped config, not soak
+        t = self.warm(rt, T0 + H); rt.signal = lambda bar, r: "LONG"
+        self.feed(rt, b(t, 2000.0))
+        self.assertIn("G11", rt.closed_gates()); self.assertEqual(rt.active_halts(), {})
+        self.assertEqual(rt.state["run_status"], "OK")
+        rt.broker.resolve(rt.state["cids"][0], "FILLED"); self.feed(rt, b(t + M, 2000.0))
+        self.assertIsNotNone(rt.state["position"]); self.assertNotIn("G11", rt.closed_gates())
