@@ -92,7 +92,10 @@ MONITOR (marks, stops, journal, heartbeat) always runs; ORDER_PERMISSION = AND o
   labelled SIDE_BY_SIDE_NOT_COMPARABLE_AS_EDGE_EVIDENCE.
 - Gaps: missed funding times are charged once on their own UTC day; charged at the pre-gap mark they carry
   `mark_source=last_known`. If a gap skipped 23:55 UTC with a position open, the first bar after it closes the position
-  at that bar's open plus stress cost (`late_flat`). Silence alone (no bar) still flattens at the last mark (`session_flat_*`).
+  at that bar's open plus stress cost (`late_flat`). Silence alone (no bar) past 23:55 flattens at the last-known mark:
+  reason `late_flat_stale_mark`, `exit_source=last_known_mark`, `price_estimated=true`. Such trades are excluded from
+  main stats/expectancy in `Runtime.summary()` (reported separately: count, P&L) and set run status `DATA_DEGRADED`
+  (journal `RUN_STATUS`, summary, daily report `stale_mark_trades` / `stale_mark_net` / `run_status`).
 - Limits: one source of truth `futures/risk_config.json` (notional, fixed stop min==max, $0.50 cap, buffer, leverage);
   start also requires `paperbot.risk.verify_risk_config()`; aggregate risk uses r3 `AGG_RISK_CAP` (0.66).
 Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants), `tests/runtime/test_costs_limits.py`.
