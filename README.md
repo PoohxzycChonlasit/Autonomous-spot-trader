@@ -104,3 +104,12 @@ Owner decision 2026-10-22: G4/G6 and the $90 ruin floor (G12) disabled by locked
 confirmed by the owner 04:30 ICT; sizing stops entries at ~$78 equity, worst case ~$22-23, gaps can exceed); see
 `docs/ADDENDUM_owner_decision_2026-10-22.md`. Per-trade `TRADE_METRICS` carry the counterfactual fields.
 History note: commit b6041f9 on its own fails the runtime tests (runtime.py lands in 715246d); history not rewritten. Time-compressed replay is NOT evidence of 24h uptime.
+
+## Soak tooling (REPLAY only, not launched)
+- `tools/soak_replay.py`: sole wall-clock reader; 1x pacing of a ManualClock; SocketGuard (0 network); refuses start
+  without `--confirm-no-heavy-jobs`, if `/workspace/.heavy_jobs.lock` exists, on a tty, non-empty state dir, or data
+  >= 2026-10. Writes START.json (pid, boot id, isatty, git HEAD, manifest, plan sha256) / END.json; plan sha also in
+  the journal START `run_meta`. Soak config copy sets `unknown_order_terminal=true` (UNKNOWN/451 => permanent HALTED).
+- `tools/soak_heartbeat.py`: hash-chained 60 s heartbeat (pid, boot id, UTC+ICT, min equity + ts).
+- `tools/soak_verify.py RUN_DIR`: offline verdict. PASS statement is only "runtime ran replay 24h wall-clock once on
+  this machine"; labels ENGINEERING_TEST / UNVALIDATED_SIGNAL, edge factor 1. No 24/7 live-feed claim.
