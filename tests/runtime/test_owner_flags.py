@@ -128,6 +128,11 @@ class TestFlags(Base):
         self.assertNotIn("G12", rt.closed_gates())
         self.assertEqual(len(self.ev(rt, "DECISION", "ruin_floor_disabled_would_halt")), 1)
         self.assertTrue(self.ev(rt, "TRADE_METRICS")[-1]["ruin_would_halt"])
+        self.assertEqual(rt.active_halts(), {}); self.assertEqual(rt.state["halts"], {})        # flag=false: no halt
+        cf = self.ev(rt, "DECISION", "ruin_floor_disabled_would_halt")[0]
+        self.assertLess(cf["equity"], 90.0)
+        m = self.ev(rt, "TRADE_METRICS")[-1]
+        self.assertEqual(m["flags"]["ruin_floor_enabled"], False); self.assertLess(m["equity"], 90.0)
         self.d2 = tempfile.mkdtemp(dir=self.d); self.clock = ManualClock(T0)
         rt = Runtime(self.d2, self.clock, equity=92.0, engineering_edge_factor=1.0)        # shipped: floor on
         t = self.warm(rt, T0 + 1 * H); t = self.trade(rt, t, lambda tt: b(tt, 1650.0))
