@@ -26,25 +26,39 @@ class Refused(Exception):
 
 
 class SocketGuard:
-    """Blocks and counts every outbound network attempt (connect/create_connection/getaddrinfo)."""
+    """Blocks and counts every outbound network attempt (connect / create_connection / sendto), DNS lookup
+    (getaddrinfo, gethostbyname, gethostbyname_ex, gethostbyaddr) and process spawn (subprocess.Popen and so
+    subprocess.run/call/check_output, os.system, os.posix_spawn[p], os.exec*). attempts = total; by_kind per class."""
+
+    NET = [(socket.socket, "connect"), (socket.socket, "connect_ex"), (socket.socket, "sendto"),
+           (socket, "create_connection")]
+    DNS = [(socket, "getaddrinfo"), (socket, "gethostbyname"), (socket, "gethostbyname_ex"), (socket, "gethostbyaddr")]
+    SPAWN = [(subprocess, "Popen"), (os, "system"), (os, "posix_spawn"), (os, "posix_spawnp"), (os, "execv"),
+             (os, "execve"), (os, "execvp"), (os, "execvpe")]
 
     def __init__(self):
-        self.attempts = 0; self.saved = None
+        self.attempts = 0; self.by_kind = {}; self.saved = []
 
-    def _deny(self, *a, **k):
-        self.attempts += 1
-        raise OSError("network disabled by soak SocketGuard")
+    def _denier(self, kind, name):
+        def deny(*a, **k):
+            self.attempts += 1; self.by_kind[kind] = self.by_kind.get(kind, 0) + 1
+            raise PermissionError("soak guard: %s blocked (%s)" % (kind, name))
+        return deny
 
     def install(self):
-        self.saved = (socket.socket.connect, socket.socket.connect_ex, socket.create_connection, socket.getaddrinfo)
-        socket.socket.connect = lambda s, *a, **k: self._deny()
-        socket.socket.connect_ex = lambda s, *a, **k: self._deny()
-        socket.create_connection = self._deny; socket.getaddrinfo = self._deny
+        if self.saved:
+            return
+        for kind, items in (("connect", self.NET), ("dns", self.DNS), ("spawn", self.SPAWN)):
+            for obj, name in items:
+                if hasattr(obj, name):
+                    self.saved.append((obj, name, getattr(obj, name)))
+                    d = self._denier(kind, name)
+                    setattr(obj, name, (lambda f: (lambda s, *a, **k: f())) (d) if obj is socket.socket else d)
 
     def uninstall(self):
-        if self.saved:
-            socket.socket.connect, socket.socket.connect_ex, socket.create_connection, socket.getaddrinfo = self.saved
-            self.saved = None
+        for obj, name, orig in reversed(self.saved):
+            setattr(obj, name, orig)
+        self.saved = []
 
 
 def sha_file(p):
@@ -155,6 +169,7 @@ def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatt
     except Refused as e:
         print("REFUSED: %s" % e, file=sys.stderr)
         return 2
+    a.git_head = git_head()                         # only subprocess use; done BEFORE the guard is installed
     guard = SocketGuard(); guard.install()
     try:
         return _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_id)
@@ -168,7 +183,7 @@ def _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_fn):
     cfgp = a.cfg_path
     plan_sha = sha_file(PLAN); man = manifest(extra=(os.path.abspath(a.bars),))
     start = dict(LABELS, plan_sha256=plan_sha, pid=pid, ppid=os.getppid(), boot_id=boot, isatty=tty,
-                 git_head=git_head(), manifest=man, argv={k: v for k, v in vars(a).items() if not k.startswith("cfg_")},
+                 git_head=a.git_head, manifest=man, argv={k: v for k, v in vars(a).items() if not k.startswith("cfg_") and k != "git_head"},
                  wall_start_t=w0, wall_start_utc=iso(w0), wall_start_ict=iso(w0, 7), window_start_utc=iso_utc(ws),
                  window_end_utc=iso_utc(we), soak_config=cfgp, soak_config_sha256=sha_file(cfgp),
                  soak_config_pinned_sha256=a.cfg_pin, cwd=os.getcwd())
@@ -202,7 +217,7 @@ def _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_fn):
     w1 = wall()
     summ = rt.summary(); wjson(os.path.join(a.state, "summary.json"), summ)
     end = {"wall_end_t": w1, "wall_end_utc": iso(w1), "wall_end_ict": iso(w1, 7), "wall_elapsed_s": w1 - w0,
-           "bars_delivered": i, "end_reason": reason, "network_attempts": guard.attempts, "pid": os.getpid(),
+           "bars_delivered": i, "end_reason": reason, "network_attempts": guard.attempts, "guard_by_kind": dict(guard.by_kind), "pid": os.getpid(),
            "boot_id": boot_fn(),
            "manifest_after": manifest(extra=(os.path.abspath(a.bars),)), "run_status": summ.get("run_status")}
     wjson(os.path.join(a.state, "END.json"), end)
