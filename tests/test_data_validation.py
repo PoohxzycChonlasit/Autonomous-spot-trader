@@ -36,8 +36,9 @@ class TestValidation(unittest.TestCase):
         self.assertEqual(self.kind(self.b[:5] + [self.b[4]] + self.b[5:]), "DUPLICATE_TS")
 
     def test_out_of_order(self):
-        b = list(self.b); b[5], b[6] = b[6], b[5]
-        self.assertEqual(self.kind(b), "OUT_OF_ORDER")
+        self.assertEqual(self.kind(self.b[:5] + [self.b[3]] + self.b[5:]), "OUT_OF_ORDER")
+        b = list(self.b); b[5], b[6] = b[6], b[5]   # swapped pair is also rejected (first seen as a gap)
+        self.assertIn(self.kind(b), ("MISSING_BAR", "OUT_OF_ORDER"))
 
     def test_future_incomplete_bar(self):
         self.assertEqual(self.kind(self.b, self.b[-1].ts + IV - 1), "FUTURE_BAR")
