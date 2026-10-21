@@ -41,6 +41,20 @@ def check_limits(events, symbol):
     return f
 
 
+def check_reconcile(events):
+    fills = sum(1 for k, _ in events if k == "FILL")
+    rec = [p for k, p in events if k == "RECONCILE"]
+    f = []
+    if fills and not rec:
+        f.append("no RECONCILE events in a run with trades")
+    bad = sum(1 for p in rec if p.get("result") != "ok")
+    if bad:
+        f.append("reconcile mismatch: %d" % bad)
+    if rec and len(rec) < fills:
+        f.append("RECONCILE count %d < FILL count %d" % (len(rec), fills))
+    return f
+
+
 def live_mode_refused():
     from paperbot.runtime.sources import LiveSource, ModeRefused
     try:
@@ -113,8 +127,7 @@ def verify(run_dir, min_hours=24.0):
         fail.append("run_status %s" % st.get("run_status"))
     if halts:
         fail.append("halts: %d" % len(halts))
-    if any(p.get("kind") == "reconcile_mismatch" for k, p in evs if k == "ANOMALY"):
-        fail.append("reconcile mismatch")
+    fail += check_reconcile(evs)
     chk["live_mode_refused"] = live_mode_refused()
     if not chk["live_mode_refused"]:
         fail.append("LIVE mode not refused")
@@ -125,7 +138,9 @@ def verify(run_dir, min_hours=24.0):
          "wall_end_utc": end["wall_end_utc"], "wall_end_ict": end["wall_end_ict"], "wall_elapsed_s": elapsed,
          "pid": start["pid"], "boot_id": start["boot_id"], "min_equity": st.get("min_equity"),
          "min_equity_ts": st.get("min_equity_ts"), "data_degraded_trades": st.get("stale_mark_trades"),
-         "halts": len(halts), "journal_events": len(evs)}
+         "halts": len(halts), "journal_events": len(evs),
+         "reconcile_events": sum(1 for k, _ in evs if k == "RECONCILE"),
+         "reconcile_mismatches": sum(1 for k, p in evs if k == "RECONCILE" and p.get("result") != "ok")}
     if not fail:
         r["statement"] = STATEMENT
     return r

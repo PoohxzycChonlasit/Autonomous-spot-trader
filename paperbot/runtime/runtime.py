@@ -493,6 +493,7 @@ class Runtime:
                           "base_cost_info": self.base_cost_info(p["qty"], price), "day": str(self.today()), "reason": reason,
                           "exit_source": exit_source, "price_estimated": price_estimated},
                  event_id="fill:%s:close" % p["cid"])
+        self._reconcile("close", p["cid"], price)
         self._daily_check()
         self._risk_checks()
         self._trade_metrics(p, reason, exit_source, price_estimated)
@@ -636,7 +637,26 @@ class Runtime:
                           "day": str(self.today()), "label": "ENGINEERING_TEST" if self.engineering else None},
                  event_id="fill:%s:open" % cid)
         self._ev("INTENT", {"cid": cid, "status": "FILLED", "order": order}, event_id="intent:%s:FILLED" % cid)
+        self._reconcile("open", cid, px)
         self._daily_check()
+
+    def _reconcile(self, leg, cid, px):
+        """Explicit per-fill reconcile: venue (broker) view vs journal-derived state. Mismatch => G5 owner halt."""
+        pos, jpos = self.state["position"], self.j.replay()["position"]
+        if leg == "open":
+            o = self.broker.query(cid)
+            observed = {"broker_status": o and o["status"], "broker_price": o and o["price"],
+                        "state_cid": pos and pos["cid"], "journal_cid": jpos and jpos["cid"]}
+            ok = (o is not None and o["status"] == "FILLED" and abs(float(o["price"]) - float(px)) < 1e-9
+                  and pos is not None and pos["cid"] == cid and jpos is not None and jpos["cid"] == cid)
+        else:
+            observed = {"state_position": pos, "journal_position": jpos}
+            ok = pos is None and jpos is None
+        res = "ok" if ok else "mismatch"
+        self._ev("RECONCILE", {"leg": leg, "cid": cid, "expected_price": px, "observed": observed, "result": res},
+                 event_id="recon:%s:%s" % (cid, leg))
+        if not ok:
+            self._halt("G5", "reconcile_mismatch", clearable="owner", halt_id="G5:recon:%s:%s" % (cid, leg))
 
     def _reconcile_unknown(self):
         for cid, i in list(self.state["intents"].items()):
