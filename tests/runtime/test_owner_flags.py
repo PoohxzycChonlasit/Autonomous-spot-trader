@@ -54,8 +54,9 @@ class Base(unittest.TestCase):
 class TestFlags(Base):
     def test_F0_shipped_flags_false(self):
         c = load_locked(RUNTIME_CONFIG)
-        for f in FLAGS:
-            self.assertIs(c[f], False, f)
+        self.assertIs(c["daily_loss_halt_enabled"], False); self.assertIs(c["dd_controls_enabled"], False)
+        self.assertIs(c["ruin_floor_enabled"], True)                     # Risk VETO: $90 floor kept (pending owner)
+        self.assertEqual(c["ruin_floor_usd"], 90.0)
         self.assertEqual((c["daily_loss_usd"], c["dd_reduce_pct"], c["dd_halt_pct"], c["risk_pct"]), (1.0, 2.0, 4.0, 0.005))
 
     def test_F1_disabled_flags_refused_outside_paper_replay(self):
@@ -120,15 +121,15 @@ class TestFlags(Base):
         self.assertEqual(len([p for p in self.ev(rt, "FILL") if p["leg"] == "open"]), 2)
 
     def test_F5_ruin_floor(self):
-        rt = self.rt(equity=92.0); t = self.warm(rt, T0 + 1 * H)
+        rt = self.rt(equity=92.0, runtime_config=cfg_copy(self.d, ruin_floor_enabled=False))
+        t = self.warm(rt, T0 + 1 * H)                                   # flag=false variant
         t = self.trade(rt, t, lambda tt: b(tt, 1650.0))
         self.assertLess(rt.equity(), 90.0)
         self.assertNotIn("G12", rt.closed_gates())
         self.assertEqual(len(self.ev(rt, "DECISION", "ruin_floor_disabled_would_halt")), 1)
         self.assertTrue(self.ev(rt, "TRADE_METRICS")[-1]["ruin_would_halt"])
         self.d2 = tempfile.mkdtemp(dir=self.d); self.clock = ManualClock(T0)
-        rt = Runtime(self.d2, self.clock, equity=92.0, engineering_edge_factor=1.0,
-                     runtime_config=cfg_copy(self.d, ruin_floor_enabled=True))
+        rt = Runtime(self.d2, self.clock, equity=92.0, engineering_edge_factor=1.0)        # shipped: floor on
         t = self.warm(rt, T0 + 1 * H); t = self.trade(rt, t, lambda tt: b(tt, 1650.0))
         self.assertIn("G12", rt.closed_gates())
         self.assertTrue(any(h["gate"] == "G12" for h in rt.active_halts().values()))
@@ -149,7 +150,25 @@ class TestFlags(Base):
         self.clock.set(T0 + 86400 + M); rt.on_bar(b(T0 + 86400, 2000.0))
         rep = self.ev(rt, "DAILY_REPORT")[0]
         self.assertEqual(rep["signal_status"], "UNVALIDATED_SIGNAL"); self.assertEqual(rep["funding_modes"], ["assumed_replay"])
-        self.assertEqual(rep["flags"], {k: False for k in FLAGS})
+        self.assertEqual(rep["flags"], {"daily_loss_halt_enabled": False, "dd_controls_enabled": False,
+                                        "ruin_floor_enabled": True})
+
+    def test_F7_floor_blocks_entries_monitoring_continues(self):
+        rt = self.rt(equity=92.0); t = self.warm(rt, T0 + 1 * H)                # shipped config (floor on)
+        t = self.trade(rt, t, lambda tt: b(tt, 1650.0))
+        self.assertLess(rt.equity(), 90.0); self.assertIn("G12", rt.closed_gates())
+        hb0, bars0 = rt.hb_seq, len(rt.j.events("BAR"))
+        rt.signal = lambda bar, r: "LONG"
+        for i in range(10):
+            self.feed(rt, b(t + i * M, 2000.0))
+        self.assertEqual(len([p for p in self.ev(rt, "FILL") if p["leg"] == "open"]), 1)   # no new entries
+        self.assertEqual(rt.hb_seq, hb0 + 10); self.assertEqual(len(rt.j.events("BAR")), bars0 + 10)
+        self.assertEqual(rt.health.state, "OK")
+        hb = json.loads(open(rt.health_path).read())
+        self.assertEqual(hb["monitor"], "RUNNING"); self.assertIn("G12", hb["closed_gates"])
+        self.assertTrue(all("G12" in p["closed_gates"] for p in self.ev(rt, "DECISION", "entry_blocked")))
+        del rt
+        rt = self.rt(); self.assertIn("G12", rt.closed_gates())                  # persists across restart
 
 
 if __name__ == "__main__":
