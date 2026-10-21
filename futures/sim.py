@@ -15,7 +15,8 @@ EPS = 1e-12
 SIDES = {"LONG": 1, "SHORT": -1}
 KNOWN_STATES = {"NEW", "PARTIALLY_FILLED", "FILLED", "CANCELED", "EXPIRED", "REJECTED"}
 REQUIRED_CFG = ("max_leverage", "max_loss_usd", "stress_rt_pct", "gap_allowance_pct", "funding_allowance_pct",
-                "stale_after_s", "max_hold_s", "allowed_regime")
+                "stale_after_s", "max_hold_s", "allowed_regime",
+                "min_notional_usd", "max_notional_usd", "stop_min_pct", "stop_max_pct")
 USED_FIELDS = ("min_notional", "step_size", "min_qty", "tick_size", "taker_fee", "liquidation_fee",
                "maintenance_margin_rate")
 
@@ -40,7 +41,6 @@ class FuturesSim:
         self.closed = st.get("closed", [])
         self.last_loss_notional = st.get("last_loss_notional")
         self.cum = st.get("cum", {"gross": 0.0, "fees": 0.0, "funding": 0.0})
-        self.active_profile = st.get("profile", "default")
 
     # ---- config / halts
     def _load_cfg(self, path):
@@ -72,8 +72,7 @@ class FuturesSim:
 
     def _save(self):
         self.j.save(dict(position=self.position, closed=self.closed,
-                         last_loss_notional=self.last_loss_notional, cum=self.cum,
-                         profile=self.active_profile))
+                         last_loss_notional=self.last_loss_notional, cum=self.cum))
 
     # ---- inputs
     def on_mark(self, symbol, mark):
@@ -103,7 +102,7 @@ class FuturesSim:
             self._halt("stale_data"); return None
         return m[0]
 
-    # ---- fixture / profiles
+    # ---- fixture
     def _spec(self, symbol):
         """Return (values, None) if every used field is VERIFIED with a value, else (None, reason)."""
         fx = self.fix
@@ -121,25 +120,6 @@ class FuturesSim:
                 return None, "fixture_missing_" + k
             vals[k] = e["value"]
         return vals, None
-
-    def _stress_pct(self):
-        if self.active_profile == "default":
-            return self.cfg["stress_rt_pct"]
-        return self.cfg["profiles"][self.active_profile]["stress_rt_pct"]
-
-    def enable_profile(self, name):
-        if self.cfg is None or name not in self.cfg.get("profiles", {}):
-            return _no("unknown_profile")
-        syms = (self.fix or {}).get("symbols") or {}
-        if not syms:
-            return _no("fixture_unverified:empty")
-        for sym in sorted(syms):
-            _, why = self._spec(sym)
-            if why:
-                return _no("fixture_unverified:%s:%s" % (sym, why))
-        self.active_profile = name
-        self._save()
-        return dict(ok=True, reason="profile_enabled")
 
     # ---- helpers
     def liq_price(self, symbol, side, entry, leverage=1.0):
@@ -195,6 +175,15 @@ class FuturesSim:
         step = Decimal(str(spec["step_size"]))
         q = float((Decimal(str(qty)) // step) * step)          # round DOWN, never up
         notional = q * price
+        if notional < self.cfg["min_notional_usd"] - EPS:
+            return _no("notional_below_cfg_min", qty=q)
+        if notional > self.cfg["max_notional_usd"] + EPS:
+            return _no("notional_above_cfg_max", qty=q)
+        stop_pct = abs(price - stop) / price * 100.0
+        if stop_pct < self.cfg["stop_min_pct"] - 1e-9:
+            return _no("stop_too_tight", stop_pct=stop_pct)
+        if stop_pct > self.cfg["stop_max_pct"] + 1e-9:
+            return _no("stop_too_wide", stop_pct=stop_pct)
         if q < float(spec["min_qty"]) - EPS:
             return _no("below_min_qty", qty=q)
         if q <= 0 or notional < float(spec["min_notional"]) - EPS:
@@ -212,7 +201,7 @@ class FuturesSim:
         lp = self.liq_price(symbol, side, price, leverage)
         if (s == 1 and stop <= lp) or (s == -1 and stop >= lp):
             return _no("liquidation_before_stop", liq=lp)
-        pct = (self.cfg["gap_allowance_pct"] + self._stress_pct() + self.cfg["funding_allowance_pct"]) / 100.0
+        pct = (self.cfg["gap_allowance_pct"] + self.cfg["stress_rt_pct"] + self.cfg["funding_allowance_pct"]) / 100.0
         worst = q * abs(price - stop) + notional * pct
         if worst > self.cfg["max_loss_usd"] + EPS:
             return _no("worst_case_gt_cap", worst_case=worst)

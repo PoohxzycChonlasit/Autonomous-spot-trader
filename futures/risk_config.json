@@ -1,5 +1,5 @@
 {
- "_note": "T-051 risk limits. MMR/liquidation fee now per-symbol fixture fields. Checksum in risk_config.json.sha256. Profile futures_r1 is DISABLED; enabling requires all used fixture fields VERIFIED.",
+ "_note": "T-051 risk limits. MMR/liquidation fee are per-symbol fixture fields. Checksum in risk_config.json.sha256. Single cost model: stress_rt_pct 0.80 (cost changes need separate Risk approval).",
  "max_leverage": 1,
  "max_loss_usd": 0.5,
  "stress_rt_pct": 0.8,
@@ -8,11 +8,8 @@
  "stale_after_s": 60,
  "max_hold_s": 3600,
  "allowed_regime": "NORMAL",
- "profiles": {
-  "futures_r1": {
-   "enabled": false,
-   "base_rt_pct": 0.2,
-   "stress_rt_pct": 0.4
-  }
- }
+ "min_notional_usd": 20,
+ "max_notional_usd": 27,
+ "stop_min_pct": 1.0,
+ "stop_max_pct": 1.7
 }

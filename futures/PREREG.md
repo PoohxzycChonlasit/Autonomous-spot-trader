@@ -47,7 +47,7 @@ Commit A = tests + this doc (expected failing), B = implementation, C = SHA256SU
   (value unknown, separate from min_qty), BTC MMR. => shipped fixture still refuses to open (step_size).
 - Liquidation ESTIMATE incl. liquidation fee: LP = EP*(1 - side/L)/(1 - side*(MMR+LF)).
   1x ETH: LONG LP = 0 (100% away); SHORT LP = 2*EP/1.0165 (96.7536% away) -> any stop 1.0-1.7% precedes LP.
-- Cost profile `futures_r1` (DISABLED): base 0.20%, stress 0.40%; worst = q*|EP-stop| + notional*(0.40+0.5+0.05)%.
+- [REMOVED in R1c] Cost profile `futures_r1` (DISABLED): base 0.20%, stress 0.40%; worst = q*|EP-stop| + notional*(0.40+0.5+0.05)%.
   Active/default stays stress 0.80%. enable_profile() refused unless all used fields of all fixture symbols VERIFIED.
   Hand-calc (0.01 ETH @2120 = 21.2): stop 1.41% -> 21.2*2.36% = 0.50032 reject; on 0.01 tick stop 2149.89 gives exact
   0.2989+0.2014 = 0.5003 reject; stop 1.40% (2149.68) -> 0.2968+0.2014 = 0.4982 accept.
@@ -62,3 +62,13 @@ Commit A = tests + this doc (expected failing), B = implementation, C = SHA256SU
 
 ## R1b label update
 BTC MMR tier1 0.40% (maint amount 0) now VERIFIED. Only step_size remains UNVERIFIED/UNKNOWN for BTC and ETH; engine still refuses to open.
+
+## R1c (Risk mandatory items)
+- `futures_r1` cost profile REMOVED entirely (cost changes need separate Risk approval). Only stress_rt_pct 0.80.
+- risk_config.json bounds enforced at open: min_notional_usd 20, max_notional_usd 27, stop_min_pct 1.0, stop_max_pct 1.7
+  (missing key -> config_invalid halt). Note: with the $0.50 cap and 0.80% stress + 0.5% gap + 0.05% funding,
+  worst = notional*(stop%+1.35%), so the feasible set is notional <= 0.50/(stop%+1.35%): 21.28 at 1.0%, 16.39 at 1.7%
+  (below min 20). Practically only ~20-21.28 notional with stop ~1.0-1.15% can open; 27 and 1.7% are reachable only
+  in tests with a widened cap.
+- Gap through stop (LONG and SHORT): realized loss incl. fees+funding > $0.50 -> persisted halt `loss_cap_breach`
+  (SQLite), survives restart, all new opens refused.
