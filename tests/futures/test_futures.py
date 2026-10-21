@@ -551,6 +551,30 @@ class T(unittest.TestCase):
         s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2700.0)
         self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2700.0, 2673.0)["reason"], "worst_case_gt_cap")
 
+    # Owner-approved limits (2026-10-22): max_notional_usd 27 -> 25.6, stop_max_pct 1.7 -> 1.0
+    def test_L1_shipped_new_limits(self):
+        self.assertEqual(self.SHIPPED["max_notional_usd"], 25.6)
+        self.assertEqual(self.SHIPPED["stop_max_pct"], 1.0)
+        self.assertEqual(self.SHIPPED["stop_min_pct"], 1.0)
+        self.assertEqual(self.SHIPPED["min_notional_usd"], 20)
+        self.assertEqual(self.SHIPPED["max_loss_usd"], 0.5); self.assertEqual(self.SHIPPED["max_leverage"], 1)
+
+    def test_L2_notional_2561_rejected_by_bound(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2561.0)
+        # 25.61 at 1.0% stop: worst 25.61*1.95% = 0.499395 <= 0.50, so only the notional bound rejects
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2561.0, 2535.39)["reason"], "notional_above_cfg_max")
+
+    def test_L3_stop_101pct_rejected_by_bound(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        # 20 at 1.01%: worst 20*1.96% = 0.392 <= 0.50, so only the stop bound rejects
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1979.8)["reason"], "stop_too_wide")
+        self.assertEqual(s.open("e2", "ETHUSDT", "SHORT", 0.01, 2000.0, 2020.2)["reason"], "stop_too_wide")
+
+    def test_L4_boundary_256_at_10pct_accepted_real_cap(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2560.0)
+        r = s.open("e1", "ETHUSDT", "LONG", 0.01, 2560.0, 2534.4)   # 25.60, stop 1.0%: 25.6*1.95% = 0.4992
+        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.4992, 9)
+
     # R1c item 3: gap-through-stop realized loss > $0.50 -> persisted halt, refuse opens (LONG, SHORT, restart)
     def _gap(self, side, stop, gap_mark):
         s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
