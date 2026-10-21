@@ -90,6 +90,9 @@ MONITOR (marks, stops, journal, heartbeat) always runs; ORDER_PERMISSION = AND o
   -> `assumed_replay` fallback with `fallback=true` (or `funding_fallback=stop` -> G5 halt); never interpolated.
   Daily reports show `funding_actual_vision` and `funding_assumed_replay` / `realized_net_assumed_replay` side by side,
   labelled SIDE_BY_SIDE_NOT_COMPARABLE_AS_EDGE_EVIDENCE.
+- Gaps: missed funding times are charged once on their own UTC day; charged at the pre-gap mark they carry
+  `mark_source=last_known`. If a gap skipped 23:55 UTC with a position open, the first bar after it closes the position
+  at that bar's open plus stress cost (`late_flat`). Silence alone (no bar) still flattens at the last mark (`session_flat_*`).
 - Limits: one source of truth `futures/risk_config.json` (notional, fixed stop min==max, $0.50 cap, buffer, leverage);
   start also requires `paperbot.risk.verify_risk_config()`; aggregate risk uses r3 `AGG_RISK_CAP` (0.66).
 Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants), `tests/runtime/test_costs_limits.py`.
