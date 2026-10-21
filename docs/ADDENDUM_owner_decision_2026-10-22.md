@@ -41,6 +41,7 @@ This is enough to recompute a "with halts" path offline.
 - With G4 off, daily loss is bounded only by trades per day x per-trade loss: roughly ~$11/day inferred.
 - Total loss before the sizing floor stops entries is roughly ~$22-23: entries stop near ~$78 equity, because
   0.5% x equity / 1.95% < $20 min notional below $78.
+- Risk: "Without the floor, worst-case total loss ~ $22-23 because sizing stops entries at ~ $78 equity; price gaps can exceed this."
 - With the $90 floor kept, entries stop at equity < $90 (about $10 total loss from $100), before the ~$78 sizing floor;
   a single gap can still take equity below $90 by more than $0.50.
 - Gaps, slippage and outages can exceed the $0.50 per-trade cap (T-057 sec 4.3); none of these figures is guaranteed.
