@@ -8,9 +8,9 @@ DAY0 = 1_790_000_000 - (1_790_000_000 % 86400)  # a UTC midnight
 BASE_CFG = {"max_leverage": 1, "max_loss_usd": 0.50, "stress_rt_pct": 0.80, "gap_allowance_pct": 0.50,
             "funding_allowance_pct": 0.05, "stale_after_s": 60, "max_hold_s": 3600,
             "mmr_UNVERIFIED": 0.004, "allowed_regime": "NORMAL"}
-FIX = {"source": "SYNTHETIC test fixture", "timestamp": "2026-10-21T00:00:00Z", "symbols": {
-    "TESTUSDT": {"min_notional": 5, "lot_step": "0.1", "taker_fee": 0.0005, "verified": True},
-    "ETHUSDT": {"min_notional": 20, "lot_step": "0.001", "taker_fee": 0.0005, "verified": True}}}
+# Test-only SYNTHETIC fixture (status VERIFIED is synthetic, not a real exchange confirmation).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixture_synthetic_VERIFIED.json")) as _f:
+    FIX = json.load(_f)
 
 
 class Clock:
@@ -322,8 +322,19 @@ class T(unittest.TestCase):
         self.assertTrue(fx["source"] and fx["timestamp"])
         self.assertEqual(fx["symbols"]["BTCUSDT"]["min_notional"], 50)
         self.assertEqual(fx["symbols"]["ETHUSDT"]["min_notional"], 20)
+        for sym in ("BTCUSDT", "ETHUSDT"):
+            self.assertEqual(fx["symbols"][sym]["status"], "PENDING_VALIDATOR")
         s.on_mark("ETHUSDT", 2000.0)
         self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1990.0)["reason"], "fixture_unverified")
+
+    def test_12_any_non_verified_status_refuses(self):
+        for st in ("PENDING_VALIDATOR", "REPORTED", "UNVERIFIED", "verified", "", None):
+            fix = json.loads(json.dumps(FIX)); fix["symbols"]["TESTUSDT"]["status"] = st
+            s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
+            self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified", st)
+        fix = json.loads(json.dumps(FIX)); del fix["symbols"]["TESTUSDT"]["status"]
+        s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
+        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified")
 
     def test_12_missing_min_notional_refuses(self):
         fix = json.loads(json.dumps(FIX)); del fix["symbols"]["TESTUSDT"]["min_notional"]

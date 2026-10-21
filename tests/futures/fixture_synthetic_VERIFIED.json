@@ -1,0 +1,19 @@
+{
+ "_note": "SYNTHETIC TEST-ONLY fixture. status VERIFIED here is synthetic and NOT a real exchange or Validator confirmation.",
+ "source": "SYNTHETIC test fixture (tests/futures only)",
+ "timestamp": "2026-10-21T00:00:00Z",
+ "symbols": {
+  "TESTUSDT": {
+   "min_notional": 5,
+   "lot_step": "0.1",
+   "taker_fee": 0.0005,
+   "status": "VERIFIED"
+  },
+  "ETHUSDT": {
+   "min_notional": 20,
+   "lot_step": "0.001",
+   "taker_fee": 0.0005,
+   "status": "VERIFIED"
+  }
+ }
+}

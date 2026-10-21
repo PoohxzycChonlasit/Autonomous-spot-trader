@@ -32,8 +32,9 @@ Note: with these allowances BTCUSDT (min notional 50) can never pass: 50*1.35% =
 
 ## Fixture
 `futures/exchange_fixture.json`: BTCUSDT min notional 50, ETHUSDT 20, taker 0.05% — REPORTED/UNVERIFIED, lot step unknown.
-Any missing value or verified=false -> refuse to open; no defaults. Hence the shipped fixture can never open a
-position; tests use synthetic verified fixtures for TESTUSDT.
+Fixture status for these (T-052) values = PENDING_VALIDATOR. Any status other than exactly "VERIFIED", or any missing value -> refuse to open; no defaults. Hence the shipped fixture can never open a
+position; tests use the test-only SYNTHETIC fixture tests/futures/fixture_synthetic_VERIFIED.json.
+(Amendment A2 per steering, registered before implementation.)
 
 ## Tests (tests/futures/test_futures.py) — 15 groups, hand-calculated expectations in the test bodies.
 Commit A = tests + this doc (expected failing), B = implementation, C = SHA256SUMS.
