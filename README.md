@@ -79,4 +79,13 @@ MONITOR (marks, stops, journal, heartbeat) always runs; ORDER_PERMISSION = AND o
   (approver, ts_utc, reason, halt_id) into the chain. DD-4% halt: owner only. Daily halt: expires at 00:00 UTC only. HTTP 451: terminal.
 - `validation.py` runs on every loaded day: duplicate rows dropped; dup ratio > 1% -> DATA BLOCKED (G3 closed that day).
 - `LiveSource` and LIVE/TESTNET modes raise `ModeRefused`. edge_factor 0 by default -> every entry SKIPs.
-Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants). Time-compressed replay is NOT evidence of 24h uptime.
+- Costs: fills, P&L and G4 charge the STRESS round trip (`futures/risk_config.json` stress_rt_pct 0.40% = 0.20%/side)
+  plus funding. Base 0.20% RT is journaled per fill (`base_cost_info`) and in the daily report (`cost_base_020_info`)
+  as information only. The 0.95% buffer is sizing only, never charged. Funding: actual prints via `on_funding(rate)`
+  (rate>0: LONG pays, SHORT receives); in replay without data, an ASSUMED 0.01%/8h x notional at each 00/08/16 UTC
+  funding time crossed while open, charged as PAID for both sides (conservative), journaled `mode=assumed_replay`.
+- Limits: one source of truth `futures/risk_config.json` (notional, fixed stop min==max, $0.50 cap, buffer, leverage);
+  start also requires `paperbot.risk.verify_risk_config()`; aggregate risk uses r3 `AGG_RISK_CAP` (0.66).
+Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants), `tests/runtime/test_costs_limits.py`.
+Scenario 6b uses real id structure and empty bars from 2022-09-06; prices synthetic.
+History note: commit b6041f9 on its own fails the runtime tests (runtime.py lands in 715246d); history not rewritten. Time-compressed replay is NOT evidence of 24h uptime.
