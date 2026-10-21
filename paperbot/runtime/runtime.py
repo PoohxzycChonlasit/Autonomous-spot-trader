@@ -253,6 +253,10 @@ class Runtime:
         if not p or p["ts"] >= fts:
             return
         mark = self.mark if self.mark is not None else p["entry"]
+        last_close = self.prev["open_time"] + self.interval if self.prev and self.prev.get("open_time") is not None else None
+        # pre-gap mark: funding time more than one interval after the last processed bar close
+        extra["mark_source"] = "last_known" if last_close is not None and fts > last_close + self.interval else "bar_close"
+        extra["mark"] = mark
         notional = p["qty"] * mark
         signed = mode in ("actual", "actual_vision")
         amount = -notional * rate * SIDE[p["side"]] if signed else -notional * rate
