@@ -24,9 +24,9 @@
  "dup_block_ratio": 0.01,
  "daily_loss_halt_enabled": false,
  "dd_controls_enabled": false,
- "ruin_floor_enabled": false,
+ "ruin_floor_enabled": true,
  "ruin_floor_usd": 90.0,
- "_flags_note": "Owner decision 2026-10-22 04:22 ICT (docs/ADDENDUM_owner_decision_2026-10-22.md): G4 daily-loss halt, G6 DD 2%/4% controls and the T-057 $90 ruin floor disabled in PAPER/REPLAY only; thresholds unchanged and still journaled as counterfactuals. Any false flag outside PAPER/REPLAY refuses start.",
+ "_flags_note": "Owner decision 2026-10-22 04:22 ICT (docs/ADDENDUM_owner_decision_2026-10-22.md): G4 daily-loss halt and G6 DD 2%/4% controls disabled in PAPER/REPLAY only; T-057 $90 ruin floor kept enabled (Risk VETO), pending owner confirmation; thresholds unchanged and still journaled as counterfactuals. Any false flag outside PAPER/REPLAY refuses start.",
  "funding_interval_s": 28800,
  "replay_funding_rate_per_8h": 0.0001,
  "_funding_note": "Replay without funding data: 0.01%/8h (Binance USD-M baseline interest rate) x notional at each 00/08/16 UTC funding time crossed while open, charged as PAID for LONG and SHORT (conservative). Actual prints via on_funding() take precedence. Charged cost = futures/risk_config.json stress_rt_pct 0.40% RT; base_rt_cost_pct 0.20% is informational only."
