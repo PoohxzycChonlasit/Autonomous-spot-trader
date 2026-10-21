@@ -1,0 +1,9 @@
+{
+ "_note": "G2 session window for T-055 prereg_A_v3 (sha256 0a9775af156da75e616ad7223161d331eb40af659c0163e341ad0afb33284e3d). Unchanged; read by the runtime, never hardcoded. sha256 in strategy_T055_v3.json.sha256.",
+ "strategy_id": "T-055-A",
+ "prereg_version": "v3",
+ "prereg_sha256": "0a9775af156da75e616ad7223161d331eb40af659c0163e341ad0afb33284e3d",
+ "entry_start_utc": "01:00",
+ "entry_end_utc": "22:55",
+ "flat_by_utc": "23:55"
+}
