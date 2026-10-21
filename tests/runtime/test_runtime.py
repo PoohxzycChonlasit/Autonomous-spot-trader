@@ -129,8 +129,12 @@ class TestScenarios(Base):
         win_notional = [p["notional"] for p in self.fills(rt, "open")]
         t = self.warm(rt, T0 + 86400 + 1 * H)
         n_loss = 0
-        while "G4" not in rt.closed_gates():
+        for _ in range(20):                                             # bounded: never loop forever (04:25 hang)
+            if "G4" in rt.closed_gates():
+                break
             t = self.lose(rt, t); n_loss += 1
+        else:
+            self.fail("G4 never closed within 20 losses")
         day = str((T0 + 86400) // 86400)
         self.assertLessEqual(rt.state["day_net"][day], -1.0)
         self.assertGreater(rt.state["day_net"][day] - self.fills(rt, "close")[-1]["gross"] + self.fills(rt, "close")[-1]["fee"]
