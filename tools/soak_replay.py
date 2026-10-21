@@ -1,0 +1,197 @@
+"""REPLAY soak runner (docs/SOAK_PLAN_REPLAY_24h.md). The ONLY module that reads the wall clock; the runtime sees a
+ManualClock paced 1x: replay_t = window_start + (monotonic_now - monotonic_start). REPLAY mode, UNVALIDATED_SIGNAL,
+engineering_edge_factor=1.0, no network (SocketGuard), no data >= 2026-10-01. Refuses start (exit 2) unless
+--confirm-no-heavy-jobs is given, the heavy-job lock is absent, and stdin/stdout/stderr are not ttys."""
+import argparse, calendar, hashlib, io, json, os, shutil, socket, subprocess, sys, time, zipfile
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+from paperbot.clock import ManualClock                                   # noqa: E402
+from paperbot.data import read_klines, klines_to_bars                    # noqa: E402
+from paperbot.runtime.runtime import Runtime, RUNTIME_CONFIG              # noqa: E402
+from paperbot.runtime.journal import iso_utc                              # noqa: E402
+from tools.soak_heartbeat import SoakHeartbeat, iso                       # noqa: E402
+
+PLAN = os.path.join(REPO, "docs", "SOAK_PLAN_REPLAY_24h.md")
+DEFAULT_LOCK = "/workspace/.heavy_jobs.lock"
+CUTOFF = calendar.timegm((2026, 10, 1, 0, 0, 0))
+INTERVAL = 900
+MANIFEST_DIRS = ("paperbot", "futures", "tools")
+LABELS = {"label": "ENGINEERING_TEST", "signal_status": "UNVALIDATED_SIGNAL", "mode": "REPLAY",
+          "engineering_edge_factor": 1.0}
+
+
+class Refused(Exception):
+    pass
+
+
+class SocketGuard:
+    """Blocks and counts every outbound network attempt (connect/create_connection/getaddrinfo)."""
+
+    def __init__(self):
+        self.attempts = 0; self.saved = None
+
+    def _deny(self, *a, **k):
+        self.attempts += 1
+        raise OSError("network disabled by soak SocketGuard")
+
+    def install(self):
+        self.saved = (socket.socket.connect, socket.socket.connect_ex, socket.create_connection, socket.getaddrinfo)
+        socket.socket.connect = lambda s, *a, **k: self._deny()
+        socket.socket.connect_ex = lambda s, *a, **k: self._deny()
+        socket.create_connection = self._deny; socket.getaddrinfo = self._deny
+
+    def uninstall(self):
+        if self.saved:
+            socket.socket.connect, socket.socket.connect_ex, socket.create_connection, socket.getaddrinfo = self.saved
+            self.saved = None
+
+
+def sha_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""):
+            h.update(c)
+    return h.hexdigest()
+
+
+def manifest(extra=()):
+    out = {}
+    for d in MANIFEST_DIRS:
+        for root, dirs, files in os.walk(os.path.join(REPO, d)):
+            dirs[:] = sorted(x for x in dirs if x != "__pycache__")
+            for fn in sorted(files):
+                if not fn.endswith(".pyc"):
+                    p = os.path.join(root, fn); out[os.path.relpath(p, REPO)] = sha_file(p)
+    for p in (PLAN,) + tuple(extra):
+        out[os.path.relpath(p, REPO) if p.startswith(REPO) else p] = sha_file(p)
+    return out
+
+
+def git_head():
+    try:
+        return subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        return None
+
+
+def read_boot_id():
+    try:
+        return open("/proc/sys/kernel/random/boot_id").read().strip()
+    except OSError:
+        return None
+
+
+def parse_utc(s):
+    return calendar.timegm(time.strptime(s, "%Y-%m-%dT%H:%M:%SZ"))
+
+
+def load_bars(zpath, tmpdir, ws, we):
+    with zipfile.ZipFile(zpath) as z:
+        names = [n for n in z.namelist() if n.endswith(".csv")]
+        if len(names) != 1:
+            raise Refused("bars zip must hold exactly one csv")
+        p = os.path.join(tmpdir, "bars.csv"); open(p, "wb").write(z.read(names[0]))
+    bars = klines_to_bars(read_klines(p)); os.remove(p)
+    if any(b.ts >= CUTOFF for b in bars):
+        raise Refused("bars contain data >= 2026-10-01 (forbidden)")
+    return [{"open_time": int(b.ts), "open": float(b.open), "high": float(b.high), "low": float(b.low), "close": float(b.close),
+             "volume": float(b.volume)}
+            for b in bars if ws <= b.ts and b.ts + INTERVAL <= we]
+
+
+def soak_config(outdir):
+    c = json.load(open(RUNTIME_CONFIG)); c["unknown_order_terminal"] = True
+    d = os.path.join(outdir, "config"); os.makedirs(d, exist_ok=True); p = os.path.join(d, "runtime_config_soak.json")
+    raw = json.dumps(c, indent=1, sort_keys=True).encode(); open(p, "wb").write(raw)
+    open(p + ".sha256", "w").write(hashlib.sha256(raw).hexdigest() + "\n")
+    return p
+
+
+def wjson(p, o):
+    tmp = p + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(o, f, indent=1, sort_keys=True); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, p)
+
+
+def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatty=os.isatty, boot_id=read_boot_id):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", required=True); ap.add_argument("--window-start", required=True)
+    ap.add_argument("--hours", type=float, default=28.0); ap.add_argument("--bars", required=True)
+    ap.add_argument("--lock", default=DEFAULT_LOCK); ap.add_argument("--confirm-no-heavy-jobs", action="store_true")
+    ap.add_argument("--heartbeat-s", type=float, default=60.0)
+    a = ap.parse_args(argv)
+    tty = {n: bool(isatty(fd)) for n, fd in (("stdin", 0), ("stdout", 1), ("stderr", 2))}
+    try:
+        if not a.confirm_no_heavy_jobs:
+            raise Refused("--confirm-no-heavy-jobs not given")
+        if os.path.exists(a.lock):
+            raise Refused("heavy-job lock present: %s" % a.lock)
+        if any(tty.values()):
+            raise Refused("attached to a tty %s (must be unattended: setsid nohup ... < /dev/null)" % tty)
+        if os.path.exists(a.state) and os.listdir(a.state):
+            raise Refused("state dir not empty (a soak is single-session)")
+        ws = parse_utc(a.window_start); we = ws + int(round(a.hours * 3600))
+        if we > CUTOFF:
+            raise Refused("window runs into 2026-10")
+        os.makedirs(a.state, exist_ok=True)
+        bars = load_bars(a.bars, a.state, ws, we)
+    except Refused as e:
+        print("REFUSED: %s" % e, file=sys.stderr)
+        return 2
+    guard = SocketGuard(); guard.install()
+    try:
+        return _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_id)
+    finally:
+        guard.uninstall()
+
+
+def _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_fn):
+    boot = boot_fn()
+    pid = os.getpid(); w0, m0 = wall(), mono()
+    cfgp = soak_config(a.state)
+    plan_sha = sha_file(PLAN); man = manifest(extra=(os.path.abspath(a.bars),))
+    start = dict(LABELS, plan_sha256=plan_sha, pid=pid, ppid=os.getppid(), boot_id=boot, isatty=tty,
+                 git_head=git_head(), manifest=man, argv=vars(a),
+                 wall_start_t=w0, wall_start_utc=iso(w0), wall_start_ict=iso(w0, 7), window_start_utc=iso_utc(ws),
+                 window_end_utc=iso_utc(we), soak_config=cfgp, soak_config_sha256=sha_file(cfgp), cwd=os.getcwd())
+    wjson(os.path.join(a.state, "START.json"), start)
+    clock = ManualClock(ws)
+    rt = Runtime(os.path.join(a.state, "state"), clock, mode="REPLAY", interval=INTERVAL, engineering_edge_factor=1.0,
+                 runtime_config=cfgp, soak=True,
+                 run_meta={k: start[k] for k in ("plan_sha256", "pid", "boot_id", "git_head", "wall_start_utc",
+                                                 "wall_start_ict", "soak_config_sha256", "label")})
+    hb = SoakHeartbeat(os.path.join(a.state, "soak_heartbeat.jsonl"), a.heartbeat_s, pid, boot)
+    i, reason = 0, "window_end"
+    while True:
+        rt_now = ws + (mono() - m0)
+        clock.set(int(rt_now))
+        delivered = False
+        while i < len(bars) and bars[i]["open_time"] + INTERVAL <= rt_now:
+            rt.on_bar(bars[i]); i += 1; delivered = True
+        if not delivered:
+            rt.on_silence()
+        s = rt.state
+        hb.maybe_write(wall(), {"replay_ts": int(rt_now), "replay_ts_utc": iso_utc(int(rt_now)), "bars_delivered": i,
+                                "equity": rt.equity(), "min_equity": s.get("min_equity"),
+                                "min_equity_ts": s.get("min_equity_ts"), "run_status": s.get("run_status"),
+                                "halts": sorted(rt.active_halts()), "journal_seq": rt.j.tail()[0],
+                                "network_attempts": guard.attempts})
+        if rt_now >= we:
+            break
+        if s.get("run_status") == "HALTED":
+            reason = "halted"; break
+        sleep(1.0)
+    w1 = wall()
+    summ = rt.summary(); wjson(os.path.join(a.state, "summary.json"), summ)
+    end = {"wall_end_t": w1, "wall_end_utc": iso(w1), "wall_end_ict": iso(w1, 7), "wall_elapsed_s": w1 - w0,
+           "bars_delivered": i, "end_reason": reason, "network_attempts": guard.attempts, "pid": os.getpid(),
+           "boot_id": boot_fn(),
+           "manifest_after": manifest(extra=(os.path.abspath(a.bars),)), "run_status": summ.get("run_status")}
+    wjson(os.path.join(a.state, "END.json"), end)
+    return 0 if reason == "window_end" else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
