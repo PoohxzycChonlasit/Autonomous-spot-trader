@@ -171,3 +171,44 @@ class TestLimits(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLateFunding(Base):
+    """Bars resume after skipping funding times: each missed 00/08/16 UTC time charged once, on ITS UTC day."""
+
+    def _gap(self):
+        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M)           # open day1 15:50, notional 24
+        self.feed(rt, b(T0 + 86400 + 5 * M, 2000.0))                    # resumes day2 00:06 (gap)
+        return rt
+
+    def test_LF1_two_missed_times_across_midnight_each_on_own_day(self):
+        rt = self._gap()
+        d1, d2 = str(T0 // 86400), str(T0 // 86400 + 1)
+        ev = [p for _, _, p in rt.j.events("FUNDING")]
+        self.assertEqual([(p["funding_ts"], p["day"]) for p in ev], [(T0 + 16 * H, d1), (T0 + 86400, d2)])
+        for p in ev:
+            self.assertAlmostEqual(p["amount"], -24 * 0.0001, 12)
+        self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.0024, 12)
+        self.assertAlmostEqual(rt.state["day_net"][d2], -0.0024, 12)
+        self.assertAlmostEqual(rt.rolling_net(7), -0.048 - 0.0048, 12)
+        rep = [p for _, _, p in rt.j.events("DAILY_REPORT") if p["day"] == d1][0]
+        self.assertAlmostEqual(rep["funding"], -0.0024, 12)              # day1 report includes its 16:00 charge
+
+    def test_LF2_no_double_charge_when_actual_prints_later(self):
+        rt = self._gap()
+        d1 = str(T0 // 86400); before = dict(rt.state["day_net"])
+        rt.on_funding(0.0001, funding_ts=T0 + 16 * H); rt.on_funding(0.0001, funding_ts=T0 + 86400)
+        self.feed(rt, b(T0 + 86400 + 6 * M, 2000.0)); rt.on_silence()
+        self.assertEqual(len(rt.j.events("FUNDING")), 2)
+        self.assertEqual(rt.state["day_net"], before)
+        self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.0024, 12)
+
+    def test_LF3_g4_attributed_to_funding_day(self):
+        from tests.runtime.test_runtime import halts_config
+        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M, runtime_config=halts_config(self.d))
+        rt.cfg = dict(rt.cfg, replay_funding_rate_per_8h=0.04)          # in-memory only: 24 x 4% = 0.96 per time
+        self.feed(rt, b(T0 + 86400 + 5 * M, 2000.0))
+        d1 = str(T0 // 86400)
+        self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.96, 12)
+        self.assertIn("G4:" + d1, rt.state["halts"])                    # halt attributed to day1 (expired by now)
+        self.assertNotIn("G4", rt.closed_gates())                       # day2 net -0.96 > -1.00
