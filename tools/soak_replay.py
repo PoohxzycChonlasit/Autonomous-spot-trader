@@ -186,7 +186,11 @@ def _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_fn):
                  git_head=a.git_head, manifest=man, argv={k: v for k, v in vars(a).items() if not k.startswith("cfg_") and k != "git_head"},
                  wall_start_t=w0, wall_start_utc=iso(w0), wall_start_ict=iso(w0, 7), window_start_utc=iso_utc(ws),
                  window_end_utc=iso_utc(we), soak_config=cfgp, soak_config_sha256=sha_file(cfgp),
-                 soak_config_pinned_sha256=a.cfg_pin, cwd=os.getcwd())
+                 soak_config_pinned_sha256=a.cfg_pin,
+                 heavy_jobs_lock_present=os.path.exists(a.lock), heavy_jobs_lock_path=a.lock,
+                 confirm_no_heavy_jobs=bool(a.confirm_no_heavy_jobs),
+                 heavy_jobs_attestation=("operator self-attests via --confirm-no-heavy-jobs that no other heavy job runs; "
+                                         "only the lock file absence was checked at launch; not independently verified"), cwd=os.getcwd())
     wjson(os.path.join(a.state, "START.json"), start)
     clock = ManualClock(ws)
     rt = Runtime(os.path.join(a.state, "state"), clock, mode="REPLAY", interval=INTERVAL, engineering_edge_factor=1.0,

@@ -95,6 +95,9 @@ def verify(run_dir, min_hours=24.0):
         fail.append("pid changed: %s" % sorted(pids))
     if len(boots) != 1:
         fail.append("boot id changed (restart): %s" % sorted(map(str, boots)))
+    if start.get("heavy_jobs_lock_present") is not False or start.get("confirm_no_heavy_jobs") is not True:
+        fail.append("heavy-jobs gate not recorded as clear (lock_present=%r, confirm=%r)"
+                    % (start.get("heavy_jobs_lock_present"), start.get("confirm_no_heavy_jobs")))
     if any(start["isatty"].values()):
         fail.append("tty attached")
     elapsed = end["wall_end_t"] - start["wall_start_t"]
