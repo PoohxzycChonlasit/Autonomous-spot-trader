@@ -59,3 +59,6 @@ Commit A = tests + this doc (expected failing), B = implementation, C = SHA256SU
 - Liquidation estimate: includes MMR + liquidation fee, maint amount 0, ignores fees already paid and funding
   accrued (slightly optimistic), single tier only; at 1x LONG it is 0 by construction.
 - Funding is applied only when called; no 8h schedule. Daily drawdown measured from first in-day equity snapshot.
+
+## R1b label update
+BTC MMR tier1 0.40% (maint amount 0) now VERIFIED. Only step_size remains UNVERIFIED/UNKNOWN for BTC and ETH; engine still refuses to open.

@@ -1,6 +1,6 @@
 {
- "source": "Validator review of T-052 screenshots (operator-provided); NOT fetched from exchange. ETH MMR = tier 1, maintenance amount 0.",
- "timestamp": "2026-10-21T18:24:00Z",
+ "source": "Validator review of T-052 screenshots (operator-provided); NOT fetched from exchange. BTC and ETH MMR = tier 1 0.40%, maintenance amount 0. step_size UNVERIFIED/UNKNOWN.",
+ "timestamp": "2026-10-21T18:26:00Z",
  "status_legend": "Only VERIFIED fields may be used; engine refuses to open otherwise.",
  "symbols": {
   "BTCUSDT": {
@@ -33,8 +33,8 @@
     "status": "UNVERIFIED"
    },
    "maintenance_margin_rate": {
-    "value": null,
-    "status": "UNVERIFIED"
+    "value": 0.004,
+    "status": "VERIFIED"
    }
   },
   "ETHUSDT": {
