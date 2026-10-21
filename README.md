@@ -88,6 +88,6 @@ MONITOR (marks, stops, journal, heartbeat) always runs; ORDER_PERMISSION = AND o
   start also requires `paperbot.risk.verify_risk_config()`; aggregate risk uses r3 `AGG_RISK_CAP` (0.66).
 Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants), `tests/runtime/test_costs_limits.py`.
 Scenario 6b uses real id structure and empty bars from 2022-09-06; prices synthetic.
-Owner decision 2026-10-22: G4/G6/ruin floor disabled by locked flags in PAPER/REPLAY only; see
+Owner decision 2026-10-22: G4/G6 disabled by locked flags in PAPER/REPLAY only; floor $90 kept (G12), pending owner confirmation; see
 `docs/ADDENDUM_owner_decision_2026-10-22.md`. Per-trade `TRADE_METRICS` carry the counterfactual fields.
 History note: commit b6041f9 on its own fails the runtime tests (runtime.py lands in 715246d); history not rewritten. Time-compressed replay is NOT evidence of 24h uptime.

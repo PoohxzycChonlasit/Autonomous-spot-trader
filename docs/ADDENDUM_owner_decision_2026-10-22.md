@@ -9,14 +9,20 @@ This addendum records a deviation from them for PAPER/REPLAY runs only.
 Owner decision relayed by the CIO at 04:22 ICT on 2026-10-22 (21:22 UTC on 2026-10-21).
 Scope: PAPER and REPLAY modes of `paperbot/runtime` only. No live, testnet or real-money effect.
 
-## Controls DISABLED (locked flags in `paperbot/runtime/runtime_config.json`, all `false`)
+## Controls DISABLED (locked flags in `paperbot/runtime/runtime_config.json`)
 | flag | control | when false |
 |---|---|---|
 | `daily_loss_halt_enabled` | G4 daily realized-net loss halt ($1.00 / UTC day) | no halt; journal `DECISION g4_disabled_would_close` (once per day) |
 | `dd_controls_enabled` | G6 DD 2% risk x0.5 and DD 4% halt | no reduction/halt; journal `dd_reduce_disabled_would_apply` / `dd_halt_disabled_would_halt` |
-| `ruin_floor_enabled` | T-057 $90 ruin floor (implemented as gate G12, new) | no halt; journal `ruin_floor_disabled_would_halt` |
+Shipped: `daily_loss_halt_enabled=false`, `dd_controls_enabled=false`.
+
+## Floor $90 kept, pending owner confirmation
+Risk VETO on disabling the floor: `ruin_floor_enabled=true`, `ruin_floor_usd` 90 (T-057 E_ruin). Equity < $90 -> gate G12
+halt (owner-clearable, persists across restart): no new entries; monitoring, marks, stops, heartbeat and data processing
+continue. A `false` setting (journal `ruin_floor_disabled_would_halt` only) exists in code but is not shipped.
+
 Thresholds themselves ($1.00, 2%/4%, $90, risk_pct 0.5%) are unchanged in config.
-If any flag is false and mode is not PAPER/REPLAY, the runtime refuses to start.
+If any of these flags is false and mode is not PAPER/REPLAY, the runtime refuses to start.
 Flag=true runs reproduce the original T-057/T-058 behaviour (kept as tests).
 
 ## Controls KEPT (unchanged)
@@ -35,6 +41,8 @@ This is enough to recompute a "with halts" path offline.
 - With G4 off, daily loss is bounded only by trades per day x per-trade loss: roughly ~$11/day inferred.
 - Total loss before the sizing floor stops entries is roughly ~$22-23: entries stop near ~$78 equity, because
   0.5% x equity / 1.95% < $20 min notional below $78.
+- With the $90 floor kept, entries stop at equity < $90 (about $10 total loss from $100), before the ~$78 sizing floor;
+  a single gap can still take equity below $90 by more than $0.50.
 - Gaps, slippage and outages can exceed the $0.50 per-trade cap (T-057 sec 4.3); none of these figures is guaranteed.
 
 ## Comparability
