@@ -20,6 +20,16 @@ def b(t, o, h=None, l=None, c=None):
     return {"open_time": t, "open": o, "high": max(o, c, h or o), "low": min(o, c, l or o), "close": c}
 
 
+def halts_config(root):
+    import hashlib
+    p = os.path.join(root, "_cfg_halts", "runtime_config.json")
+    if not os.path.exists(p):
+        os.makedirs(os.path.dirname(p)); c = json.load(open(RUNTIME_CONFIG))
+        c.update(daily_loss_halt_enabled=True, dd_controls_enabled=True); raw = json.dumps(c).encode()
+        open(p, "wb").write(raw); open(p + ".sha256", "w").write(hashlib.sha256(raw).hexdigest())
+    return p
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp(); self.clock = ManualClock(T0)
@@ -27,8 +37,12 @@ class Base(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.d, ignore_errors=True)
 
+    halts = False          # True = owner flags G4/G6 enabled (original T-057 behaviour), via a locked temp copy
+
     def rt(self, **kw):
         kw.setdefault("engineering_edge_factor", 1.0)
+        if self.halts:
+            kw.setdefault("runtime_config", halts_config(self.d))
         return Runtime(self.d, self.clock, **kw)
 
     def feed(self, rt, bar, lag=0):
@@ -86,6 +100,7 @@ class TestScenarios(Base):
 
     # 2. Day boundary with G4 tripped
     def test_02_day_boundary(self):
+        self.halts = True                                              # flag=true variant (original behaviour)
         rt = self.rt(); t = self.warm(rt, T0 + 22 * H + 40 * M)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1900.0))          # gap through stop: -1.2 - fees
@@ -105,6 +120,7 @@ class TestScenarios(Base):
 
     # 3. wins then losses: no martingale, no profit cap, G4 at -1.00, DD 2% halves / 4% halts
     def test_03_wins_losses_and_thresholds(self):
+        self.halts = True                                              # flag=true variant (original behaviour)
         rt = self.rt(); t = self.warm(rt, T0 + 1 * H)
         for _ in range(10):                                                 # 10 wins day 1
             rt.signal = (lambda tt: lambda bar, r: "LONG" if bar["open_time"] == tt else ("EXIT" if bar["open_time"] == tt + M else None))(t)
@@ -129,6 +145,7 @@ class TestScenarios(Base):
         self.assertTrue(any("G4" in p["closed_gates"] for p in self.decisions(rt, "entry_blocked")))
 
     def test_03b_drawdown_2pct_halves_4pct_halts(self):
+        self.halts = True                                              # flag=true variant (original behaviour)
         rt = self.rt(); t = self.warm(rt, T0 + 1 * H)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1845.0))      # loss 1.86 + fees 0.048+0.04428 = 1.95228 -> DD 1.952%
@@ -277,6 +294,7 @@ class TestScenarios(Base):
 
     # 10. risk halt while monitoring; persistence; DD halt not cleared by day roll
     def test_10_halt_while_monitoring(self):
+        self.halts = True                                              # flag=true variant (original behaviour)
         rt = self.rt(); t = self.warm(rt, T0 + 7 * H)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1650.0))
@@ -294,6 +312,12 @@ class TestScenarios(Base):
 
     # 11. consecutive losses below thresholds never stop
     def test_11_consecutive_losses_no_halt(self):
+        for flags_on in (True, False):
+            with self.subTest(halts=flags_on):
+                self.tearDown(); self.setUp(); self.halts = flags_on
+                self._t11()
+
+    def _t11(self):
         rt = self.rt(); notionals = []
         for day in range(3):
             t = self.warm(rt, T0 + day * 86400 + 1 * H)
@@ -311,6 +335,7 @@ class TestScenarios(Base):
 
     # 12. daily ES exhausted then restart same UTC day with an open position
     def test_12_daily_es_restart(self):
+        self.halts = True                                              # flag=true variant (original behaviour)
         rt = self.rt(); t = self.warm(rt, T0 + 1 * H)
         for _ in range(2):
             t = self.lose(rt, t)                                      # 2 x 0.33552
@@ -358,6 +383,7 @@ class TestScenarios(Base):
 
     # 14. R-3 clear_halt approvals in the hash chain
     def test_14_clear_halt_approval(self):
+        self.halts = True                                              # flag=true variant (original behaviour)
         rt = self.rt(); t = self.warm(rt, T0 + 9 * H)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1650.0))
@@ -418,8 +444,8 @@ class TestInvariants(Base):
         with self.assertRaises(ModeRefused):
             LiveSource()
         for m in ("LIVE_DISABLED", "TESTNET"):
-            with self.assertRaises(ModeRefused):
-                Runtime(self.d, self.clock, mode=m)
+            with self.assertRaises(RefuseStart):                  # shipped owner flags false -> refused first
+                Runtime(self.d, self.clock, mode=m)               # (all-true flags -> ModeRefused: test_owner_flags F1)
 
     def test_default_symbol_eth_and_btc_infeasible(self):
         rt = Runtime(self.d, self.clock); self.assertEqual(rt.symbol, "ETHUSDT")

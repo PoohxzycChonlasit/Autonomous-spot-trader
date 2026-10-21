@@ -5,7 +5,7 @@ loss-count shutdown: MONITOR (marks, stops, journal, heartbeat) runs under every
 ORDER_PERMISSION (= AND of gates G1-G11 + G8b) blocks NEW entries. Exits are never gated.
 All limits are read from sha-locked config files; a checksum mismatch refuses start."""
 import hashlib, json, math, os
-from paperbot.config import require_sim_mode
+from paperbot.config import Mode, require_sim_mode
 from paperbot.core.lifecycle_v4 import NetworkTimeout, client_order_id
 from paperbot.core.virtual_ledger_r3 import AGG_RISK_CAP
 from paperbot.risk import RiskConfigError, verify_risk_config
@@ -19,6 +19,8 @@ RISK_CONFIG = os.path.join(REPO, "futures", "risk_config.json")
 RUNTIME_CONFIG = os.path.join(HERE, "runtime_config.json")
 STRATEGY_CONFIG = os.path.join(HERE, "strategy_T055_v3.json")
 LABEL = "NOT A PROFIT FORECAST"
+SIGNAL_STATUS = "UNVALIDATED_SIGNAL"
+FLAG_KEYS = ("daily_loss_halt_enabled", "dd_controls_enabled", "ruin_floor_enabled")
 SIDE = {"LONG": 1, "SHORT": -1}
 
 
@@ -124,9 +126,12 @@ class Runtime:
     def __init__(self, state_dir, clock, mode="PAPER", symbol="ETHUSDT", interval=60, equity=100.0, signal=None,
                  broker=None, risk_config=RISK_CONFIG, runtime_config=RUNTIME_CONFIG,
                  strategy_config=STRATEGY_CONFIG, engineering_edge_factor=None, seed=0):
+        self.cfg = load_locked(runtime_config)
+        self.flags = {k: bool(self.cfg[k]) for k in FLAG_KEYS}
+        if Mode(mode) not in (Mode.PAPER, Mode.REPLAY) and not all(self.flags.values()):
+            raise RefuseStart("owner disable flags are valid only in PAPER/REPLAY: %s" % self.flags)
         self.mode = require_sim_mode(mode)                                   # G1
         self.risk_cfg = load_locked(risk_config)
-        self.cfg = load_locked(runtime_config)
         self.strat = load_locked(strategy_config)                            # G2 source
         if float(self.risk_cfg.get("max_leverage", 0)) != 1.0:               # G9
             raise RefuseStart("max_leverage must be 1 (H9)")
@@ -287,6 +292,8 @@ class Runtime:
         if any(i["status"] == "UNKNOWN" for i in self.state["intents"].values()) or \
                 any(h["gate"] == "G11" for h in act):
             g.append("G11")
+        if any(h["gate"] == "G12" for h in act):                         # T-057 $90 ruin floor (flag)
+            g.append("G12")
         return g
 
     # ---------- events
@@ -301,6 +308,8 @@ class Runtime:
                        "fees_stress_040": self.state["day_fees"].get(d, 0.0),
                        "cost_base_020_info": self.state["day_base_info"].get(d, 0.0),
                        "funding": self.state["day_funding"].get(d, 0.0),
+                       "funding_modes": self.state["day_funding_modes"].get(d, []),
+                       "signal_status": SIGNAL_STATUS, "flags": self.flags,
                        "total_equity_on_mark": self.equity(), "wallet_balance": self.state["wallet"],
                        "hwm": self.state["hwm"], "drawdown_pct": self.dd_pct(), "label": LABEL,
                        "display_tz": "Asia/Bangkok (UTC+7)"}
@@ -414,17 +423,50 @@ class Runtime:
             self._exit(self.mark, "session_flat_%s" % self.strat["flat_by_utc"])
 
     def _exit(self, price, reason):
-        p = self.state["position"]; price = float(price)
+        p = dict(self.state["position"]); price = float(price)
         gross = (price - p["entry"]) * p["qty"] * SIDE[p["side"]]
         self._ev("FILL", {"cid": p["cid"], "leg": "close", "side": p["side"], "qty": p["qty"], "price": price,
                           "gross": gross, "fee": self.fee(p["qty"], price),
                           "base_cost_info": self.base_cost_info(p["qty"], price), "day": str(self.today()), "reason": reason},
                  event_id="fill:%s:close" % p["cid"])
         self._daily_check()
+        self._risk_checks()
+        self._trade_metrics(p, reason)
+
+    def rolling_net(self, days=7):
+        t = self.today()
+        return sum(self.state["day_net"].get(str(d), 0.0) for d in range(t - days + 1, t + 1))
+
+    def _would(self):
+        d = str(self.today()); dd = self.dd_pct(); c = self.cfg
+        return {"g4_would_close": self.state["day_net"].get(d, 0.0) <= -float(c["daily_loss_usd"]) + 1e-12,
+                "g6_would_mult": 0.0 if dd >= c["dd_halt_pct"] - 1e-12 else (0.5 if dd >= c["dd_reduce_pct"] - 1e-12 else 1.0),
+                "ruin_would_halt": self.equity() < float(c["ruin_floor_usd"]) - 1e-12}
+
+    def _trade_metrics(self, p, reason):
+        """Per-trade record with enough fields to recompute a 'with halts' counterfactual later."""
+        d = str(self.today())
+        m = {"cid": p["cid"], "reason": reason, "trade_net": self.state["last_trade_net"],
+             "fees": p["open_fee"] + self.journal_close_fee(p["cid"]), "funding": p["funding"],
+             "funding_modes": p["funding_modes"], "notional": p["notional"], "side": p["side"],
+             "dd_pct": self.dd_pct(), "day": d, "day_net": self.state["day_net"].get(d, 0.0),
+             "rolling_7d_net": self.rolling_net(7), "consecutive_losses": self.state["consecutive_losses"],
+             "equity": self.equity(), "hwm": self.state["hwm"], "wallet": self.state["wallet"],
+             "risk_mult": self.state["risk_mult"], "signal_status": SIGNAL_STATUS, "flags": self.flags}
+        m.update(self._would())
+        self._ev("TRADE_METRICS", m, event_id="metrics:" + p["cid"])
+
+    def journal_close_fee(self, cid):
+        r = self.j.db.execute("SELECT payload FROM chain WHERE event_id=?", ("fill:%s:close" % cid,)).fetchone()
+        return json.loads(r[0])["fee"] if r else 0.0
 
     def _daily_check(self):
         d = str(self.today())
         if self.state["day_net"].get(d, 0.0) <= -float(self.cfg["daily_loss_usd"]) + 1e-12:
+            if not self.flags["daily_loss_halt_enabled"]:                  # owner decision: record only
+                self._ev("DECISION", {"kind": "g4_disabled_would_close", "day": d,
+                                      "day_net": self.state["day_net"][d]}, event_id="g4cf:" + d)
+                return
             self._halt("G4", "daily_net_loss_ge_%.2f" % self.cfg["daily_loss_usd"], clearable="day_roll",
                        day=self.today(), halt_id="G4:%s" % d)
 
@@ -435,6 +477,23 @@ class Runtime:
             if self.state["risk_mult"] == 0.5:
                 self._ev("RISK_MULT", {"mult": 1.0, "why": "new_hwm"}, event_id=self._uid("rm"))
         dd = self.dd_pct()
+        d = str(self.today())
+        if self.equity() < float(self.cfg["ruin_floor_usd"]) - 1e-12:
+            if self.flags["ruin_floor_enabled"]:
+                self._halt("G12", "equity_below_ruin_floor_%s" % self.cfg["ruin_floor_usd"], clearable="owner",
+                           halt_id="G12:ruin")
+            else:
+                self._ev("DECISION", {"kind": "ruin_floor_disabled_would_halt", "equity": self.equity()},
+                         event_id="ruincf:" + d)
+        if not self.flags["dd_controls_enabled"]:                          # owner decision: record only
+            hw = "%.6f" % self.state["hwm"]
+            if dd >= self.cfg["dd_reduce_pct"] - 1e-12:
+                self._ev("DECISION", {"kind": "dd_reduce_disabled_would_apply", "dd": dd, "hwm": self.state["hwm"]},
+                         event_id="ddcf2:" + hw)
+            if dd >= self.cfg["dd_halt_pct"] - 1e-12:
+                self._ev("DECISION", {"kind": "dd_halt_disabled_would_halt", "dd": dd, "hwm": self.state["hwm"]},
+                         event_id="ddcf4:" + hw)
+            return
         dd_halted = any(h["gate"] == "G6" for h in self.active_halts().values())
         if dd >= self.cfg["dd_halt_pct"] - 1e-12 and not dd_halted:
             self._ev("RISK_MULT", {"mult": 0.0, "why": "dd_ge_%s" % self.cfg["dd_halt_pct"], "dd": dd}, event_id=self._uid("rm"))

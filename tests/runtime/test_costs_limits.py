@@ -96,7 +96,8 @@ class TestCosts(Base):
             self.assertAlmostEqual(self.day(rt) - before, -24 * rate, 12)
 
     def test_C6_g4_counts_funding(self):
-        rt = self.opened("LONG")
+        from tests.runtime.test_runtime import halts_config
+        rt = self.opened("LONG", runtime_config=halts_config(self.d))      # flag=true variant
         rt.state["day_net"]                                               # day net -0.048 after entry
         self.clock.set(T0 + 8 * H)
         rt.on_funding(0.0397)                                             # 24 * 3.97% = 0.9528 -> -1.0008
@@ -112,6 +113,13 @@ class TestCosts(Base):
         self.assertAlmostEqual(rep["cost_base_020_info"], 0.048, 12)
         self.assertAlmostEqual(rep["funding"], -0.0024, 12)
         self.assertAlmostEqual(rep["realized_net"], -0.096 - 0.0024, 12)
+
+
+class TestCostsFlagsOff(Base):
+    def test_C6b_funding_counted_in_day_net_flags_off(self):
+        rt = self.opened("LONG"); self.clock.set(T0 + 8 * H); rt.on_funding(0.0397)
+        self.assertAlmostEqual(self.day(rt), -0.048 - 0.9528, 12); self.assertNotIn("G4", rt.closed_gates())
+        self.assertEqual(rt.j.events("DECISION")[-1][2]["kind"], "g4_disabled_would_close")
 
 
 class TestLimits(Base):
