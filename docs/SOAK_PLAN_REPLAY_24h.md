@@ -108,3 +108,19 @@ G4/G6 flags, RSS peak, disk used. Every number labelled UNVALIDATED_SIGNAL / NOT
 - 15m bars: fewer events than 1m; health thresholds scale with interval (stale 30 min, dead 150 min).
 - Placeholder signal means trades are engineering tests only; with flags off, losses are not halted (sizing stops ~$78).
 - Wall clock is used only by the runner (paperbot/ remains clock-injected; `test_no_wall_clock_in_core` keeps passing).
+
+## 11. Additional conditions (Risk + Validator, 2026-10-22)
+- Min equity: runtime tracks mark-based `min_equity` and `min_equity_ts_utc`; both appear in every soak heartbeat line,
+  in `summary()` and in `verdict.json`.
+- HTTP 451 or any order in state UNKNOWN => permanent halt (`clearable=never`), no retry; `run_status=HALTED`; soak verdict FAIL.
+  Enabled for the soak by the locked runtime config value `unknown_order_terminal=true` passed as a soak config copy
+  (sha recorded in START.json); default shipped value stays false.
+- START record: the runner passes `run_meta` into the journal `START` event, including the sha256 of this plan file
+  (`plan_sha256`), git HEAD, pid, boot_id and wall start (UTC + ICT). This plan file is listed in the repo SHA256SUMS.
+- Launch gate (CIO: wait for Quant's heavy jobs): the runner refuses to start unless `--confirm-no-heavy-jobs` is given
+  AND the lock file `/workspace/.heavy_jobs.lock` does not exist (path overridable with `--heavy-lock`). Refusal = exit 2,
+  nothing written.
+- `tools/soak_verify.py` has failing-first tests proving it detects: a missing heartbeat (interval > 120 s), a pid change,
+  and a broken sha chain.
+- Wording: on PASS the verdict statement is exactly "runtime ran replay 24h wall-clock once on this machine".
+  The verdict also states that it does NOT claim 24/7 live-feed capability. No other capability claims.
