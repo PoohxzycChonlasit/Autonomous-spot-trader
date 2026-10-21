@@ -72,3 +72,10 @@ BTC MMR tier1 0.40% (maint amount 0) now VERIFIED. Only step_size remains UNVERI
   in tests with a widened cap.
 - Gap through stop (LONG and SHORT): realized loss incl. fees+funding > $0.50 -> persisted halt `loss_cap_breach`
   (SQLite), survives restart, all new opens refused.
+
+## Risk directive (2026-10-22): stress_rt_pct 0.80 -> 0.40
+Worst case = q*|EP-stop| + notional*(0.40 stress + 0.5 gap + 0.05 funding)% = notional*(stop% + 0.95%) <= $0.50 (cap unchanged).
+Supersedes the R1c feasibility note. Feasible range: notional $20-25.6 (25.6*1.95% = 0.4992 ok; 25.7 -> 0.50115 reject);
+stop up to ~1.55% at notional 20 (1.54% -> 0.498 ok; 1.55% -> exactly 0.50, accepted by <= rule; 1.56% -> 0.502 reject).
+max_notional_usd 27 is unreachable under the cap (27*1.95% = 0.5265). BTC infeasible: 50*0.95% = 0.475 add-on alone,
++ >=1.0% stop = 0.975 > 0.50, and 50 > max_notional_usd 27.

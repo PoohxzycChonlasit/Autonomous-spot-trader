@@ -1,8 +1,8 @@
 {
- "_note": "T-051 risk limits. MMR/liquidation fee are per-symbol fixture fields. Checksum in risk_config.json.sha256. Single cost model: stress_rt_pct 0.80 (cost changes need separate Risk approval).",
+ "_note": "T-051 risk limits. MMR/liquidation fee are per-symbol fixture fields. Checksum in risk_config.json.sha256. Single cost model: stress_rt_pct 0.40 (Risk directive 2026-10-22; add-on 0.40+0.5 gap+0.05 funding = 0.95%).",
  "max_leverage": 1,
  "max_loss_usd": 0.5,
- "stress_rt_pct": 0.8,
+ "stress_rt_pct": 0.4,
  "gap_allowance_pct": 0.5,
  "funding_allowance_pct": 0.05,
  "stale_after_s": 60,
