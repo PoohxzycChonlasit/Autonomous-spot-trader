@@ -9,7 +9,7 @@
  "max_hold_s": 3600,
  "allowed_regime": "NORMAL",
  "min_notional_usd": 20,
- "max_notional_usd": 27,
+ "max_notional_usd": 25.6,
  "stop_min_pct": 1.0,
- "stop_max_pct": 1.7
+ "stop_max_pct": 1.0
 }

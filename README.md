@@ -10,7 +10,7 @@ Data: synthetic (seeded) or a user CSV (`ts,open,high,low,close,volume`). No Bin
 bar -> `validate` (fail closed: stale > 2x interval, future/incomplete bar, duplicate ts, out-of-order,
 missing bar, bad OHLC, misaligned -> persisted halt) -> `signal_test.NotAStrategySignal` (label
 NOT_A_STRATEGY, REPLAY/PAPER only; strategy trading is OFF by default) -> `risk.approve` (r3 bounds unchanged:
-notional 20 to 27.00 cap constant, stop 1.0-1.7%, 1 position, aggregate 0.66, net per-position loss 0.50 ->
+notional 20 to 27.00 cap constant, stop 1.0-1.7% [paperbot r3 constants; futures/risk_config.json now max_notional_usd 25.6, stop 1.0%], 1 position, aggregate 0.66, net per-position loss 0.50 ->
 halt, qty rounded down, sizing fees 0.60% + 0.2% slippage ASSUMED; limit set sha256-checksummed and compared
 with r3 constants at startup) -> `lifecycle_v4.OrderManager` (deterministic cid, per-intent lock) on
 `SimExchange` -> `virtual_ledger_r3` -> SQLite log (`decisions`, `intents`, `fills`, `halts`, `anomalies`,

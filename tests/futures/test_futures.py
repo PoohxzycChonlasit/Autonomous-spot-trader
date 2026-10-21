@@ -450,7 +450,7 @@ class T(unittest.TestCase):
         self.assertTrue(r["ok"], r)
 
 
-    # E5: liquidation incl. liquidation fee, ETH 1x isolated, stops 1.0-1.7%
+    # E5: liquidation incl. liquidation fee, ETH 1x isolated; shipped stop is 1.0% only (1.4/1.7 kept as geometry checks)
     # LONG 1x: LP = EP*(1-1/L)/(1-MMR-LF) = 0 -> distance 100%.
     # SHORT 1x: LP = EP*(1+1/L)/(1+MMR+LF) = 2*2000/1.0165 = 3935.0713231677... -> distance 96.7536%.
     def test_E5_liq_vs_stop_long_short(self):
@@ -503,7 +503,7 @@ class T(unittest.TestCase):
 
     def test_C0_shipped_config_has_bounds(self):
         cfg = json.load(open(os.path.join(FUT, "risk_config.json")))
-        for k, v in (("min_notional_usd", 20), ("max_notional_usd", 27), ("stop_min_pct", 1.0), ("stop_max_pct", 1.7)):
+        for k, v in (("min_notional_usd", 20), ("max_notional_usd", 25.6), ("stop_min_pct", 1.0), ("stop_max_pct", 1.0)):
             self.assertEqual(cfg[k], v, k)
 
     def test_C0_missing_bound_key_halts(self):
@@ -511,10 +511,10 @@ class T(unittest.TestCase):
         s, c, d = make(cfg=cfg)
         self.assertIn("config_invalid", s.halt_reasons())
 
-    def test_C1_notional_2701_rejected(self):
-        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2701.0)
-        # 0.01*2701 = 27.01 > 27 (stop 1.0% = 2673.99)
-        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2701.0, 2673.99)["reason"], "notional_above_cfg_max")
+    def test_C1_notional_2570_rejected(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2570.0)
+        # 0.01*2570 = 25.70 > 25.6 (stop 1.0% = 2544.30)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2570.0, 2544.3)["reason"], "notional_above_cfg_max")
 
     def test_C2_notional_1999_rejected(self):
         s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 1999.0)
@@ -537,19 +537,15 @@ class T(unittest.TestCase):
         r = s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1980.0)
         self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.39, 9)
 
-    def test_C6_boundary_27_and_stop_17_accepted_bounds_only(self):
-        # Under the $0.50 cap 27 notional / 1.7% stop can never pass: 27*1.95% = 0.5265, 20*2.65% = 0.53.
-        # So the cap is widened here to isolate the bound checks; real-cap behaviour asserted below.
-        wide = dict(self.SHIPPED, max_loss_usd=1.0)
-        s, c, d = make(cfg=wide); s.on_mark("ETHUSDT", 2700.0)
-        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2700.0, 2745.9)   # 27.00, stop +1.7% = 2745.90
-        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 27 * 0.0265, 9)  # 0.7155
-        s, c, d = make(cfg=wide); s.on_mark("ETHUSDT", 2700.0)
-        self.assertTrue(s.open("e1", "ETHUSDT", "LONG", 0.01, 2700.0, 2673.0)["ok"])   # 27.00, stop 1.0%
-        s, c, d = make(cfg=wide); s.on_mark("ETHUSDT", 2000.0)
-        self.assertTrue(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1966.0)["ok"])   # 20.00, stop 1.7%
+    def test_C6_boundary_256_and_stop_10_bounds(self):
+        # New bounds: notional <= 25.6, stop exactly 1.0%. 25.6*1.95% = 0.4992 <= 0.50 passes the real cap.
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2560.0)
+        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2560.0, 2585.6)   # 25.60, stop +1.0%
+        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 25.6 * 0.0195, 9)
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1966.0)["reason"], "stop_too_wide")   # 1.7% now out
         s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2700.0)
-        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2700.0, 2673.0)["reason"], "worst_case_gt_cap")
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2700.0, 2673.0)["reason"], "notional_above_cfg_max")
 
     # Owner-approved limits (2026-10-22): max_notional_usd 27 -> 25.6, stop_max_pct 1.7 -> 1.0
     def test_L1_shipped_new_limits(self):
@@ -632,8 +628,12 @@ class T(unittest.TestCase):
         self.assertEqual(cfg["stress_rt_pct"], 0.40); self.assertEqual(cfg["max_loss_usd"], 0.50)
         self.assertEqual(cfg["gap_allowance_pct"], 0.50); self.assertEqual(cfg["funding_allowance_pct"], 0.05)
 
-    def _d(self, px, stop, side="LONG"):
-        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", px)
+    # Cap hand-calcs (D2-D5) use the pre-2026-10-22 wide bounds (27 / 1.7%) to isolate the $0.50 cap;
+    # under the shipped bounds (25.6 / 1.0%) the bound check rejects first (asserted in each test).
+    WIDE_BOUNDS = dict(SHIPPED, max_notional_usd=27, stop_max_pct=1.7)
+
+    def _d(self, px, stop, side="LONG", cfg=None):
+        s, c, d = make(cfg=cfg or self.SHIPPED); s.on_mark("ETHUSDT", px)
         return s.open("e1", "ETHUSDT", side, 0.01, px, stop)
 
     def test_D1_256_stop_10_accepted(self):
@@ -641,19 +641,23 @@ class T(unittest.TestCase):
         self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.4992, 9)
 
     def test_D2_257_stop_10_rejected_by_cap(self):
-        r = self._d(2570.0, 2544.3)            # 25.7 * 1.95% = 0.50115 > 0.50
+        self.assertEqual(self._d(2570.0, 2544.3)["reason"], "notional_above_cfg_max")   # shipped bounds
+        r = self._d(2570.0, 2544.3, cfg=self.WIDE_BOUNDS)            # 25.7 * 1.95% = 0.50115 > 0.50
         self.assertEqual(r["reason"], "worst_case_gt_cap"); self.assertAlmostEqual(r["worst_case"], 0.50115, 9)
 
     def test_D3_20_stop_154_accepted(self):
-        r = self._d(2000.0, 1969.2)            # 20 * (1.54+0.95)% = 20*2.49% = 0.498 ; (1.55% would be exactly 0.50)
+        self.assertEqual(self._d(2000.0, 1969.2)["reason"], "stop_too_wide")   # shipped bounds
+        r = self._d(2000.0, 1969.2, cfg=self.WIDE_BOUNDS)            # 20 * (1.54+0.95)% = 20*2.49% = 0.498 ; (1.55% would be exactly 0.50)
         self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.498, 9)
 
     def test_D4_20_stop_156_rejected_by_cap(self):
-        r = self._d(2000.0, 1968.8)            # 20 * 2.51% = 0.502
+        self.assertEqual(self._d(2000.0, 1968.8)["reason"], "stop_too_wide")   # shipped bounds
+        r = self._d(2000.0, 1968.8, cfg=self.WIDE_BOUNDS)            # 20 * 2.51% = 0.502
         self.assertEqual(r["reason"], "worst_case_gt_cap"); self.assertAlmostEqual(r["worst_case"], 0.502, 9)
 
     def test_D5_20_stop_160_rejected_by_cap(self):
-        r = self._d(2000.0, 1968.0)            # 20 * 2.55% = 0.51
+        self.assertEqual(self._d(2000.0, 1968.0)["reason"], "stop_too_wide")   # shipped bounds
+        r = self._d(2000.0, 1968.0, cfg=self.WIDE_BOUNDS)            # 20 * 2.55% = 0.51
         self.assertEqual(r["reason"], "worst_case_gt_cap"); self.assertAlmostEqual(r["worst_case"], 0.51, 9)
 
     def test_D6_short_side_same_math(self):
