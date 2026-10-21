@@ -627,8 +627,10 @@ class Runtime:
         self._open_fill(cid, order, px)
 
     def _open_fill(self, cid, order, px):
+        eq = self.equity()                                               # pre-entry equity, for leverage audit
         self._ev("FILL", {"cid": cid, "leg": "open", "side": order["side"], "qty": order["qty"], "price": px,
-                          "stop": order["stop"], "notional": order["notional"], "fee": self.fee(order["qty"], px),
+                          "stop": order["stop"], "notional": float(order["qty"]) * float(px), "equity": eq,
+                          "sized_notional": order["notional"], "fee": self.fee(order["qty"], px),
                           "base_cost_info": self.base_cost_info(order["qty"], px), "ts": self.clock.now(),
                           "stop_pct": order["stop_pct"],
                           "day": str(self.today()), "label": "ENGINEERING_TEST" if self.engineering else None},

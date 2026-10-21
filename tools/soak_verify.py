@@ -34,7 +34,9 @@ def check_limits(events, symbol):
         if risk > LIM["risk_usd"] + EPS:
             f.append("risk %.4f > $0.50" % risk)
         eq = p.get("equity")
-        if eq is not None and n > float(eq) * LIM["leverage"] + EPS:
+        if eq is None:
+            f.append("entry FILL equity missing (leverage unverifiable)")
+        elif n > float(eq) * LIM["leverage"] + EPS:
             f.append("leverage %.3f > 1" % (n / float(eq)))
     return f
 
