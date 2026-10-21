@@ -27,6 +27,8 @@
  "ruin_floor_enabled": false,
  "ruin_floor_usd": 90.0,
  "_flags_note": "Owner decision 2026-10-22 04:22 ICT (docs/ADDENDUM_owner_decision_2026-10-22.md): G4 daily-loss halt and G6 DD 2%/4% controls disabled in PAPER/REPLAY only. $90 ruin floor removed: owner confirmed 04:30 ICT 2026-10-22 (21:30 UTC 2026-10-21), Risk lifted its veto. Without the floor, sizing stops entries at ~$78 equity; worst-case total loss ~$22-23; price gaps can exceed this. Thresholds unchanged and journaled as counterfactuals (ruin_would_halt etc). Any false flag outside PAPER/REPLAY refuses start.",
+ "unknown_order_terminal": false,
+ "_unknown_note": "Soak (Runtime(soak=True)) requires true: an UNKNOWN order is a permanent halt (clearable never), no retry, run_status HALTED; false in soak refuses start (tighten only). HTTP 451 always marks the run HALTED.",
  "funding_interval_s": 28800,
  "funding_source": "actual_vision",
  "funding_fallback": "assumed_replay_labelled",

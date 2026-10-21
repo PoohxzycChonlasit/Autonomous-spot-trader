@@ -126,9 +126,15 @@ class PaperBroker:
 class Runtime:
     def __init__(self, state_dir, clock, mode="PAPER", symbol="ETHUSDT", interval=60, equity=100.0, signal=None,
                  broker=None, risk_config=RISK_CONFIG, runtime_config=RUNTIME_CONFIG,
-                 strategy_config=STRATEGY_CONFIG, engineering_edge_factor=None, seed=0):
+                 strategy_config=STRATEGY_CONFIG, engineering_edge_factor=None, seed=0, soak=False, run_meta=None):
         self.cfg = load_locked(runtime_config)
         self.flags = {k: bool(self.cfg[k]) for k in FLAG_KEYS}
+        uot = self.cfg.get("unknown_order_terminal", False)
+        if not isinstance(uot, bool):
+            raise RefuseStart("unknown_order_terminal must be a boolean")
+        if soak and uot is not True:                                     # soak may only tighten
+            raise RefuseStart("soak requires unknown_order_terminal=true (UNKNOWN/451 => permanent HALTED)")
+        self.unknown_terminal = uot
         if Mode(mode) not in (Mode.PAPER, Mode.REPLAY) and not all(self.flags.values()):
             raise RefuseStart("owner disable flags are valid only in PAPER/REPLAY: %s" % self.flags)
         self.mode = require_sim_mode(mode)                                   # G1
@@ -178,7 +184,8 @@ class Runtime:
         if not ok:
             self._halt("G5", "journal_integrity:" + why, clearable="owner", halt_id="G5:integrity:%d" % now)
         if self.state["start"] is None:
-            self._ev("START", {"equity": float(equity), "symbol": symbol, "mode": self.mode.value})
+            self._ev("START", {"equity": float(equity), "symbol": symbol, "mode": self.mode.value,
+                               "soak": bool(soak), "run_meta": run_meta})
         lot = self.state["last_open_time"]
         self.prev = {"open_time": lot} if lot is not None else None
         self.cur_day = (lot + self.interval) // 86400 if lot is not None else None
@@ -436,6 +443,8 @@ class Runtime:
     def on_http_status(self, code):
         if int(code) == 451:
             self._halt("G5", "http_451_terminal_no_retry", clearable="never", halt_id="G5:http451")
+            self._ev("RUN_STATUS", {"status": "HALTED", "why": "http_451", "stale_mark_trades": self.state["stale_mark_trades"]},
+                     event_id="runstatus:halted:http451")
 
     # ---------- position management (never gated)
     def _late_flat_due(self, prev, bar):
@@ -609,6 +618,11 @@ class Runtime:
         except NetworkTimeout:
             self._ev("INTENT", {"cid": cid, "status": "UNKNOWN", "since": self.clock.now(), "order": order},
                      event_id="intent:%s:UNKNOWN" % cid)
+            if self.unknown_terminal:                                    # UNKNOWN = permanent halt, no retry/reconcile
+                self._halt("G11", "unknown_order_terminal", clearable="never", halt_id="G11:terminal:" + cid)
+                self._ev("RUN_STATUS", {"status": "HALTED", "why": "unknown_order", "cid": cid,
+                                        "stale_mark_trades": self.state["stale_mark_trades"]},
+                         event_id="runstatus:halted:" + cid)
             return
         self._open_fill(cid, order, px)
 
@@ -624,7 +638,7 @@ class Runtime:
 
     def _reconcile_unknown(self):
         for cid, i in list(self.state["intents"].items()):
-            if i["status"] != "UNKNOWN":
+            if i["status"] != "UNKNOWN" or self.state["run_status"] == "HALTED":
                 continue
             r = None
             for _ in range(int(self.cfg["max_query_attempts"])):

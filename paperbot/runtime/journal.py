@@ -89,7 +89,9 @@ def apply(state, kind, p):
             s["position"]["funding"] += a
             s["position"]["funding_modes"] = sorted(set(s["position"]["funding_modes"]) | {p["mode"]})
     elif kind == "RUN_STATUS":
-        s["run_status"] = p["status"]; s["stale_mark_trades"] = int(p["stale_mark_trades"])
+        if s["run_status"] != "HALTED":                                   # HALTED is terminal for the run
+            s["run_status"] = p["status"]
+        s["stale_mark_trades"] = int(p["stale_mark_trades"])
     elif kind == "TRADE_METRICS" and p.get("price_estimated"):
         d = str(p["day"]); s["day_stale"][d] = s["day_stale"].get(d, 0) + 1
         s["day_stale_net"][d] = s["day_stale_net"].get(d, 0.0) + float(p["trade_net"])
