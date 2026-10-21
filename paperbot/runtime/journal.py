@@ -47,7 +47,8 @@ def empty_state():
             "day_fees": {}, "day_base_info": {}, "day_funding": {},
             "day_funding_modes": {}, "consecutive_losses": 0, "last_trade_net": None,
             "day_funding_vision": {}, "day_funding_shadow": {},
-            "run_status": "OK", "stale_mark_trades": 0, "day_stale": {}, "day_stale_net": {}}
+            "run_status": "OK", "stale_mark_trades": 0, "day_stale": {}, "day_stale_net": {},
+            "min_equity": None, "min_equity_ts": None}
 
 
 def apply(state, kind, p):
@@ -55,7 +56,7 @@ def apply(state, kind, p):
     s = state
     if kind == "START":
         if s["start"] is None:
-            s["start"] = s["wallet"] = s["hwm"] = float(p["equity"])
+            s["start"] = s["wallet"] = s["hwm"] = s["min_equity"] = float(p["equity"])
     elif kind == "CID_CLAIM":
         s["cids"].append(p["cid"])
     elif kind == "INTENT":
@@ -92,6 +93,8 @@ def apply(state, kind, p):
     elif kind == "TRADE_METRICS" and p.get("price_estimated"):
         d = str(p["day"]); s["day_stale"][d] = s["day_stale"].get(d, 0) + 1
         s["day_stale_net"][d] = s["day_stale_net"].get(d, 0.0) + float(p["trade_net"])
+    elif kind == "MIN_EQUITY":
+        s["min_equity"] = float(p["equity"]); s["min_equity_ts"] = p["ts"]
     elif kind == "HWM_UPDATE":
         s["hwm"] = float(p["hwm"])
     elif kind == "RISK_MULT":

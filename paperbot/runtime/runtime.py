@@ -512,6 +512,8 @@ class Runtime:
                       "wins": sum(1 for x in main if x > 0), "losses": sum(1 for x in main if x < 0)},
              "stale_mark": {"trades": len(bad), "net": sum(bad), "note": "estimated exit price; excluded from main"},
              "run_status": self.state["run_status"], "signal_status": SIGNAL_STATUS, "label": LABEL,
+             "min_equity": self.state["min_equity"],
+             "min_equity_ts_utc": iso_utc(self.state["min_equity_ts"]) if self.state["min_equity_ts"] is not None else None,
              "funding_booked_mode": self.funding_source, "flags": self.flags}
         self._ev("RUN_SUMMARY", s, event_id=self._uid("summary"))
         return s
@@ -545,6 +547,8 @@ class Runtime:
 
     def _risk_checks(self):
         eq = self.equity()
+        if self.state.get("min_equity") is None or eq < self.state["min_equity"] - 1e-12:     # mark-based low
+            self._ev("MIN_EQUITY", {"equity": eq, "ts": self.clock.now()}, event_id=self._uid("mineq"))
         if eq > self.state["hwm"] + 1e-12:
             self._ev("HWM_UPDATE", {"hwm": eq}, event_id=self._uid("hwm"))
             if self.state["risk_mult"] == 0.5:
@@ -687,7 +691,8 @@ class Runtime:
               "last_event_open_time": self.prev["open_time"] if self.prev else None,
               "lag_s": (now - self.health.last_event_t) if self.health.last_event_t is not None else None,
               "equity": self.equity(), "open_positions": 1 if self.state["position"] else 0,
-              "halts": sorted(self.active_halts()), "label": LABEL}
+              "halts": sorted(self.active_halts()), "label": LABEL, "run_status": self.state["run_status"],
+              "min_equity": self.state["min_equity"], "min_equity_ts": self.state["min_equity_ts"]}
         with open(self.hb_path, "a", encoding="utf-8") as f:
             f.write(canonical(hb) + "\n"); f.flush(); os.fsync(f.fileno())
         atomic_write(self.health_path, canonical(hb))
