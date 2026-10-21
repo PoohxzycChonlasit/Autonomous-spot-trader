@@ -10,7 +10,8 @@ OK = {"leg": "open", "notional": 25.6, "stop_pct": 0.01, "qty": 0.0128, "price":
 class Trade(S.Base):
     def trade(self, broker=None):
         rt = Runtime(os.path.join(self.d, "s"), self.clock, engineering_edge_factor=1.0, broker=broker or PaperBroker(),
-                     runtime_config=S.cfg_copy(self.d, funding_source="assumed_replay"))
+                     soak=True,               # entry equity / RECONCILE are soak-only audit records (golden test C)
+                     runtime_config=S.cfg_copy(self.d, funding_source="assumed_replay", unknown_order_terminal=True))
         t = self.warm(rt, S.T0 + S.H)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         eq0 = rt.equity()

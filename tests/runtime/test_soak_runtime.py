@@ -35,9 +35,9 @@ class Base(unittest.TestCase):
 
 
 class TestMinEquity(Base):
-    def _rt(self):
-        rt = Runtime(os.path.join(self.d, "s"), self.clock, engineering_edge_factor=1.0,
-                     runtime_config=cfg_copy(self.d, funding_source="assumed_replay"))
+    def _rt(self, soak=True):                       # MIN_EQUITY journal events are soak-only (golden test C)
+        rt = Runtime(os.path.join(self.d, "s%d" % soak), self.clock, engineering_edge_factor=1.0, soak=soak,
+                     runtime_config=cfg_copy(self.d, funding_source="assumed_replay", unknown_order_terminal=soak))
         t = self.warm(rt, T0 + H)
         rt.signal = lambda bar, r: "LONG" if bar["open_time"] == t else None
         self.feed(rt, b(t, 2000.0)); self.feed(rt, b(t + M, 1990.0)); self.feed(rt, b(t + 2 * M, 2000.0))
@@ -64,6 +64,12 @@ class TestMinEquity(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_M4_nonsoak_tracks_in_memory_without_journal_events(self):
+        rt, t = self._rt(soak=False)
+        self.assertEqual(list(rt.j.events("MIN_EQUITY")), [])
+        self.assertAlmostEqual(rt.summary().get("min_equity") or 0.0, 99.832, 12)
+        self.assertEqual(rt.summary().get("min_equity_ts_utc"), "2026-01-01T01:06:00Z")
 
 
 class TestUnknownTerminal(Base):

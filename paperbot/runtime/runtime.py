@@ -135,6 +135,7 @@ class Runtime:
         if soak and uot is not True:                                     # soak may only tighten
             raise RefuseStart("soak requires unknown_order_terminal=true (UNKNOWN/451 => permanent HALTED)")
         self.unknown_terminal = uot
+        self.soak = bool(soak)          # soak-only audit records (MIN_EQUITY, RECONCILE, entry equity); non-soak journal unchanged
         if Mode(mode) not in (Mode.PAPER, Mode.REPLAY) and not all(self.flags.values()):
             raise RefuseStart("owner disable flags are valid only in PAPER/REPLAY: %s" % self.flags)
         self.mode = require_sim_mode(mode)                                   # G1
@@ -184,8 +185,11 @@ class Runtime:
         if not ok:
             self._halt("G5", "journal_integrity:" + why, clearable="owner", halt_id="G5:integrity:%d" % now)
         if self.state["start"] is None:
-            self._ev("START", {"equity": float(equity), "symbol": symbol, "mode": self.mode.value,
-                               "soak": bool(soak), "run_meta": run_meta})
+            sp = {"equity": float(equity), "symbol": symbol, "mode": self.mode.value}
+            if self.soak:
+                sp.update(soak=True, run_meta=run_meta)
+            self._ev("START", sp)
+        self._mem_min = (self.state["min_equity"], self.state["min_equity_ts"])
         lot = self.state["last_open_time"]
         self.prev = {"open_time": lot} if lot is not None else None
         self.cur_day = (lot + self.interval) // 86400 if lot is not None else None
@@ -493,7 +497,8 @@ class Runtime:
                           "base_cost_info": self.base_cost_info(p["qty"], price), "day": str(self.today()), "reason": reason,
                           "exit_source": exit_source, "price_estimated": price_estimated},
                  event_id="fill:%s:close" % p["cid"])
-        self._reconcile("close", p["cid"], price)
+        if self.soak:
+            self._reconcile("close", p["cid"], price)
         self._daily_check()
         self._risk_checks()
         self._trade_metrics(p, reason, exit_source, price_estimated)
@@ -522,8 +527,8 @@ class Runtime:
                       "wins": sum(1 for x in main if x > 0), "losses": sum(1 for x in main if x < 0)},
              "stale_mark": {"trades": len(bad), "net": sum(bad), "note": "estimated exit price; excluded from main"},
              "run_status": self.state["run_status"], "signal_status": SIGNAL_STATUS, "label": LABEL,
-             "min_equity": self.state["min_equity"],
-             "min_equity_ts_utc": iso_utc(self.state["min_equity_ts"]) if self.state["min_equity_ts"] is not None else None,
+             "min_equity": self.min_equity()[0],
+             "min_equity_ts_utc": iso_utc(self.min_equity()[1]) if self.min_equity()[1] is not None else None,
              "funding_booked_mode": self.funding_source, "flags": self.flags}
         self._ev("RUN_SUMMARY", s, event_id=self._uid("summary"))
         return s
@@ -555,10 +560,17 @@ class Runtime:
             self._halt("G4", "daily_net_loss_ge_%.2f" % self.cfg["daily_loss_usd"], clearable="day_roll",
                        day=day, halt_id="G4:%s" % d)
 
+    def min_equity(self):
+        return (self.state["min_equity"], self.state["min_equity_ts"]) if self.soak else self._mem_min
+
     def _risk_checks(self):
         eq = self.equity()
-        if self.state.get("min_equity") is None or eq < self.state["min_equity"] - 1e-12:     # mark-based low
-            self._ev("MIN_EQUITY", {"equity": eq, "ts": self.clock.now()}, event_id=self._uid("mineq"))
+        lo = self.min_equity()[0]
+        if lo is None or eq < lo - 1e-12:                                                     # mark-based low
+            if self.soak:
+                self._ev("MIN_EQUITY", {"equity": eq, "ts": self.clock.now()}, event_id=self._uid("mineq"))
+            else:
+                self._mem_min = (eq, self.clock.now())                     # in-memory only: journal unchanged
         if eq > self.state["hwm"] + 1e-12:
             self._ev("HWM_UPDATE", {"hwm": eq}, event_id=self._uid("hwm"))
             if self.state["risk_mult"] == 0.5:
@@ -628,16 +640,17 @@ class Runtime:
         self._open_fill(cid, order, px)
 
     def _open_fill(self, cid, order, px):
-        eq = self.equity()                                               # pre-entry equity, for leverage audit
-        self._ev("FILL", {"cid": cid, "leg": "open", "side": order["side"], "qty": order["qty"], "price": px,
-                          "stop": order["stop"], "notional": float(order["qty"]) * float(px), "equity": eq,
-                          "sized_notional": order["notional"], "fee": self.fee(order["qty"], px),
-                          "base_cost_info": self.base_cost_info(order["qty"], px), "ts": self.clock.now(),
-                          "stop_pct": order["stop_pct"],
-                          "day": str(self.today()), "label": "ENGINEERING_TEST" if self.engineering else None},
-                 event_id="fill:%s:open" % cid)
+        fp = {"cid": cid, "leg": "open", "side": order["side"], "qty": order["qty"], "price": px,
+              "stop": order["stop"], "notional": order["notional"], "fee": self.fee(order["qty"], px),
+              "base_cost_info": self.base_cost_info(order["qty"], px), "ts": self.clock.now(),
+              "stop_pct": order["stop_pct"],
+              "day": str(self.today()), "label": "ENGINEERING_TEST" if self.engineering else None}
+        if self.soak:                                                     # leverage audit: pre-entry equity + actual notional
+            fp.update(equity=self.equity(), notional=float(order["qty"]) * float(px), sized_notional=order["notional"])
+        self._ev("FILL", fp, event_id="fill:%s:open" % cid)
         self._ev("INTENT", {"cid": cid, "status": "FILLED", "order": order}, event_id="intent:%s:FILLED" % cid)
-        self._reconcile("open", cid, px)
+        if self.soak:
+            self._reconcile("open", cid, px)
         self._daily_check()
 
     def _reconcile(self, leg, cid, px):
@@ -728,7 +741,7 @@ class Runtime:
               "lag_s": (now - self.health.last_event_t) if self.health.last_event_t is not None else None,
               "equity": self.equity(), "open_positions": 1 if self.state["position"] else 0,
               "halts": sorted(self.active_halts()), "label": LABEL, "run_status": self.state["run_status"],
-              "min_equity": self.state["min_equity"], "min_equity_ts": self.state["min_equity_ts"]}
+              "min_equity": self.min_equity()[0], "min_equity_ts": self.min_equity()[1]}
         with open(self.hb_path, "a", encoding="utf-8") as f:
             f.write(canonical(hb) + "\n"); f.flush(); os.fsync(f.fileno())
         atomic_write(self.health_path, canonical(hb))
