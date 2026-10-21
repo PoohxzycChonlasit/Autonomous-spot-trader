@@ -1,0 +1,18 @@
+{
+ "source": "REPORTED by operator in T-051/T-052 task text; NOT fetched from exchange; awaiting Validator",
+ "timestamp": "2026-10-21T18:13:00Z",
+ "symbols": {
+  "BTCUSDT": {
+   "min_notional": 50,
+   "lot_step": null,
+   "taker_fee": 0.0005,
+   "status": "PENDING_VALIDATOR"
+  },
+  "ETHUSDT": {
+   "min_notional": 20,
+   "lot_step": null,
+   "taker_fee": 0.0005,
+   "status": "PENDING_VALIDATOR"
+  }
+ }
+}

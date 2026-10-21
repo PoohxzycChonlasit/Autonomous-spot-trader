@@ -1,0 +1,12 @@
+{
+ "_note": "T-051 risk limits. mmr_UNVERIFIED is an unverified parameter (not fetched). Checksum in risk_config.json.sha256.",
+ "max_leverage": 1,
+ "max_loss_usd": 0.5,
+ "stress_rt_pct": 0.8,
+ "gap_allowance_pct": 0.5,
+ "funding_allowance_pct": 0.05,
+ "stale_after_s": 60,
+ "max_hold_s": 3600,
+ "mmr_UNVERIFIED": 0.004,
+ "allowed_regime": "NORMAL"
+}
