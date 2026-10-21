@@ -26,7 +26,10 @@ def check_limits(events, symbol):
         open_n += 1
         if open_n > 1:
             f.append("single position violated")
-        n = float(p["notional"]); sp = float(p["stop_pct"]); risk = float(p["qty"]) * float(p["price"]) * sp
+        try:
+            n = float(p["notional"]); sp = float(p["stop_pct"]); risk = float(p["qty"]) * float(p["price"]) * sp
+        except (KeyError, TypeError, ValueError) as e:
+            f.append("entry FILL fields missing/invalid (%s): limits unverifiable" % e); continue
         if n > LIM["notional"] + EPS:
             f.append("notional %.4f > 25.6" % n)
         if abs(sp - LIM["stop_pct"]) > EPS:
@@ -124,7 +127,10 @@ def verify(run_dir, min_hours=24.0):
     if (sp.get("run_meta") or {}).get("plan_sha256") != start.get("plan_sha256"):
         fail.append("plan sha mismatch START.json vs journal")
     fail += check_limits(evs, sp.get("symbol"))
-    st = j.replay()
+    try:
+        st = j.replay()
+    except Exception as e:                                                   # noqa: BLE001 - verdict, not a crash
+        fail.append("journal replay error (%r): state unverifiable" % e); st = {}
     halts = [k for k, p in evs if k == "HALT"]
     if st.get("run_status") != "OK":
         fail.append("run_status %s" % st.get("run_status"))
