@@ -46,7 +46,8 @@ def empty_state():
             "risk_mult": 1.0, "fills": 0, "anomalies": 0, "last_open_time": None,
             "day_fees": {}, "day_base_info": {}, "day_funding": {},
             "day_funding_modes": {}, "consecutive_losses": 0, "last_trade_net": None,
-            "day_funding_vision": {}, "day_funding_shadow": {}}
+            "day_funding_vision": {}, "day_funding_shadow": {},
+            "run_status": "OK", "stale_mark_trades": 0, "day_stale": {}, "day_stale_net": {}}
 
 
 def apply(state, kind, p):
@@ -86,6 +87,11 @@ def apply(state, kind, p):
         if s["position"] and s["position"]["cid"] == p["cid"]:
             s["position"]["funding"] += a
             s["position"]["funding_modes"] = sorted(set(s["position"]["funding_modes"]) | {p["mode"]})
+    elif kind == "RUN_STATUS":
+        s["run_status"] = p["status"]; s["stale_mark_trades"] = int(p["stale_mark_trades"])
+    elif kind == "TRADE_METRICS" and p.get("price_estimated"):
+        d = str(p["day"]); s["day_stale"][d] = s["day_stale"].get(d, 0) + 1
+        s["day_stale_net"][d] = s["day_stale_net"].get(d, 0.0) + float(p["trade_net"])
     elif kind == "HWM_UPDATE":
         s["hwm"] = float(p["hwm"])
     elif kind == "RISK_MULT":

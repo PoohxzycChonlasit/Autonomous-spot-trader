@@ -341,6 +341,9 @@ class Runtime:
                                                       + self.state["day_funding_shadow"].get(d, 0.0),
                        "funding_comparison_label": "SIDE_BY_SIDE_NOT_COMPARABLE_AS_EDGE_EVIDENCE",
                        "signal_status": SIGNAL_STATUS, "flags": self.flags,
+                       "stale_mark_trades": self.state["day_stale"].get(d, 0),
+                       "stale_mark_net": self.state["day_stale_net"].get(d, 0.0),
+                       "run_status": self.state["run_status"],
                        "total_equity_on_mark": self.equity(), "wallet_balance": self.state["wallet"],
                        "hwm": self.state["hwm"], "drawdown_pct": self.dd_pct(), "label": LABEL,
                        "display_tz": "Asia/Bangkok (UTC+7)"}
@@ -426,7 +429,7 @@ class Runtime:
                                   "delay": self.health.delays[-1] if a == "RECONNECT" else None},
                      event_id=self._uid("health"))
         self._assumed_funding()
-        self._manage_flat()
+        self._manage_flat(stale=True)                                    # no bar: only the last-known mark exists
         self._heartbeat()
         return acts
 
@@ -466,20 +469,29 @@ class Runtime:
                     self._exit(p["stop"], "stop")
         self._manage_flat()
 
-    def _manage_flat(self):
+    def _manage_flat(self, stale=False):
         if self.state["position"] and minute_of_day(self.clock.now()) >= self.flat_by and self.mark is not None:
-            self._exit(self.mark, "session_flat_%s" % self.strat["flat_by_utc"])
+            if stale:
+                self._exit(self.mark, "late_flat_stale_mark", exit_source="last_known_mark", price_estimated=True)
+            else:
+                self._exit(self.mark, "session_flat_%s" % self.strat["flat_by_utc"])
 
-    def _exit(self, price, reason):
+    def _exit(self, price, reason, exit_source="bar", price_estimated=False):
         p = dict(self.state["position"]); price = float(price)
         gross = (price - p["entry"]) * p["qty"] * SIDE[p["side"]]
         self._ev("FILL", {"cid": p["cid"], "leg": "close", "side": p["side"], "qty": p["qty"], "price": price,
                           "gross": gross, "fee": self.fee(p["qty"], price),
-                          "base_cost_info": self.base_cost_info(p["qty"], price), "day": str(self.today()), "reason": reason},
+                          "base_cost_info": self.base_cost_info(p["qty"], price), "day": str(self.today()), "reason": reason,
+                          "exit_source": exit_source, "price_estimated": price_estimated},
                  event_id="fill:%s:close" % p["cid"])
         self._daily_check()
         self._risk_checks()
-        self._trade_metrics(p, reason)
+        self._trade_metrics(p, reason, exit_source, price_estimated)
+        if price_estimated:
+            n = self.state["stale_mark_trades"] + 1
+            self._ev("RUN_STATUS", {"status": "DATA_DEGRADED", "stale_mark_trades": n, "cid": p["cid"],
+                                    "why": "session flat closed at last-known mark (no bars); estimated price"},
+                     event_id="runstatus:%d" % n)
 
     def rolling_net(self, days=7):
         t = self.today()
@@ -491,10 +503,23 @@ class Runtime:
                 "g6_would_mult": 0.0 if dd >= c["dd_halt_pct"] - 1e-12 else (0.5 if dd >= c["dd_reduce_pct"] - 1e-12 else 1.0),
                 "ruin_would_halt": self.equity() < float(c["ruin_floor_usd"]) - 1e-12}
 
-    def _trade_metrics(self, p, reason):
+    def summary(self):
+        """Run summary. Trades closed at an estimated (stale) price are excluded from main stats/expectancy."""
+        tm = [m for _, _, m in self.j.events("TRADE_METRICS")]
+        main = [m["trade_net"] for m in tm if not m.get("price_estimated")]
+        bad = [m["trade_net"] for m in tm if m.get("price_estimated")]
+        s = {"main": {"trades": len(main), "net": sum(main), "expectancy": sum(main) / len(main) if main else None,
+                      "wins": sum(1 for x in main if x > 0), "losses": sum(1 for x in main if x < 0)},
+             "stale_mark": {"trades": len(bad), "net": sum(bad), "note": "estimated exit price; excluded from main"},
+             "run_status": self.state["run_status"], "signal_status": SIGNAL_STATUS, "label": LABEL,
+             "funding_booked_mode": self.funding_source, "flags": self.flags}
+        self._ev("RUN_SUMMARY", s, event_id=self._uid("summary"))
+        return s
+
+    def _trade_metrics(self, p, reason, exit_source="bar", price_estimated=False):
         """Per-trade record with enough fields to recompute a 'with halts' counterfactual later."""
         d = str(self.today())
-        m = {"cid": p["cid"], "reason": reason, "trade_net": self.state["last_trade_net"],
+        m = {"cid": p["cid"], "reason": reason, "exit_source": exit_source, "price_estimated": price_estimated, "trade_net": self.state["last_trade_net"],
              "fees": p["open_fee"] + self.journal_close_fee(p["cid"]), "funding": p["funding"],
              "funding_modes": p["funding_modes"], "notional": p["notional"], "side": p["side"],
              "dd_pct": self.dd_pct(), "day": d, "day_net": self.state["day_net"].get(d, 0.0),
