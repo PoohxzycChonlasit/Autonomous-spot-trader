@@ -7,6 +7,7 @@ DAY0 = 1_790_000_000 - (1_790_000_000 % 86400)  # a UTC midnight
 
 BASE_CFG = {"max_leverage": 1, "max_loss_usd": 0.50, "stress_rt_pct": 0.80, "gap_allowance_pct": 0.50,
             "funding_allowance_pct": 0.05, "stale_after_s": 60, "max_hold_s": 3600,
+            "min_notional_usd": 0, "max_notional_usd": 1e9, "stop_min_pct": 0, "stop_max_pct": 100,
             "mmr_UNVERIFIED": 0.004, "allowed_regime": "NORMAL"}
 # Test-only SYNTHETIC fixture (status VERIFIED is synthetic, not a real exchange confirmation).
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixture_synthetic_VERIFIED.json")) as _f:
@@ -474,47 +475,14 @@ class T(unittest.TestCase):
         r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2000.0, 2020.0)
         self.assertFalse(r["ok"]); self.assertEqual(r["reason"], "liquidation_before_stop")
 
-    # cost profile futures_r1 (disabled by default): stop + 0.40% stress + 0.5% gap + 0.05% funding
-    def test_P1_profile_disabled_by_default(self):
-        s, c, d = make()
-        self.assertEqual(s.active_profile, "default")
+    # R1c: futures_r1 cost profile removed entirely (Risk: cost changes need separate approval)
+    def test_P0_no_cost_profile(self):
         cfg = json.load(open(os.path.join(FUT, "risk_config.json")))
-        self.assertEqual(cfg["stress_rt_pct"], 0.80)
-        self.assertEqual(cfg["profiles"]["futures_r1"],
-                         {"enabled": False, "base_rt_pct": 0.20, "stress_rt_pct": 0.40})
-
-    def test_P1_enable_refused_unless_all_verified(self):
-        from futures.sim import FuturesSim
-        d = tempfile.mkdtemp()
-        s = FuturesSim(Clock(DAY0), os.path.join(d, "j.sqlite"), 100.0, os.path.join(FUT, "risk_config.json"),
-                       os.path.join(FUT, "exchange_fixture.json"))
-        r = s.enable_profile("futures_r1")
-        self.assertFalse(r["ok"]); self.assertTrue(r["reason"].startswith("fixture_unverified"))
-        self.assertEqual(s.active_profile, "default")
-        fix = json.loads(json.dumps(FIX)); fix["symbols"]["ETHUSDT"]["taker_fee"]["status"] = "PENDING"
-        s2, _, _ = make(fix=fix)
-        self.assertFalse(s2.enable_profile("futures_r1")["ok"])
-        s3, _, _ = make()
-        self.assertFalse(s3.enable_profile("nope")["ok"])
-
-    def test_P1_r1_hand_calc(self):
-        cfg = dict(BASE_CFG, profiles={"futures_r1": {"enabled": False, "base_rt_pct": 0.20, "stress_rt_pct": 0.40}})
-        s, c, d = make(cfg=cfg)
-        self.assertTrue(s.enable_profile("futures_r1")["ok"]); self.assertEqual(s.active_profile, "futures_r1")
-        s.on_mark("ETHUSDT", 2120.0)
-        # stop 1.41%: 2120*1.0141 = 2149.892 -> off 0.01 tick; use qty .01 @2120, stop 2149.89 => dist 0.2989
-        # exact: 0.2989 + 21.2*0.95% (0.2014) = 0.5003 > 0.50 reject  (pure-pct 21.2*2.36% = 0.50032)
-        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2120.0, 2149.89)
-        self.assertFalse(r["ok"]); self.assertAlmostEqual(r["worst_case"], 0.5003, 9)
-        # stop 1.40% = 2149.68 (on tick): 0.2968 + 0.2014 = 0.4982 accept
-        r = s.open("e2", "ETHUSDT", "SHORT", 0.01, 2120.0, 2149.68)
-        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.4982, 9)
-
-    def test_P1_default_profile_rejects_same_trade(self):
-        s, c, d = make(); s.on_mark("ETHUSDT", 2120.0)
-        # default 0.80% stress: 0.2968 + 21.2*1.35% (0.2862) = 0.5830 reject
-        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2120.0, 2149.68)
-        self.assertFalse(r["ok"]); self.assertAlmostEqual(r["worst_case"], 0.583, 9)
+        self.assertNotIn("profiles", cfg); self.assertEqual(cfg["stress_rt_pct"], 0.80)
+        from futures import sim as m
+        self.assertFalse(hasattr(m.FuturesSim, "enable_profile"))
+        src = open(m.__file__).read()
+        self.assertNotIn("futures_r1", src); self.assertNotIn("profile", src)
 
     # E7: funding with stale mark -> persisted halt, not a silent 0.0
     def test_E7_funding_stale_mark_halts_persistently(self):
@@ -526,6 +494,110 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(s.position["funding"], 0.0, 12)
         s2 = reopen(d, c)
         self.assertTrue(s2.halted); self.assertIn("funding_stale_data", s2.halt_reasons())
+
+
+    # R1c item 2: config notional and stop-distance bounds (shipped values)
+    SHIPPED = dict(BASE_CFG, min_notional_usd=20, max_notional_usd=27, stop_min_pct=1.0, stop_max_pct=1.7)
+
+    def test_C0_shipped_config_has_bounds(self):
+        cfg = json.load(open(os.path.join(FUT, "risk_config.json")))
+        for k, v in (("min_notional_usd", 20), ("max_notional_usd", 27), ("stop_min_pct", 1.0), ("stop_max_pct", 1.7)):
+            self.assertEqual(cfg[k], v, k)
+
+    def test_C0_missing_bound_key_halts(self):
+        cfg = dict(self.SHIPPED); del cfg["stop_max_pct"]
+        s, c, d = make(cfg=cfg)
+        self.assertIn("config_invalid", s.halt_reasons())
+
+    def test_C1_notional_2701_rejected(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2701.0)
+        # 0.01*2701 = 27.01 > 27 (stop 1.0% = 2673.99)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2701.0, 2673.99)["reason"], "notional_above_cfg_max")
+
+    def test_C2_notional_1999_rejected(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 1999.0)
+        # 0.01*1999 = 19.99 < 20 (stop 1.0% = 1979.01)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 1999.0, 1979.01)["reason"], "notional_below_cfg_min")
+
+    def test_C3_stop_09pct_rejected(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1982.0)["reason"], "stop_too_tight")
+        self.assertEqual(s.open("e2", "ETHUSDT", "SHORT", 0.01, 2000.0, 2018.0)["reason"], "stop_too_tight")
+
+    def test_C4_stop_18pct_rejected(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1964.0)["reason"], "stop_too_wide")
+        self.assertEqual(s.open("e2", "ETHUSDT", "SHORT", 0.01, 2000.0, 2036.0)["reason"], "stop_too_wide")
+
+    def test_C5_boundary_20_and_stop_10_accepted_real_cap(self):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        # 20 notional, stop 1.0%: worst = 0.20 + 20*1.35% (0.27) = 0.47 <= 0.50
+        r = s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1980.0)
+        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.47, 9)
+
+    def test_C6_boundary_27_and_stop_17_accepted_bounds_only(self):
+        # Under the $0.50 cap 27 notional / 1.7% stop can never pass: min worst 27*2.35% = 0.6345, 20*3.05% = 0.61.
+        # So the cap is widened here to isolate the bound checks; real-cap behaviour asserted below.
+        wide = dict(self.SHIPPED, max_loss_usd=1.0)
+        s, c, d = make(cfg=wide); s.on_mark("ETHUSDT", 2700.0)
+        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2700.0, 2745.9)   # 27.00, stop +1.7% = 2745.90
+        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 27 * 0.0305, 9)  # 0.8235
+        s, c, d = make(cfg=wide); s.on_mark("ETHUSDT", 2700.0)
+        self.assertTrue(s.open("e1", "ETHUSDT", "LONG", 0.01, 2700.0, 2673.0)["ok"])   # 27.00, stop 1.0%
+        s, c, d = make(cfg=wide); s.on_mark("ETHUSDT", 2000.0)
+        self.assertTrue(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1966.0)["ok"])   # 20.00, stop 1.7%
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2700.0)
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2700.0, 2673.0)["reason"], "worst_case_gt_cap")
+
+    # R1c item 3: gap-through-stop realized loss > $0.50 -> persisted halt, refuse opens (LONG, SHORT, restart)
+    def _gap(self, side, stop, gap_mark):
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        self.assertTrue(s.open("e1", "ETHUSDT", side, 0.01, 2000.0, stop)["ok"])
+        s.on_mark("ETHUSDT", gap_mark); s.tick()
+        self.assertIsNone(s.position)
+        return s, c, d
+
+    def test_G1_long_gap_through_stop_halts(self):
+        s, c, d = self._gap("LONG", 1980.0, 1940.0)
+        # gross 0.01*(1940-2000) = -0.60 ; fees 0.0005*20 + 0.0005*19.40 = 0.0197 -> net -0.6197
+        self.assertAlmostEqual(s.closed[-1]["net"], -0.6197, 9)
+        self.assertIn("loss_cap_breach", s.halt_reasons())
+        s.on_mark("ETHUSDT", 2000.0)
+        self.assertEqual(s.open("e2", "ETHUSDT", "LONG", 0.01, 2000.0, 1980.0)["reason"], "halted")
+
+    def test_G2_short_gap_through_stop_halts(self):
+        s, c, d = self._gap("SHORT", 2020.0, 2060.0)
+        # gross 0.01*(2000-2060) = -0.60 ; fees 0.01 + 0.0103 = 0.0203 -> net -0.6203
+        self.assertAlmostEqual(s.closed[-1]["net"], -0.6203, 9)
+        self.assertIn("loss_cap_breach", s.halt_reasons())
+        s.on_mark("ETHUSDT", 2000.0)
+        self.assertEqual(s.open("e2", "ETHUSDT", "SHORT", 0.01, 2000.0, 2020.0)["reason"], "halted")
+
+    def test_G3_gap_halt_survives_restart_both_sides(self):
+        for side, stop, gm in (("LONG", 1980.0, 1940.0), ("SHORT", 2020.0, 2060.0)):
+            s, c, d = self._gap(side, stop, gm)
+            s2 = reopen(d, c)
+            self.assertTrue(s2.halted); self.assertIn("loss_cap_breach", s2.halt_reasons())
+            self.assertIsNone(s2.position)
+            s2.on_mark("ETHUSDT", 2000.0)
+            self.assertEqual(s2.open("e9", "ETHUSDT", side, 0.01, 2000.0, stop)["reason"], "halted")
+
+    def test_G4_gap_with_funding_counts(self):
+        # LONG 0.01@2000 stop 1980; funding +0.01 at mark 2000 -> LONG pays 0.01*2000*0.01 = 0.20
+        # gap fill 1965: gross -0.35, fees 0.01 + 0.009825 -> net -0.35 - 0.019825 - 0.20 = -0.569825 > 0.50 -> halt
+        # (without funding it would be -0.369825, no halt)
+        s, c, d = make(cfg=self.SHIPPED); s.on_mark("ETHUSDT", 2000.0)
+        self.assertTrue(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1980.0)["ok"])
+        self.assertAlmostEqual(s.apply_funding(0.01), -0.20, 9)
+        s.on_mark("ETHUSDT", 1965.0); s.tick()
+        self.assertEqual(s.closed[-1]["exit_reason"], "stop")
+        self.assertAlmostEqual(s.closed[-1]["net"], -0.569825, 9)
+        self.assertIn("loss_cap_breach", s.halt_reasons())
+
+    def test_G5_within_cap_no_halt(self):
+        s, c, d = self._gap("LONG", 1980.0, 1978.0)
+        # gross -0.22, fees 0.01 + 0.00989 -> net -0.23989 <= 0.50 -> no halt
+        self.assertAlmostEqual(s.closed[-1]["net"], -0.23989, 9); self.assertFalse(s.halted)
 
 
 if __name__ == "__main__":
