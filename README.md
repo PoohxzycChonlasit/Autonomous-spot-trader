@@ -84,6 +84,12 @@ MONITOR (marks, stops, journal, heartbeat) always runs; ORDER_PERMISSION = AND o
   as information only. The 0.95% buffer is sizing only, never charged. Funding: actual prints via `on_funding(rate)`
   (rate>0: LONG pays, SHORT receives); in replay without data, an ASSUMED 0.01%/8h x notional at each 00/08/16 UTC
   funding time crossed while open, charged as PAID for both sides (conservative), journaled `mode=assumed_replay`.
+- Funding source (shipped): `actual_vision` = T-061 ETHUSDT fundingRate (2021-12..2026-09, 5,295 rows, Validator PASS),
+  read-only from `/workspace/artifacts/T-061/raw` via `paperbot/runtime/funding_vision.py` (SHA256SUMS digest + every zip
+  verified; calc_time floored to 8h; rows >= 2026-10-01 never used; not copied into the repo). A funding time without data
+  -> `assumed_replay` fallback with `fallback=true` (or `funding_fallback=stop` -> G5 halt); never interpolated.
+  Daily reports show `funding_actual_vision` and `funding_assumed_replay` / `realized_net_assumed_replay` side by side,
+  labelled SIDE_BY_SIDE_NOT_COMPARABLE_AS_EDGE_EVIDENCE.
 - Limits: one source of truth `futures/risk_config.json` (notional, fixed stop min==max, $0.50 cap, buffer, leverage);
   start also requires `paperbot.risk.verify_risk_config()`; aggregate risk uses r3 `AGG_RISK_CAP` (0.66).
 Tests: `tests/runtime/test_runtime.py` (scenarios 1-15 + invariants), `tests/runtime/test_costs_limits.py`.
