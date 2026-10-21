@@ -188,8 +188,9 @@ class T(unittest.TestCase):
         s.on_mark("TESTUSDT", 10.0)
         r = s.open("e1", "TESTUSDT", "SHORT", 1.0, 10.0, 20.0)
         self.assertFalse(r["ok"]); self.assertEqual(r["reason"], "liquidation_before_stop")
-        self.assertAlmostEqual(s.liq_price("SHORT", 10.0), 20.0 / 1.004, 9)
-        self.assertEqual(s.liq_price("LONG", 10.0), 0.0)
+        # with liquidation fee: SHORT LP = 2*10/(1+0.004+0.0125) = 20/1.0165
+        self.assertAlmostEqual(s.liq_price("TESTUSDT", "SHORT", 10.0), 20.0 / 1.0165, 9)
+        self.assertEqual(s.liq_price("TESTUSDT", "LONG", 10.0), 0.0)
 
     def test_07_short_gap_through_stop_halts(self):
         s, c, d = self.opened("SHORT")                             # stop 10.05
@@ -318,28 +319,57 @@ class T(unittest.TestCase):
         d = tempfile.mkdtemp(); c = Clock(DAY0)
         s = FuturesSim(c, os.path.join(d, "j.sqlite"), 100.0, os.path.join(FUT, "risk_config.json"),
                        os.path.join(FUT, "exchange_fixture.json"))
+        s.on_mark("ETHUSDT", 2000.0)
+        # ETH: every used field VERIFIED except step_size -> still refused
+        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1990.0)["reason"], "fixture_unverified:step_size")
+        s.on_mark("BTCUSDT", 60000.0)
+        self.assertTrue(s.open("e2", "BTCUSDT", "LONG", 0.001, 60000.0, 59900.0)["reason"].startswith("fixture_unverified"))
+
+    def test_12_shipped_fixture_per_field_status(self):
         fx = json.load(open(os.path.join(FUT, "exchange_fixture.json")))
         self.assertTrue(fx["source"] and fx["timestamp"])
-        self.assertEqual(fx["symbols"]["BTCUSDT"]["min_notional"], 50)
-        self.assertEqual(fx["symbols"]["ETHUSDT"]["min_notional"], 20)
-        for sym in ("BTCUSDT", "ETHUSDT"):
-            self.assertEqual(fx["symbols"][sym]["status"], "PENDING_VALIDATOR")
-        s.on_mark("ETHUSDT", 2000.0)
-        self.assertEqual(s.open("e1", "ETHUSDT", "LONG", 0.01, 2000.0, 1990.0)["reason"], "fixture_unverified")
+        exp = {"BTCUSDT": dict(taker_fee=(0.0005, "VERIFIED"), maker_fee=(0.0002, "VERIFIED"),
+                               min_qty=("0.001", "VERIFIED"), tick_size=("0.10", "VERIFIED"),
+                               liquidation_fee=(0.0125, "VERIFIED"), min_notional=(50, "VERIFIED"),
+                               step_size=(None, "UNVERIFIED"), maintenance_margin_rate=(None, "UNVERIFIED")),
+               "ETHUSDT": dict(taker_fee=(0.0005, "VERIFIED"), maker_fee=(0.0002, "VERIFIED"),
+                               min_qty=("0.001", "VERIFIED"), tick_size=("0.01", "VERIFIED"),
+                               liquidation_fee=(0.0125, "VERIFIED"), min_notional=(20, "VERIFIED"),
+                               step_size=(None, "UNVERIFIED"), maintenance_margin_rate=(0.004, "VERIFIED"))}
+        for sym, fields in exp.items():
+            for k, (v, st) in fields.items():
+                self.assertEqual(fx["symbols"][sym][k], {"value": v, "status": st}, (sym, k))
 
-    def test_12_any_non_verified_status_refuses(self):
-        for st in ("PENDING_VALIDATOR", "REPORTED", "UNVERIFIED", "verified", "", None):
-            fix = json.loads(json.dumps(FIX)); fix["symbols"]["TESTUSDT"]["status"] = st
+    def test_12_each_used_field_must_be_verified(self):
+        from futures.sim import USED_FIELDS
+        self.assertEqual(set(USED_FIELDS), {"min_notional", "step_size", "min_qty", "tick_size", "taker_fee",
+                                            "liquidation_fee", "maintenance_margin_rate"})
+        for field in USED_FIELDS:
+            for st in ("PENDING", "UNVERIFIED", "UNKNOWN", "PENDING_VALIDATOR", "verified", "", None):
+                fix = json.loads(json.dumps(FIX)); fix["symbols"]["TESTUSDT"][field]["status"] = st
+                s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
+                self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"],
+                                 "fixture_unverified:" + field, (field, st))
+            fix = json.loads(json.dumps(FIX)); del fix["symbols"]["TESTUSDT"][field]["status"]
             s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
-            self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified", st)
-        fix = json.loads(json.dumps(FIX)); del fix["symbols"]["TESTUSDT"]["status"]
+            self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified:" + field)
+
+    def test_12_verified_but_null_value_refuses(self):
+        fix = json.loads(json.dumps(FIX)); fix["symbols"]["TESTUSDT"]["step_size"]["value"] = None
         s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
-        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified")
+        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_missing_step_size")
+
+    def test_12_min_qty_and_tick(self):
+        fix = json.loads(json.dumps(FIX)); fix["symbols"]["TESTUSDT"]["min_qty"]["value"] = "1.0"
+        s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
+        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 0.6, 10.0, 9.95)["reason"], "below_min_qty")
+        s, c, d = make(); s.on_mark("TESTUSDT", 10.0)
+        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.955)["reason"], "off_tick")
 
     def test_12_missing_min_notional_refuses(self):
         fix = json.loads(json.dumps(FIX)); del fix["symbols"]["TESTUSDT"]["min_notional"]
         s, c, d = make(fix=fix); s.on_mark("TESTUSDT", 10.0)
-        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_missing_min_notional")
+        self.assertEqual(s.open("e1", "TESTUSDT", "LONG", 1.0, 10.0, 9.95)["reason"], "fixture_unverified:min_notional")
 
     def test_12_unknown_symbol_refuses(self):
         s, c, d = make(); s.on_mark("XUSDT", 10.0)
@@ -410,6 +440,85 @@ class T(unittest.TestCase):
         s, c, d = make(cfg=dict(BASE_CFG, funding_allowance_pct=0.0)); s.on_mark("ETHUSDT", 2170.0)
         r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2170.0, 2191.7)  # 21.7*2.30% = 0.4991 accepted w/o allowance
         self.assertTrue(r["ok"], r)
+
+
+    # E5: liquidation incl. liquidation fee, ETH 1x isolated, stops 1.0-1.7%
+    # LONG 1x: LP = EP*(1-1/L)/(1-MMR-LF) = 0 -> distance 100%.
+    # SHORT 1x: LP = EP*(1+1/L)/(1+MMR+LF) = 2*2000/1.0165 = 3935.0713231677... -> distance 96.7536%.
+    def test_E5_liq_vs_stop_long_short(self):
+        s, c, d = make()
+        self.assertEqual(s.liq_price("ETHUSDT", "LONG", 2000.0), 0.0)
+        self.assertAlmostEqual(s.liq_price("ETHUSDT", "SHORT", 2000.0), 3935.0713231677, 6)
+        for pct, long_stop, short_stop in ((1.0, 1980.0, 2020.0), (1.4, 1972.0, 2028.0), (1.7, 1966.0, 2034.0)):
+            # stop distance pct of entry vs liq distance: LONG 100% > pct ; SHORT 96.7536% > pct
+            self.assertAlmostEqual((2000.0 - long_stop) / 2000.0 * 100, pct, 9)
+            self.assertAlmostEqual((short_stop - 2000.0) / 2000.0 * 100, pct, 9)
+            self.assertGreater(long_stop, s.liq_price("ETHUSDT", "LONG", 2000.0))
+            self.assertLess(short_stop, s.liq_price("ETHUSDT", "SHORT", 2000.0))
+            self.assertAlmostEqual((s.liq_price("ETHUSDT", "SHORT", 2000.0) - 2000.0) / 2000.0 * 100,
+                                   96.75356615838, 6)
+
+    def test_E5_constructed_liq_before_stop_rejected(self):
+        # synthetic MMR 0.97: SHORT LP = 2*2000/(1+0.97+0.0125) = 4000/1.9825 = 2017.6545 (0.8827% away)
+        # stop 1.0% = 2020 lies beyond LP -> reject (worst case 0.01*20+... would pass: 20*2.35% = 0.47)
+        fix = json.loads(json.dumps(FIX)); fix["symbols"]["ETHUSDT"]["maintenance_margin_rate"]["value"] = 0.97
+        s, c, d = make(fix=fix); s.on_mark("ETHUSDT", 2000.0)
+        self.assertAlmostEqual(s.liq_price("ETHUSDT", "SHORT", 2000.0), 4000 / 1.9825, 9)
+        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2000.0, 2020.0)
+        self.assertFalse(r["ok"]); self.assertEqual(r["reason"], "liquidation_before_stop")
+
+    # cost profile futures_r1 (disabled by default): stop + 0.40% stress + 0.5% gap + 0.05% funding
+    def test_P1_profile_disabled_by_default(self):
+        s, c, d = make()
+        self.assertEqual(s.active_profile, "default")
+        cfg = json.load(open(os.path.join(FUT, "risk_config.json")))
+        self.assertEqual(cfg["stress_rt_pct"], 0.80)
+        self.assertEqual(cfg["profiles"]["futures_r1"],
+                         {"enabled": False, "base_rt_pct": 0.20, "stress_rt_pct": 0.40})
+
+    def test_P1_enable_refused_unless_all_verified(self):
+        from futures.sim import FuturesSim
+        d = tempfile.mkdtemp()
+        s = FuturesSim(Clock(DAY0), os.path.join(d, "j.sqlite"), 100.0, os.path.join(FUT, "risk_config.json"),
+                       os.path.join(FUT, "exchange_fixture.json"))
+        r = s.enable_profile("futures_r1")
+        self.assertFalse(r["ok"]); self.assertTrue(r["reason"].startswith("fixture_unverified"))
+        self.assertEqual(s.active_profile, "default")
+        fix = json.loads(json.dumps(FIX)); fix["symbols"]["ETHUSDT"]["taker_fee"]["status"] = "PENDING"
+        s2, _, _ = make(fix=fix)
+        self.assertFalse(s2.enable_profile("futures_r1")["ok"])
+        s3, _, _ = make()
+        self.assertFalse(s3.enable_profile("nope")["ok"])
+
+    def test_P1_r1_hand_calc(self):
+        cfg = dict(BASE_CFG, profiles={"futures_r1": {"enabled": False, "base_rt_pct": 0.20, "stress_rt_pct": 0.40}})
+        s, c, d = make(cfg=cfg)
+        self.assertTrue(s.enable_profile("futures_r1")["ok"]); self.assertEqual(s.active_profile, "futures_r1")
+        s.on_mark("ETHUSDT", 2120.0)
+        # stop 1.41%: 2120*1.0141 = 2149.892 -> off 0.01 tick; use qty .01 @2120, stop 2149.89 => dist 0.2989
+        # exact: 0.2989 + 21.2*0.95% (0.2014) = 0.5003 > 0.50 reject  (pure-pct 21.2*2.36% = 0.50032)
+        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2120.0, 2149.89)
+        self.assertFalse(r["ok"]); self.assertAlmostEqual(r["worst_case"], 0.5003, 9)
+        # stop 1.40% = 2149.68 (on tick): 0.2968 + 0.2014 = 0.4982 accept
+        r = s.open("e2", "ETHUSDT", "SHORT", 0.01, 2120.0, 2149.68)
+        self.assertTrue(r["ok"], r); self.assertAlmostEqual(r["worst_case"], 0.4982, 9)
+
+    def test_P1_default_profile_rejects_same_trade(self):
+        s, c, d = make(); s.on_mark("ETHUSDT", 2120.0)
+        # default 0.80% stress: 0.2968 + 21.2*1.35% (0.2862) = 0.5830 reject
+        r = s.open("e1", "ETHUSDT", "SHORT", 0.01, 2120.0, 2149.68)
+        self.assertFalse(r["ok"]); self.assertAlmostEqual(r["worst_case"], 0.583, 9)
+
+    # E7: funding with stale mark -> persisted halt, not a silent 0.0
+    def test_E7_funding_stale_mark_halts_persistently(self):
+        s, c, d = self.opened("LONG")
+        c.t += 61
+        r = s.apply_funding(0.0001)
+        self.assertIsNone(r)
+        self.assertIn("funding_stale_data", s.halt_reasons())
+        self.assertAlmostEqual(s.position["funding"], 0.0, 12)
+        s2 = reopen(d, c)
+        self.assertTrue(s2.halted); self.assertIn("funding_stale_data", s2.halt_reasons())
 
 
 if __name__ == "__main__":
