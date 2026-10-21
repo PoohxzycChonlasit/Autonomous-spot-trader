@@ -37,9 +37,9 @@ heartbeats. It is NOT strategy or performance evidence.
 ## 3. Window and pacing (1x wall clock, not accelerated)
 - Replay window: **2026-09-27T22:00:00Z -> 2026-09-29T02:00:00Z (28 h, 112 bars of 15m)**.
   - Why: latest complete data before 2026-10; fully inside T-061 funding coverage (last 2026-09-30T16:00Z) so every
-    funding time is `actual_vision` (no fallback); crosses two UTC midnights' worth of logic (09-28 00:00 roll and
-    09-29 00:00 roll) -> 2 daily reports; crosses 6 funding times (00/08/16 on 09-28, 00 on 09-29 ... ) ; includes two
-    23:55 force-flats and entry-window edges (01:00, 22:55); first 2 h (22:00-00:00) are warm-up.
+    funding time is `actual_vision` (no fallback); crosses two UTC midnights (09-28 00:00 and 09-29 00:00 rolls)
+    -> 2 daily reports; crosses 4 funding times (09-28 00:00/08:00/16:00, 09-29 00:00); includes two
+    23:55 force-flats (09-27 and 09-28) and entry-window edges (01:00, 22:55); first 2 h (22:00-00:00) are warm-up.
   - 28 h > 24 h gives 4 h margin for start-up/shutdown while still producing >= 24 h of steady wall time.
 - Pacing: `replay_t = window_start + (wall_monotonic_now - wall_monotonic_start)`; a bar is delivered when
   `replay_t >= open_time + 900`; `ManualClock` is set to `replay_t` (integer s). Drift check each loop: |replay_t - expected| <= 2 s.
@@ -88,7 +88,7 @@ PASS requires all of:
 1. Wall duration (END - START) >= 24 h 00 m; real start/end recorded in UTC and ICT.
 2. Heartbeat: contiguous `seq`, hash chain verifies end-to-end, `max_interval_s` <= 120, `gap_count` = 0, `missed_heartbeats` = 0.
 3. `restart_count` = 0; single pid/boot_id; manifest_before == manifest_after; 0 APPROVAL events.
-4. Journal `verify()` ok and replay == snapshot at end; 0 reconcile mismatches (G5 halts with reason other than none) .
+4. Journal `verify()` ok and replay == snapshot at end; 0 reconcile mismatches (no G5 halts of any reason).
 5. 0 HTTP 451, 0 UNKNOWN intents, 0 terminal halts; run_status != HALTED.
 6. `DATA_DEGRADED` count (stale-mark trades) = 0 expected; > 0 => FAIL-conditional (reported, needs Validator ruling).
 7. 0 unhandled exceptions (stderr empty except banner); 0 entries outside 01:00-22:55 UTC; flat at every 23:55.
