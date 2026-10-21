@@ -220,3 +220,37 @@ class TestLateFunding(Base):
         self.assertAlmostEqual(rt.state["day_net"][d1], -0.048 - 0.96, 12)
         self.assertIn("G4:" + d1, rt.state["halts"])                    # halt attributed to day1 (expired by now)
         self.assertNotIn("G4", rt.closed_gates())                       # day2 net -0.96 > -1.00
+
+
+class TestOvernightGap(Base):
+    """First bar after a gap that skipped 23:55 UTC with a position open: close at once at that bar's real price
+    (its open) plus stress cost, reason 'late_flat'. Late funding charged at the pre-gap mark: mark_source='last_known'."""
+
+    def test_O1_late_flat_on_first_bar_after_gap(self):
+        rt = self.opened("LONG", start=T0 + 22 * H + 50 * M, runtime_config=assumed_cfg(self.d))
+        self.feed(rt, {"open_time": T0 + 86400 + 5 * M, "open": 1990.0, "high": 2010.0, "low": 1985.0, "close": 2005.0})
+        self.assertIsNone(rt.state["position"])
+        closes = [p for _, _, p in rt.j.events("FILL") if p["leg"] == "close"]
+        self.assertEqual(len(closes), 1)
+        c = closes[0]
+        self.assertEqual((c["reason"], c["price"]), ("late_flat", 1990.0))
+        self.assertAlmostEqual(c["fee"], 0.012 * 1990.0 * 0.002, 12)             # stress 0.20%/side
+        self.assertAlmostEqual(c["gross"], 0.012 * (1990.0 - 2000.0), 12)
+        self.assertEqual(c["day"], str(T0 // 86400 + 1))
+
+    def test_O2_no_late_flat_without_gap(self):
+        rt = self.opened("LONG", start=T0 + 22 * H + 50 * M, runtime_config=assumed_cfg(self.d))
+        self.feed(rt, b(T0 + 22 * H + 51 * M, 2000.0))
+        self.assertIsNotNone(rt.state["position"])
+        self.assertEqual([p for _, _, p in rt.j.events("FILL") if p["leg"] == "close"], [])
+
+    def test_O3_late_funding_mark_source_last_known(self):
+        rt = self.opened("LONG", start=T0 + 15 * H + 50 * M, runtime_config=assumed_cfg(self.d))
+        self.feed(rt, b(T0 + 86400 + 5 * M, 2000.0))
+        ev = [p for _, _, p in rt.j.events("FUNDING")]
+        self.assertEqual([p.get("mark_source") for p in ev], ["last_known", "last_known"])
+        rt2d = tempfile.mkdtemp(dir=self.d); self.clock = ManualClock(T0); self.d = rt2d
+        rt = self.opened("LONG", start=T0 + 7 * H + 50 * M, runtime_config=assumed_cfg(rt2d))
+        for k in range(1, 12):
+            self.feed(rt, b(T0 + 7 * H + 50 * M + k * M, 2000.0))
+        self.assertEqual([p.get("mark_source") for _, _, p in rt.j.events("FUNDING")], ["bar_close"])
