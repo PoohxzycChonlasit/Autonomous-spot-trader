@@ -35,6 +35,61 @@ def load_csv(path):
                 for r in csv.DictReader(f)]
 
 
+Kline = namedtuple("Kline", "open_time open high low close volume close_time")   # times in epoch ms
+
+
+class KlineUnitError(ValueError):
+    """Unknown, ambiguous or mixed timestamp unit in a kline file. Fail closed: caller must halt."""
+
+
+_UNIT_DIV = {13: 1, 16: 1000}   # ms = 13 digits, us = 16 digits (Binance Vision spot >= 2025-01-01)
+
+
+def _unit_of(raw, where):
+    t = raw.strip()
+    if not t.isdigit():
+        raise KlineUnitError("non-integer timestamp %r at %s" % (raw, where))
+    n = len(t.lstrip("0") or "0")
+    if n not in _UNIT_DIV:
+        raise KlineUnitError("timestamp %s has %d digits (only ms=13 / us=16 accepted) at %s" % (t, n, where))
+    return n
+
+
+def read_klines(path):
+    """Headerless Binance Vision kline CSV. Unit detected per file from digit count; every open_time and
+    close_time in the file must share it. Returns Klines with times normalised to epoch ms."""
+    unit, out = None, []
+    with open(path, newline="") as f:
+        for i, r in enumerate(csv.reader(f), 1):
+            if not r:
+                continue
+            where = "%s line %d" % (path, i)
+            for raw in (r[0], r[6]):
+                u = _unit_of(raw, where)
+                if unit is None:
+                    unit = u
+                elif u != unit:
+                    raise KlineUnitError("mixed timestamp units in one file at %s" % where)
+            div = _UNIT_DIV[unit]
+            o, c = int(r[0]), int(r[6])
+            if o % div or (c + 1) % div:
+                raise KlineUnitError("sub-ms precision lost converting at %s" % where)
+            if c <= o:
+                raise KlineUnitError("close_time %s not after open_time %s at %s" % (c, o, where))
+            out.append(Kline(o // div, D(r[1]), D(r[2]), D(r[3]), D(r[4]), D(r[5]), (c + 1) // div - 1))
+    return out
+
+
+def klines_to_bars(klines):
+    """ms Klines -> engine Bars (ts = open time, epoch s). Run validate_series on the result."""
+    out = []
+    for k in klines:
+        if k.open_time % 1000:
+            raise KlineUnitError("open_time %s not on a whole second" % k.open_time)
+        out.append(Bar(k.open_time // 1000, k.open, k.high, k.low, k.close, k.volume))
+    return out
+
+
 def write_csv(path, bars):
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
