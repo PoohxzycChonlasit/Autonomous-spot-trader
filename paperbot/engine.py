@@ -29,7 +29,7 @@ class Engine:
         self.ledger = R3.VirtualLedger(os.path.join(state_dir, "ledger.json"))
         self.index = self.db.get_meta("index", 0)
         lb = self.db.get_meta("last_bar")
-        self.last_bar = Bar(lb[0], *[D(x) for x in lb[1:]]) if lb else None
+        self.last_bar = Bar(int(lb[0]), *[D(x) for x in lb[1:]]) if lb else None
         self.pending = self.db.get_meta("pending")
         self.entry_index = self.db.get_meta("entry_index")
         self.history = []
