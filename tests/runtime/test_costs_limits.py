@@ -1,0 +1,165 @@
+"""Repair round 1 (Risk Officer + Validator): stress cost 0.40% RT charged in fills/P&L/G4, base 0.20% logged
+as informational only, funding paid/received (actual and assumed-replay), 0.95% buffer never charged,
+limits from futures/risk_config.json (one source of truth) + verify_risk_config() + AGG_RISK_CAP 0.66.
+Hand calcs: ETHUSDT entry 2000, qty 0.012 -> notional 24.00."""
+import hashlib, json, os, shutil, tempfile, unittest
+from unittest import mock
+from paperbot.clock import ManualClock
+from paperbot.core import virtual_ledger_r3 as R3
+from paperbot.runtime import runtime as RT
+from paperbot.runtime.runtime import Runtime, RefuseStart, size_from_equity, check_order, RISK_CONFIG
+
+T0 = 1767225600
+H, M = 3600, 60
+
+
+def b(t, o, l=None, h=None):
+    return {"open_time": t, "open": o, "high": max(o, h or o), "low": min(o, l or o), "close": o}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.clock = ManualClock(T0)
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def feed(self, rt, bar):
+        self.clock.set(bar["open_time"] + rt.interval); rt.on_bar(bar)
+
+    def opened(self, side, start=T0 + 7 * H + 50 * M, **kw):
+        rt = Runtime(self.d, self.clock, engineering_edge_factor=1.0, **kw)
+        for i in range(4):
+            self.feed(rt, b(start - (4 - i) * M, 2000.0))
+        rt.signal = lambda bar, r: side if bar["open_time"] == start else None
+        self.feed(rt, b(start, 2000.0))
+        self.assertEqual(rt.state["position"]["notional"], 24.0)
+        return rt
+
+    def day(self, rt):
+        return rt.state["day_net"][str(self.clock.now() // 86400)]
+
+    def risk_copy(self, **upd):
+        d = tempfile.mkdtemp(dir=self.d); p = os.path.join(d, "risk_config.json")
+        cfg = json.load(open(RISK_CONFIG)); cfg.update(upd); raw = json.dumps(cfg).encode()
+        open(p, "wb").write(raw); open(p + ".sha256", "w").write(hashlib.sha256(raw).hexdigest())
+        return p
+
+
+class TestCosts(Base):
+    def test_C1_round_trip_deducts_exactly_040pct(self):
+        rt = self.opened("LONG")
+        self.assertAlmostEqual(self.day(rt), -0.048, 12)                 # 24 * 0.20% entry side
+        rt.signal = lambda bar, r: "EXIT"
+        self.feed(rt, b(T0 + 7 * H + 51 * M, 2000.0))
+        self.assertAlmostEqual(self.day(rt), -0.096, 12)                 # 24 * 0.40% = 0.096 (no funding crossed)
+        self.assertAlmostEqual(rt.state["wallet"], 100.0 - 0.096, 12)
+        f = [p for _, _, p in rt.j.events("FILL")]
+        self.assertAlmostEqual(f[0]["fee"] + f[1]["fee"], 0.096, 12)
+        self.assertAlmostEqual(f[0]["base_cost_info"] + f[1]["base_cost_info"], 0.048, 12)   # 0.20% RT, info only
+
+    def test_C2_buffer_095_not_charged(self):
+        rt = self.opened("LONG")
+        rt.signal = lambda bar, r: "EXIT"
+        self.feed(rt, b(T0 + 7 * H + 51 * M, 2000.0))
+        self.assertNotAlmostEqual(-self.day(rt), 24 * 0.0095, 6)          # 0.228 would be the buffer
+        self.assertNotAlmostEqual(-self.day(rt), 24 * (0.0095 + 0.004), 6)
+        self.assertAlmostEqual(-self.day(rt), 24 * 0.004, 12)
+
+    def test_C3_funding_paid_actual_changes_g4_exactly(self):
+        rt = self.opened("LONG")
+        before = self.day(rt); self.clock.set(T0 + 8 * H)
+        rt.on_funding(0.0001)                                            # LONG pays 24 * 0.01% = 0.0024
+        self.assertAlmostEqual(self.day(rt) - before, -0.0024, 12)
+        ev = rt.j.events("FUNDING")[-1][2]
+        self.assertEqual((ev["mode"], ev["funding_ts"]), ("actual", T0 + 8 * H)); self.assertAlmostEqual(ev["amount"], -0.0024, 12)
+
+    def test_C4_funding_received_actual_changes_g4_exactly(self):
+        rt = self.opened("SHORT")
+        before = self.day(rt); self.clock.set(T0 + 8 * H)
+        rt.on_funding(0.0001)                                            # SHORT receives +0.0024
+        self.assertAlmostEqual(self.day(rt) - before, 0.0024, 12)
+        self.feed(rt, b(T0 + 7 * H + 59 * M, 2000.0))                    # bar closing 08:00: no second charge
+        self.assertEqual(len(rt.j.events("FUNDING")), 1)
+
+    def test_C5_assumed_replay_funding_charged_as_paid_both_sides(self):
+        for side in ("LONG", "SHORT"):
+            self.d = tempfile.mkdtemp(); self.clock = ManualClock(T0)
+            rt = self.opened(side)
+            before = self.day(rt)
+            for k in range(1, 11):                                       # crosses 08:00 once
+                self.feed(rt, b(T0 + 7 * H + 50 * M + k * M, 2000.0))
+            ev = [p for _, _, p in rt.j.events("FUNDING")]
+            self.assertEqual(len(ev), 1, side); self.assertEqual(ev[0]["mode"], "assumed_replay")
+            rate = rt.cfg["replay_funding_rate_per_8h"]
+            self.assertAlmostEqual(ev[0]["amount"], -24 * rate, 12)       # conservative: always paid
+            self.assertAlmostEqual(self.day(rt) - before, -24 * rate, 12)
+
+    def test_C6_g4_counts_funding(self):
+        rt = self.opened("LONG")
+        rt.state["day_net"]                                               # day net -0.048 after entry
+        self.clock.set(T0 + 8 * H)
+        rt.on_funding(0.0397)                                             # 24 * 3.97% = 0.9528 -> -1.0008
+        self.assertIn("G4", rt.closed_gates())
+
+    def test_C7_daily_report_has_separate_cost_lines(self):
+        rt = self.opened("LONG"); self.clock.set(T0 + 8 * H); rt.on_funding(0.0001)
+        rt.signal = lambda bar, r: "EXIT"
+        self.feed(rt, b(T0 + 8 * H, 2000.0))
+        self.clock.set(T0 + 86400 + M); rt.on_bar(b(T0 + 86400, 2000.0))
+        rep = rt.j.events("DAILY_REPORT")[0][2]
+        self.assertAlmostEqual(rep["fees_stress_040"], 0.096, 12)
+        self.assertAlmostEqual(rep["cost_base_020_info"], 0.048, 12)
+        self.assertAlmostEqual(rep["funding"], -0.0024, 12)
+        self.assertAlmostEqual(rep["realized_net"], -0.096 - 0.0024, 12)
+
+
+class TestLimits(Base):
+    def test_L1_check_order_rejects_from_config(self):
+        cfg = json.load(open(RISK_CONFIG))
+        mx, st, cap = cfg["max_notional_usd"], cfg["stop_max_pct"] / 100, cfg["max_loss_usd"]
+        buf = (cfg["stress_rt_pct"] + cfg["gap_allowance_pct"] + cfg["funding_allowance_pct"]) / 100
+        self.assertIsNone(check_order(cfg, mx, st))
+        self.assertEqual(check_order(cfg, mx + 0.01, st), "notional_above_cfg_max")
+        self.assertEqual(check_order(cfg, 20.0, st + 0.0001), "stop_not_fixed")
+        self.assertEqual(check_order(cfg, 20.0, st - 0.0001), "stop_not_fixed")
+        wide = dict(cfg, max_notional_usd=40)
+        self.assertEqual(check_order(wide, cap / (st + buf) + 0.1, st), "worst_case_gt_cap")
+        self.assertIsNone(check_order(wide, cap / (st + buf) - 0.01, st))
+
+    def test_L2_config_change_changes_runtime_limit(self):
+        rt = Runtime(self.d, self.clock, risk_config=self.risk_copy(max_notional_usd=22))
+        s = size_from_equity(100.0, 2000.0, "ETHUSDT", rt.risk_cfg, rt.cfg, 1.0)
+        self.assertEqual((s["qty"], s["notional"]), (0.011, 22.0))
+
+    def test_L3_sha_mismatch_and_bad_stop_refuse_start(self):
+        p = self.risk_copy(); open(p + ".sha256", "w").write("0" * 64)
+        with self.assertRaises(RefuseStart):
+            Runtime(tempfile.mkdtemp(dir=self.d), self.clock, risk_config=p)
+        with self.assertRaises(RefuseStart):                              # stop must be fixed (min == max)
+            Runtime(tempfile.mkdtemp(dir=self.d), self.clock, risk_config=self.risk_copy(stop_max_pct=1.2))
+
+    def test_L4_verify_risk_config_called(self):
+        with mock.patch.object(RT, "verify_risk_config", side_effect=RT.RiskConfigError("x")):
+            with self.assertRaises(RefuseStart):
+                Runtime(self.d, self.clock)
+        with mock.patch.object(RT, "verify_risk_config", wraps=RT.verify_risk_config) as v:
+            Runtime(tempfile.mkdtemp(dir=self.d), self.clock); self.assertEqual(v.call_count, 1)
+
+    def test_L5_agg_risk_cap_from_r3(self):
+        self.assertIs(RT.AGG_RISK_CAP, R3.AGG_RISK_CAP)
+        cfg = json.load(open(RISK_CONFIG)); rc = json.load(open(RT.RUNTIME_CONFIG))
+        s = size_from_equity(100.0, 2000.0, "ETHUSDT", cfg, rc, 1.0, open_risk=0.30)   # 0.30 + 0.468 > 0.66
+        self.assertEqual((s["status"], s["reason"]), ("SKIP", "aggregate_risk_gt_0.66"))
+        s = size_from_equity(100.0, 2000.0, "ETHUSDT", cfg, rc, 1.0, open_risk=0.0)
+        self.assertAlmostEqual(s["worst_case"], 24 * 0.0195, 12); self.assertEqual(s["status"], "OK")
+
+    def test_L6_no_duplicated_limit_values_in_runtime_config(self):
+        rc = json.load(open(RT.RUNTIME_CONFIG))
+        for k in ("max_notional_usd", "min_notional_usd", "stop_max_pct", "stop_min_pct", "max_loss_usd",
+                  "stress_rt_pct", "max_leverage", "agg_risk_cap"):
+            self.assertNotIn(k, rc)
+
+
+if __name__ == "__main__":
+    unittest.main()
