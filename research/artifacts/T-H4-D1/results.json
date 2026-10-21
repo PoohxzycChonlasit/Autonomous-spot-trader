@@ -1,0 +1,197 @@
+{
+ "label": "RESEARCH_ONLY",
+ "candidate": "H4-D1-TSMOM",
+ "test": 4,
+ "assets": {
+  "BTC": {
+   "IS": {
+    "n": 44,
+    "mean_net_pct": 2.4730110647043153,
+    "median_net_pct": -1.5554159035411852,
+    "win_pct": 31.818181818181817,
+    "total_net_pct_sum": 108.81248684698987,
+    "total_usd": 41.741243658285214,
+    "time_in_market_pct": 59.644322845417236,
+    "maxdd_usd_mtm": 10.870161551350343,
+    "maxdd_usd_closed": 9.159015783119964,
+    "worst_trade_usd": -2.105000306008139,
+    "mean_notional": 29.62763598206254,
+    "mean_risk_usd": 2.0,
+    "exit_types": {
+     "trend": 41,
+     "stop": 3
+    },
+    "bars": 731
+   },
+   "OOS": {
+    "n": 37,
+    "mean_net_pct": 0.22120136465519674,
+    "median_net_pct": -1.8284569429632858,
+    "win_pct": 24.324324324324326,
+    "total_net_pct_sum": 8.184450492242279,
+    "total_usd": 3.3474124238273504,
+    "time_in_market_pct": 48.7460815047022,
+    "maxdd_usd_mtm": 11.1368651581678,
+    "maxdd_usd_closed": 9.967190317058977,
+    "worst_trade_usd": -2.134660563212154,
+    "mean_notional": 32.06373412800092,
+    "mean_risk_usd": 2.0,
+    "exit_types": {
+     "trend": 34,
+     "stop": 2,
+     "eod_open": 1
+    },
+    "bars": 638
+   },
+   "OOS_bootstrap_ci95_mean_pct": [
+    -1.8634847243837804,
+    1.7845112848669107
+   ],
+   "random_baseline_pctile": 73.6,
+   "random_mean_of_means_pct": -0.2127039332272352,
+   "random_p95_pct": 0.9449554735952859,
+   "random_mean_tim_pct": 36.038871473354234,
+   "bh_oos_pct": -10.903324498112744,
+   "bh_scaled_by_tim_pct": -5.314943446572199,
+   "worst_trade_usd_all": -2.134660563212154,
+   "risk_veto_gt4": 0.0,
+   "sensitivity_OOS": {
+    "entry_open_x1.001": {
+     "n": 37,
+     "mean_net_pct": 0.1264641140263469,
+     "worst_usd": -2.134801214785853
+    },
+    "fee_0.075pct": {
+     "n": 37,
+     "mean_net_pct": 0.27132453372215126,
+     "worst_usd": -2.112245169269198
+    },
+    "stop_slip_2x": {
+     "n": 37,
+     "mean_net_pct": 0.2186857975696678,
+     "worst_usd": -2.157081546986971
+    },
+    "all_three": {
+     "n": 37,
+     "mean_net_pct": 0.17402289710522834,
+     "worst_usd": -2.1348180354720414
+    }
+   },
+   "verdict": "REJECT"
+  },
+  "ETH": {
+   "IS": {
+    "n": 36,
+    "mean_net_pct": 1.650731806373506,
+    "median_net_pct": -2.5700014420450277,
+    "win_pct": 22.22222222222222,
+    "total_net_pct_sum": 59.42634502944622,
+    "total_usd": 18.903371278232235,
+    "time_in_market_pct": 50.752393980848154,
+    "maxdd_usd_mtm": 13.59382638780966,
+    "maxdd_usd_closed": 10.227081936469201,
+    "worst_trade_usd": -2.1005383721229527,
+    "mean_notional": 26.138020087260976,
+    "mean_risk_usd": 2.0,
+    "exit_types": {
+     "trend": 33,
+     "stop": 3
+    },
+    "bars": 731
+   },
+   "OOS": {
+    "n": 37,
+    "mean_net_pct": 0.7742344103424802,
+    "median_net_pct": -3.0319874971068694,
+    "win_pct": 24.324324324324326,
+    "total_net_pct_sum": 28.646673182671766,
+    "total_usd": 9.513401115500185,
+    "time_in_market_pct": 46.86520376175549,
+    "maxdd_usd_mtm": 10.078743608103025,
+    "maxdd_usd_closed": 8.033463836962692,
+    "worst_trade_usd": -2.0671978697334796,
+    "mean_notional": 20.609500097804574,
+    "mean_risk_usd": 2.0,
+    "exit_types": {
+     "trend": 35,
+     "stop": 1,
+     "eod_open": 1
+    },
+    "bars": 638
+   },
+   "OOS_bootstrap_ci95_mean_pct": [
+    -2.209826196575157,
+    4.291100522312366
+   ],
+   "random_baseline_pctile": 68.89999999999999,
+   "random_mean_of_means_pct": 0.14556265552207087,
+   "random_p95_pct": 2.2694259106586867,
+   "random_mean_tim_pct": 35.96426332288401,
+   "bh_oos_pct": -19.768108055098267,
+   "bh_scaled_by_tim_pct": -9.264364119865803,
+   "worst_trade_usd_all": -2.1005383721229527,
+   "risk_veto_gt4": 0.0,
+   "sensitivity_OOS": {
+    "entry_open_x1.001": {
+     "n": 37,
+     "mean_net_pct": 0.6762527643207511,
+     "worst_usd": -2.067271058613703
+    },
+    "fee_0.075pct": {
+     "n": 37,
+     "mean_net_pct": 0.8246341652861845,
+     "worst_usd": -2.056012213842298
+    },
+    "stop_slip_2x": {
+     "n": 37,
+     "mean_net_pct": 0.7729967741501518,
+     "worst_usd": -2.0783863150441046
+    },
+    "all_three": {
+     "n": 37,
+     "mean_net_pct": 0.7253651507022176,
+     "worst_usd": -2.0672794527915195
+    }
+   },
+   "verdict": "REJECT"
+  }
+ },
+ "combined": {
+  "FULL": {
+   "maxdd_usd": 23.307737951713793,
+   "maxdd_date": "2023-10-18",
+   "halt15_first_trip": "2023-06-07",
+   "end_pnl_usd": 73.50542847584504,
+   "per_asset_maxdd_usd": {
+    "BTC": 12.070756274794078,
+    "ETH": 13.59382638780966
+   }
+  },
+  "IS": {
+   "maxdd_usd": 23.307737951713793,
+   "maxdd_date": "2023-10-18",
+   "halt15_first_trip": "2023-06-07",
+   "end_pnl_usd": 60.6446149365175,
+   "per_asset_maxdd_usd": {
+    "BTC": 10.870161551350343,
+    "ETH": 13.59382638780966
+   }
+  },
+  "OOS": {
+   "maxdd_usd": 19.542529808357955,
+   "maxdd_date": "2026-04-06",
+   "halt15_first_trip": "2026-01-20",
+   "end_pnl_usd": 12.860813539327538,
+   "per_asset_maxdd_usd": {
+    "BTC": 11.1368651581678,
+    "ETH": 10.078743608103025
+   }
+  }
+ },
+ "overall_verdict": "REJECT",
+ "worst_trade_usd_scaled": {
+  "BTC": -2.134660563212144,
+  "ETH": -2.100538372122948
+ },
+ "scaling_events": []
+}

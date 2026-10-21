@@ -1,0 +1,183 @@
+{
+  "label": "RESEARCH_ONLY / NOT_EXECUTABLE_AT_$30",
+  "params": {
+    "strategy": "H1",
+    "lookback": 20,
+    "atr_period": 14,
+    "stop_atr_mult": 2.0,
+    "taker_fee_per_side": 0.00045,
+    "slippage_per_side": 0.00025,
+    "round_trip_cost": 0.0014,
+    "stop_exit_slip_mult_sensitivity": 2.0,
+    "IS": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "OOS": [
+      "2025-01-01",
+      "2026-09-30"
+    ],
+    "wf_block_months": 6,
+    "bootstrap_block_trades": 10,
+    "bootstrap_resamples": 5000,
+    "random_sims": 1000,
+    "seed": 12345,
+    "label": "RESEARCH_ONLY / NOT_EXECUTABLE_AT_$30"
+  },
+  "data": {
+    "klines": "Binance USDT-M BTCUSDT 1H",
+    "n_bars": 32857,
+    "first": "2023-01-01 00:00:00 UTC",
+    "last": "2026-10-01 00:00:00 UTC",
+    "funding": "AVAILABLE 2023-05-12 00:00:00 UTC .. 2026-10-14 14:00:00 UTC (29469 hourly pts). Hours without HL data treated as 0 funding. HL BTC funding history begins ~2023-05-12 (no earlier pts).",
+    "hl_vs_binance_close": {
+      "n_overlap_hours": 4676,
+      "mean_abs_close_diff_bps": 1.7095655678892827,
+      "median_abs_close_diff_bps": 1.096294034448205,
+      "note": "HL candleSnapshot only serves ~recent 5000 candles; earlier windows returned 0. Overlap = most recent available hours up to 2026-10-01."
+    }
+  },
+  "IS": {
+    "n": 432,
+    "mean": -0.0012292934350022866,
+    "median": -0.01064692948868158,
+    "win_rate": 0.24074074074074073,
+    "total": -0.5310547639209878,
+    "max_dd_additive": 0.9750446218982931,
+    "mean_gross": 0.00036920688397919487,
+    "total_funding": -0.08575213780000002
+  },
+  "OOS": {
+    "n": 407,
+    "mean": -0.0016476280874851037,
+    "median": -0.009485824076706891,
+    "win_rate": 0.26044226044226043,
+    "total": -0.6705846316064372,
+    "max_dd_additive": 0.859209253775781,
+    "mean_gross": -0.00022742508699370286,
+    "total_funding": -0.0082226212
+  },
+  "OOS_stop_slip_2x": {
+    "n": 407,
+    "mean": -0.00179381973367675,
+    "median": -0.009727036944756405,
+    "win_rate": 0.26044226044226043,
+    "total": -0.7300846316064373,
+    "max_dd_additive": 0.9079592537757807,
+    "mean_gross": -0.00022742508699370286,
+    "total_funding": -0.0082226212
+  },
+  "OOS_mean_CI95_block_bootstrap": {
+    "block_trades": 10,
+    "resamples": 5000,
+    "ci95": [
+      -0.0037766295962122446,
+      0.0006042295539448424
+    ]
+  },
+  "walk_forward_6m": [
+    {
+      "block": "2023-01-01..2023-06-30",
+      "n": 104,
+      "mean": 2.171033328631158e-05,
+      "median": -0.010706903816480123,
+      "win_rate": 0.23076923076923078,
+      "total": 0.0022578746617764045,
+      "max_dd_additive": 0.37183328429277174,
+      "mean_gross": 0.0014843941169401579,
+      "total_funding": -0.006519113500000001
+    },
+    {
+      "block": "2023-07-01..2023-12-31",
+      "n": 107,
+      "mean": -0.0021990642603305337,
+      "median": -0.00918899774665713,
+      "win_rate": 0.1588785046728972,
+      "total": -0.23529987585536713,
+      "max_dd_additive": 0.2935237527386694,
+      "mean_gross": -0.0005581002706109073,
+      "total_funding": -0.02578314690000001
+    },
+    {
+      "block": "2024-01-01..2024-06-30",
+      "n": 114,
+      "mean": -0.002652008515196773,
+      "median": -0.011733169460928783,
+      "win_rate": 0.2894736842105263,
+      "total": -0.3023289707324321,
+      "max_dd_additive": 0.33054036597105424,
+      "mean_gross": -0.0009736521774774749,
+      "total_funding": -0.031732622500000016
+    },
+    {
+      "block": "2024-07-01..2024-12-31",
+      "n": 107,
+      "mean": 4.03383925704211e-05,
+      "median": -0.012568709070960514,
+      "win_rate": 0.2803738317757009,
+      "total": 0.004316208005035058,
+      "max_dd_additive": 0.3176082729502921,
+      "mean_gross": 0.001643303391635842,
+      "total_funding": -0.021717254899999993
+    },
+    {
+      "block": "2025-01-01..2025-06-30",
+      "n": 117,
+      "mean": -0.0035972887412731944,
+      "median": -0.00979048986700767,
+      "win_rate": 0.27350427350427353,
+      "total": -0.42088278272896373,
+      "max_dd_additive": 0.5487817119584794,
+      "mean_gross": -0.002161678754093707,
+      "total_funding": -0.004166368499999998
+    },
+    {
+      "block": "2025-07-01..2025-12-31",
+      "n": 125,
+      "mean": -0.002115872105937093,
+      "median": -0.009299809751708556,
+      "win_rate": 0.24,
+      "total": -0.2644840132421366,
+      "max_dd_additive": 0.3058839479064794,
+      "mean_gross": -0.0006847848739370927,
+      "total_funding": -0.003885903999999999
+    },
+    {
+      "block": "2026-01-01..2026-06-30",
+      "n": 106,
+      "mean": 0.0006291562829403749,
+      "median": -0.010206737696781758,
+      "win_rate": 0.2830188679245283,
+      "total": 0.06669056599167973,
+      "max_dd_additive": 0.32573971055199785,
+      "mean_gross": 0.0020037761829403747,
+      "total_funding": 0.002690290599999994
+    }
+  ],
+  "baselines": {
+    "buy_and_hold_OOS": {
+      "entry_time": "2025-01-01 00:00:00 UTC",
+      "exit_time": "2026-09-30 23:00:00 UTC",
+      "entry_px": 93548.8,
+      "exit_px": 83576.9,
+      "gross": -0.10659570192241918,
+      "net_after_rt_cost": -0.10799570192241918,
+      "net_after_rt_cost_and_funding": -0.2521623435224192,
+      "funding_long": -0.1441666416
+    },
+    "random_entries": {
+      "n_sims": 1000,
+      "target_trades": 407,
+      "mean_of_means": -0.001366709095825208,
+      "p5": -0.003028286200145918,
+      "p50": -0.001430245443437633,
+      "p95": 0.0004292613291132596,
+      "H1_OOS_mean": -0.0016476280874851037,
+      "H1_percentile_vs_random": 40.2,
+      "beats_random_95th": false,
+      "note": "Same trade count (non-overlapping greedy), random direction & timing in OOS window, same 2xATR stop & costs/funding; non-stop exit after hold hours resampled from H1 OOS holds (proxy for opposite-signal exit duration)."
+    }
+  },
+  "verdict": "REJECT",
+  "verdict_rule": "REJECT if OOS mean net<=0 or CI lower<=0 or not beating random at 95th pct; UNKNOWN if OOS trades<100; else CANDIDATE"
+}

@@ -1,0 +1,13 @@
+{
+  "strategy": "H5-XSMOM",
+  "variants": [
+    {
+      "id": "v0",
+      "params_file": "params.json",
+      "params_sha256": "03b7e640eda0bcd2d24e3b81be04b1124bdea92881c5aacfe583ba589b7cb577"
+    }
+  ],
+  "notes": [
+    "Team history: H5-FUND was tried (signal count only, shelved, no PnL computed)."
+  ]
+}

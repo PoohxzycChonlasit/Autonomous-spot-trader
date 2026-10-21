@@ -1,0 +1,39 @@
+{
+ "unit_digits_count": {
+  "klines_5m": {
+   "13": 58,
+   "16": 0
+  },
+  "mark_5m": {
+   "13": 58,
+   "16": 0
+  },
+  "premium_1h": {
+   "13": 58,
+   "16": 0
+  }
+ },
+ "funding": {
+  "rows": 5295,
+  "units": {
+   "13": 58,
+   "16": 0
+  },
+  "interval_mismatches": 0,
+  "examples": [],
+  "intervals": [
+   8
+  ]
+ },
+ "boundary_2024_12_2025_01_klines5m": {
+  "bars": 25,
+  "contiguous": true
+ },
+ "kline5m_gaps": [],
+ "kline5m_dups_dropped": 0,
+ "metrics_missing_5m_rows": {
+  "all": 140,
+  "oos": 5,
+  "oos_expected": 236736
+ }
+}

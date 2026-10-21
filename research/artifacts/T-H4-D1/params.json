@@ -1,0 +1,75 @@
+{
+  "candidate_id": "H4-D1-TSMOM",
+  "test_number": 4,
+  "frozen_blind": true,
+  "frozen_at_ict": "2026-10-14T22:35:14+07:00",
+  "results_seen_before_freeze": "none (only T-012 descriptive move/cost stats)",
+  "justification": "Cost-only: T-012 shows spot 1D round-trip cost ~6-25% of median multi-day move; 1H/4H ruled out by cost.",
+  "label": "RESEARCH_ONLY",
+  "market": "BINANCE_SPOT",
+  "assets_preregistered": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "both_must_pass_independently": true,
+  "timeframe": "1d (bar closes 07:00 ICT / 00:00 UTC)",
+  "direction": "long_only",
+  "entry": "on completed daily close: close > SMA(20) and prior close <= SMA(20) (cross up) -> enter long at next daily open + stated delay",
+  "entry_delay": "fill at open of next daily bar, modeled as open price; live check must run within 15 min after 07:00 ICT; sensitivity: fill at open +/- 0.1% adverse",
+  "exits": [
+    "trend exit: completed close < SMA(20) -> flatten at next daily open",
+    "protective stop: Binance STOP_LOSS (market) at entry - 2*ATR(14 at signal bar), FIXED at entry (not trailing), resting at venue until exit fills; gap-through fills at open",
+    "no take-profit; no time stop"
+  ],
+  "parameters_frozen": {
+    "sma_n": 20,
+    "atr_n": 14,
+    "stop_atr_mult": 2.0
+  },
+  "no_tuning": true,
+  "no_averaging_down": true,
+  "one_position_per_asset": true,
+  "risk_shape": {
+    "equity_usd": 100,
+    "max_dollar_risk_to_stop": 2.0,
+    "notional": "clamp(2/stop_frac,5,100)",
+    "max_total_open_exposure_usd": 100,
+    "if_both_assets_open_cap_combined_to_100": true,
+    "drawdown_halt_usd": 15,
+    "report_worst_single_trade_loss_for_4usd_veto": true
+  },
+  "costs": {
+    "fee_per_side": 0.001,
+    "slip_per_side": 0.0005,
+    "round_trip": 0.003,
+    "funding": "none_spot"
+  },
+  "date_ranges_fixed": {
+    "IS": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "OOS": [
+      "2025-01-01",
+      "2026-09-30"
+    ]
+  },
+  "power_check": {
+    "oos_daily_bars_per_asset": "~638",
+    "expected_oos_trades_per_asset": "~25-45 (SMA20 cross frequency estimate, not measured)",
+    "rule": "<30 OOS trades per asset -> UNKNOWN, never PASS"
+  },
+  "pass_rules_per_asset": [
+    "OOS block-bootstrap 95% CI entirely > 0",
+    "beats random long portfolios (same n, exits, costs, sizing) at 95th pct",
+    "OOS net mean >= +0.30%/trade",
+    "worst single trade loss <= $4",
+    "report vs OOS buy-and-hold (BTC ~-11%) and time-in-market"
+  ],
+  "regime_disclosure": true,
+  "exit_stop_handoff": "DECIDED by Risk 2026-10-14 ~22:45 ICT: bounded cancel-then-sell. Cancel STOP_LOSS then immediate market sell back-to-back; unprotected <=~10s; on reject/non-fill re-place STOP_LOSS, log incident, halt new entries pending Risk; log timestamps+exchange IDs; Spot Testnet first (mechanics only). Sim: exit at next open.",
+  "exposure_scaling": "each trade sized to $2 risk to stop; if BTC+ETH combined notional > $100, scale both proportionally (no skipping, no leverage); halt checked on combined account",
+  "baseline_rule": "random long portfolios must match H4 time-in-market (and trade count), same exits/costs/sizing",
+  "amended_at_ict": "2026-10-14T22:36:27+07:00",
+  "amendment_note": "fill-realism fixes per Risk/Validator/Scout before any results seen; not tuning"
+}

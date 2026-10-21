@@ -1,0 +1,11 @@
+[
+ {"id":"#1 H1 Donchian perp","p_used":0.93,"source":"T-026/failure_taxonomy.md: OOS net -0.165%, CI[-0.378,+0.060]; p not recorded -> normal approx from CI"},
+ {"id":"#2 H1-SPOT","p_used":0.99,"source":"T-H1SPOT/report.md CI[-0.5439,-0.0358] entirely <0; p not recorded -> approx"},
+ {"id":"#3 H2-MR4H","p_used":0.9998,"source":"T-H2-MR4H/results.json OOS_bootstrap.p_mean_le_0"},
+ {"id":"#4 H4-D1 (min of BTC/ETH)","p_used":0.32,"source":"T-H4-D1/report.md ETH mean +0.77 CI[-2.21,+4.29]; p not recorded -> normal approx (conservative: smaller symbol p)"},
+ {"id":"#5 H5 (shelved, not run)","p_used":1.0,"source":"T-026: not run"},
+ {"id":"#6 H6-NR7BO","p_used":0.99,"source":"T-021 manifest: CI BTC[-0.81,-0.14] ETH[-1.38,-0.27]; p not recorded -> approx"},
+ {"id":"#7 T-046","p_used":1.0,"source":"T-046/results.json p_boot"},
+ {"id":"T-049 (not run)","p_used":1.0,"source":"Validator: untested p=1"},
+ {"id":"T-053 r1 (not run)","p_used":1.0,"source":"Validator: untested p=1"}
+]

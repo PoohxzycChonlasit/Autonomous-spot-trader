@@ -1,0 +1,73 @@
+{
+  "candidate_id": "H2-MR4H",
+  "family": "mean_reversion",
+  "test_number_on_btc": 3,
+  "frozen_at_ict": "2026-10-14T22:11:11+07:00",
+  "frozen_blind": true,
+  "prior_rejected": [
+    "H1",
+    "H1-SPOT"
+  ],
+  "label": "RESEARCH_ONLY until Validator PASS and Risk paper clearance",
+  "market": "BINANCE_SPOT_BTCUSDT",
+  "timeframe": "4h",
+  "direction": "long_only",
+  "entry": "close < SMA(20) - 2*ATR(14) on completed 4H bars -> enter long at NEXT bar open",
+  "exit": [
+    "take_profit at entry + 1.0 * ATR(14_at_entry): fill at TP price when high reaches it (same bar after open)",
+    "stop at entry - 1.0 * ATR(14_at_entry); if both stop and TP touched same bar, fill STOP (worst case); gap-through stop fills at open",
+    "time_stop: flatten at next open after 12 bars (48h) if neither hit"
+  ],
+  "parameters_frozen": {
+    "sma_n": 20,
+    "atr_n": 14,
+    "entry_atr_mult": 2.0,
+    "tp_atr_mult": 1.0,
+    "stop_atr_mult": 1.0,
+    "time_stop_bars": 12
+  },
+  "no_tuning_on_oos": true,
+  "no_averaging_down": true,
+  "risk_shape": {
+    "simulated_equity_usd": 100,
+    "max_risk_per_trade_usd": 2.0,
+    "stop_defined_at_entry": true,
+    "position_sizing": "notional = clamp(risk_usd / stop_distance_frac, min=5, max=100) where risk_usd=2.0; report notional AND dollar_risk per trade",
+    "drawdown_halt_usd": 15,
+    "leverage": "none_spot"
+  },
+  "costs_model": {
+    "taker_fee_per_side": 0.001,
+    "slippage_per_side": 0.0005,
+    "round_trip_base": 0.003,
+    "fee_source": "Binance VIP0 via Scout 2026-10-14 22:05 ICT",
+    "funding": "none_spot"
+  },
+  "date_ranges_fixed": {
+    "IS": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "OOS": [
+      "2025-01-01",
+      "2026-09-30"
+    ]
+  },
+  "reject_rules": {
+    "oos_net_mean_lte_0": true,
+    "ci_lower_lte_0": true,
+    "not_beat_random_95th": true,
+    "risk_paper_bar_net_mean_lt_0.30pct": "Risk paper clearance needs >= +0.30% net/trade"
+  },
+  "notes": "Filed after H1/H1-SPOT REJECT. Funding-carry deferred pending Scout futures-testnet mins/fees and Execution dual-leg caveats.",
+  "validator_fill_rules_locked": {
+    "same_bar_stop_vs_tp": "STOP_WINS_WORST_CASE",
+    "tp_fill": "at_tp_price_when_high_reaches_same_bar_after_open",
+    "stop_gap": "fill_at_open",
+    "indicators": "SMA20_ATR14_completed_bars_only_entry_next_open",
+    "sizing": "dollar_risk_to_stop_le_2_usd_report_notional_and_risk_per_trade_no_flat_100_labeled_as_2_risk",
+    "significance_test3": "OOS_CI_entirely_above_0_AND_beat_random_95th_else_UNKNOWN_not_PASS",
+    "risk_paper_bar": "net_ge_0.30pct_per_trade_after_VIP0_0.30pct_RT"
+  },
+  "fill_rules_confirmed_at_ict": "2026-10-14T22:12:55+07:00"
+}

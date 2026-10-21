@@ -1,0 +1,4 @@
+BTC FDUSDUSDT 0.99825 normalized diff % 0.0022
+ETH FDUSDUSDT 0.99825 normalized diff % 0.0189
+BTCUSDT top ask USD 146259.0 impact% for $100 0.0
+ETHUSDT top ask USD 65666.0 impact% for $100 0.0

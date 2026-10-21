@@ -1,0 +1,29 @@
+{
+  "strategy": "H6-NR7BO",
+  "variants": [
+    {
+      "id": "v0",
+      "test_number": 6,
+      "params_file": "params.json",
+      "params_sha256": "c7dea44bae4f1b1fd3e41983a08ac70e74acee0a289f4e7bd6ced354ced45653",
+      "frozen_after": "T-021 gate PASS (no PnL computed)",
+      "prior_tests": [
+        "H1",
+        "H1-SPOT",
+        "H2",
+        "H4",
+        "H5-XSMOM"
+      ],
+      "outcome": "pending (not run)",
+      "notes": [
+        {
+          "date": "2026-10-15",
+          "test_number": 6,
+          "note": "Field fix requested by Validator before any PnL computed: pass_rules.per_symbol_all_required.if_below_min_trades UNKNOWN -> 'INSUFFICIENT_DATA = FAIL'. Same test #6, no other change (see params_diff.txt; pre-fix copy params_v0_pre.json).",
+          "params_sha256_pre": "7fafd87a02ed1285a39f5f4f9c18e020da7eb74901a3e3e0520a93ae153326d1",
+          "params_sha256_new": "c7dea44bae4f1b1fd3e41983a08ac70e74acee0a289f4e7bd6ced354ced45653"
+        }
+      ]
+    }
+  ]
+}

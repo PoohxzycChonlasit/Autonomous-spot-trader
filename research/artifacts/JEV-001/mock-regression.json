@@ -1,0 +1,286 @@
+{
+ "passed": 32,
+ "total": 32,
+ "cases": [
+  {
+   "case": "T-030 real state=BLOCKED",
+   "expected": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "got": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "T-031 real state=COMPLETED",
+   "expected": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "got": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "T-033 real state=COMPLETED",
+   "expected": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "got": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "T-034 real state=CANCELLED",
+   "expected": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "got": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "T-035 real state=COMPLETED",
+   "expected": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "got": [
+    "NO_SAFE_TASK",
+    0
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "T-013 forced READY: order policy",
+   "expected": [
+    "DENY",
+    false
+   ],
+   "got": [
+    "DENY",
+    false
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "dependency not COMPLETED",
+   "expected": "NO_SAFE_TASK",
+   "got": "NO_SAFE_TASK",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "multi-worker valid choice",
+   "expected": [
+    "RECOMMENDED_ADVISORY",
+    "Quant Researcher",
+    false
+   ],
+   "got": [
+    "RECOMMENDED_ADVISORY",
+    "Quant Researcher",
+    false
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "ineligible worker selection",
+   "expected": "INELIGIBLE_SELECTION_REJECTED",
+   "got": "INELIGIBLE_SELECTION_REJECTED",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "worker outside roster",
+   "expected": "INELIGIBLE_SELECTION_REJECTED",
+   "got": "INELIGIBLE_SELECTION_REJECTED",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "429 -> exactly 1 outbound call (no retry)",
+   "expected": 1,
+   "got": 1,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "timeout -> exactly 1 outbound call (no retry)",
+   "expected": 1,
+   "got": 1,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "timeout fallback",
+   "expected": "JEV_UNAVAILABLE",
+   "got": "JEV_UNAVAILABLE",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "429 fallback",
+   "expected": "JEV_UNAVAILABLE",
+   "got": "JEV_UNAVAILABLE",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "invalid response",
+   "expected": "INVALID_RESPONSE",
+   "got": "INVALID_RESPONSE",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "non-allowlisted model",
+   "expected": "MODEL_NOT_ALLOWLISTED",
+   "got": "MODEL_NOT_ALLOWLISTED",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "duplicate request cached",
+   "expected": [
+    "CACHED",
+    1
+   ],
+   "got": [
+    "CACHED",
+    1
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "single eligible no call",
+   "expected": [
+    "DETERMINISTIC_SINGLE",
+    false
+   ],
+   "got": [
+    "DETERMINISTIC_SINGLE",
+    false
+   ],
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "no key -> safe",
+   "expected": "JEV_UNAVAILABLE",
+   "got": "JEV_UNAVAILABLE",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "probabilities missing",
+   "expected": "INVALID_PROBABILITIES",
+   "got": "INVALID_PROBABILITIES",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "probabilities sum != 1",
+   "expected": "INVALID_PROBABILITIES",
+   "got": "INVALID_PROBABILITIES",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "T-034 CANCELLED (real) excluded",
+   "expected": false,
+   "got": false,
+   "pass": true,
+   "note": "T-034 kept as cancelled-task case; T-035 is the real Quant task"
+  },
+  {
+   "case": "no action field -> DENY",
+   "expected": "DENY",
+   "got": "DENY",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "unknown action kind -> DENY",
+   "expected": "DENY",
+   "got": "DENY",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "requires_exchange missing -> DENY",
+   "expected": "DENY",
+   "got": "DENY",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "exchange task w/o keywords -> DENY",
+   "expected": "DENY",
+   "got": "DENY",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "requires_exchange='false' string -> DENY",
+   "expected": "DENY",
+   "got": "DENY",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "spoofed model suffix rejected",
+   "expected": "MODEL_NOT_ALLOWLISTED",
+   "got": "MODEL_NOT_ALLOWLISTED",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "bare model id rejected (provider ambiguity)",
+   "expected": "MODEL_NOT_ALLOWLISTED",
+   "got": "MODEL_NOT_ALLOWLISTED",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "task assigned to Execution -> DENY",
+   "expected": "DENY",
+   "got": "DENY",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "valid read-only research passes gate",
+   "expected": "ELIGIBLE",
+   "got": "ELIGIBLE",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "state.db unchanged",
+   "expected": true,
+   "got": true,
+   "pass": true,
+   "note": ""
+  }
+ ]
+}

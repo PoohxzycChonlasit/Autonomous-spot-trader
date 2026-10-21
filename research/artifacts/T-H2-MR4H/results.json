@@ -1,0 +1,351 @@
+{
+  "label": "RESEARCH_ONLY",
+  "candidate": "H2-MR4H",
+  "params_used": {
+    "sma_n": 20,
+    "atr_n": 14,
+    "entry_atr_mult": 2.0,
+    "tp_atr_mult": 1.0,
+    "stop_atr_mult": 1.0,
+    "time_stop_bars": 12
+  },
+  "data": {
+    "source": "https://data-api.binance.vision/api/v3/klines BTCUSDT 4h SPOT",
+    "bars": 8214,
+    "gaps": 0,
+    "first": "2023-01-01T00:00:00+00:00",
+    "last": "2026-09-30T20:00:00+00:00"
+  },
+  "conventions": {
+    "atr": "Wilder RMA of true range, 14",
+    "sma": "simple 20 of close",
+    "signal": "bar i close incl. bar i (completed); entry o[i+1]; ATR_at_entry = ATR at bar i",
+    "tp_gap_up": "filled at TP price (conservative, no gap improvement)",
+    "time_stop": "exit at open of bar entry+12",
+    "cost": "entry px*(1+slip), exit px*(1-slip), minus 2*fee",
+    "split_by": "entry time",
+    "dollar_risk": "notional*stop_dist_frac, excludes costs and gap slippage"
+  },
+  "IS": {
+    "n": 150,
+    "mean": -0.003790666270847036,
+    "median": -0.0114801376326204,
+    "win_pct": 44.666666666666664,
+    "total_sum": -0.5685999406270554,
+    "max_dd_sum_ret": 0.5998251721262443,
+    "pnl_usd": -59.753599127968116,
+    "reasons": {
+      "tp": 65,
+      "stop": 79,
+      "stop_both": 2,
+      "stop_gap": 0,
+      "time": 4
+    },
+    "equity": {
+      "start": 100,
+      "end": 40.246400872031884,
+      "max_dd_usd": 62.56126620681681,
+      "halt_peak_to_trough_15": {
+        "trade_no": 27,
+        "time": "2023-05-12T16:00:00+00:00",
+        "equity": 84.99049225049208
+      },
+      "halt_equity_le_85": {
+        "trade_no": 27,
+        "time": "2023-05-12T16:00:00+00:00",
+        "equity": 84.99049225049208
+      }
+    }
+  },
+  "OOS": {
+    "n": 181,
+    "mean": -0.00436685785892505,
+    "median": -0.012663463917236715,
+    "win_pct": 45.30386740331492,
+    "total_sum": -0.7904012724654341,
+    "max_dd_sum_ret": 0.8316870796331954,
+    "pnl_usd": -77.80671360546847,
+    "reasons": {
+      "tp": 81,
+      "stop": 92,
+      "stop_both": 5,
+      "stop_gap": 0,
+      "time": 3
+    },
+    "equity": {
+      "start": 100,
+      "end": 22.193286394531516,
+      "max_dd_usd": 81.49403008468968,
+      "halt_peak_to_trough_15": {
+        "trade_no": 14,
+        "time": "2025-02-03T00:00:00+00:00",
+        "equity": 84.93270297061649
+      },
+      "halt_equity_le_85": {
+        "trade_no": 14,
+        "time": "2025-02-03T00:00:00+00:00",
+        "equity": 84.93270297061649
+      }
+    },
+    "max_dollar_risk": 2.0,
+    "risk_le_2_all": true
+  },
+  "FULL_equity": {
+    "start": 100,
+    "end": -37.56031273343659,
+    "max_dd_usd": 141.24762921265778,
+    "halt_peak_to_trough_15": {
+      "trade_no": 27,
+      "time": "2023-05-12T16:00:00+00:00",
+      "equity": 84.99049225049208
+    },
+    "halt_equity_le_85": {
+      "trade_no": 27,
+      "time": "2023-05-12T16:00:00+00:00",
+      "equity": 84.99049225049208
+    }
+  },
+  "OOS_bootstrap": {
+    "block": 10,
+    "resamples": 5000,
+    "ci95": [
+      -0.006689622462331964,
+      -0.0020045269990270793
+    ],
+    "p_mean_le_0": 0.9998
+  },
+  "OOS_blocks": {
+    "2025H1": {
+      "n": 51,
+      "mean": -0.0047997084313452665,
+      "median": -0.015207777852118796,
+      "win_pct": 43.13725490196079,
+      "total_sum": -0.24478512999860857,
+      "max_dd_sum_ret": 0.2972178711048734,
+      "pnl_usd": -23.710214339585,
+      "reasons": {
+        "tp": 22,
+        "stop": 28,
+        "stop_both": 1,
+        "stop_gap": 0,
+        "time": 0
+      }
+    },
+    "2025H2": {
+      "n": 58,
+      "mean": -0.0028809553220757516,
+      "median": -0.0007132208624519559,
+      "win_pct": 50.0,
+      "total_sum": -0.1670954086803936,
+      "max_dd_sum_ret": 0.24646549433995968,
+      "pnl_usd": -17.984278862240988,
+      "reasons": {
+        "tp": 28,
+        "stop": 28,
+        "stop_both": 0,
+        "stop_gap": 0,
+        "time": 2
+      }
+    },
+    "2026H1": {
+      "n": 66,
+      "mean": -0.0060638061822865024,
+      "median": -0.012802262259581863,
+      "win_pct": 39.39393939393939,
+      "total_sum": -0.40021120803090915,
+      "max_dd_sum_ret": 0.4288516880907628,
+      "pnl_usd": -38.28126782809022,
+      "reasons": {
+        "tp": 26,
+        "stop": 36,
+        "stop_both": 3,
+        "stop_gap": 0,
+        "time": 1
+      }
+    },
+    "2026Q3_partial": {
+      "n": 6,
+      "mean": 0.0036150790407462074,
+      "median": 0.006411882001764348,
+      "win_pct": 83.33333333333334,
+      "total_sum": 0.021690474244477245,
+      "max_dd_sum_ret": 0.009778583647940485,
+      "pnl_usd": 2.169047424447725,
+      "reasons": {
+        "tp": 5,
+        "stop": 0,
+        "stop_both": 1,
+        "stop_gap": 0,
+        "time": 0
+      }
+    }
+  },
+  "sensitivity": {
+    "fee_0.075": {
+      "IS": {
+        "n": 150,
+        "mean": -0.0032906662708470356,
+        "median": -0.0109801376326204,
+        "win_pct": 44.666666666666664,
+        "total_sum": -0.49359994062705537,
+        "max_dd_sum_ret": 0.5283251721262439,
+        "pnl_usd": -52.54705306264143,
+        "reasons": {
+          "tp": 65,
+          "stop": 79,
+          "stop_both": 2,
+          "stop_gap": 0,
+          "time": 4
+        }
+      },
+      "OOS": {
+        "n": 181,
+        "mean": -0.0038668578589250505,
+        "median": -0.012163463917236715,
+        "win_pct": 45.30386740331492,
+        "total_sum": -0.6999012724654341,
+        "max_dd_sum_ret": 0.7471870796331948,
+        "pnl_usd": -69.09298459847119,
+        "reasons": {
+          "tp": 81,
+          "stop": 92,
+          "stop_both": 5,
+          "stop_gap": 0,
+          "time": 3
+        }
+      },
+      "OOS_boot": {
+        "block": 10,
+        "resamples": 5000,
+        "ci95": [
+          -0.006189622462331963,
+          -0.0015045269990270787
+        ],
+        "p_mean_le_0": 0.9996
+      }
+    },
+    "stop_slip_2x": {
+      "IS": {
+        "n": 150,
+        "mean": -0.00405645309032611,
+        "median": -0.011975645317646664,
+        "win_pct": 44.666666666666664,
+        "total_sum": -0.6084679635489165,
+        "max_dd_sum_ret": 0.639519300894331,
+        "pnl_usd": -63.64522551641581,
+        "reasons": {
+          "tp": 65,
+          "stop": 79,
+          "stop_both": 2,
+          "stop_gap": 0,
+          "time": 4
+        }
+      },
+      "OOS": {
+        "n": 181,
+        "mean": -0.004630428112234249,
+        "median": -0.013158379643141148,
+        "win_pct": 45.30386740331492,
+        "total_sum": -0.8381074883143991,
+        "max_dd_sum_ret": 0.8779144732401991,
+        "pnl_usd": -82.415670474985,
+        "reasons": {
+          "tp": 81,
+          "stop": 92,
+          "stop_both": 5,
+          "stop_gap": 0,
+          "time": 3
+        }
+      },
+      "OOS_boot": {
+        "block": 10,
+        "resamples": 5000,
+        "ci95": [
+          -0.00697763372556823,
+          -0.002240481739644618
+        ],
+        "p_mean_le_0": 1.0
+      }
+    },
+    "fee_0.075_and_stop_slip_2x": {
+      "IS": {
+        "n": 150,
+        "mean": -0.0035564530903261097,
+        "median": -0.011475645317646664,
+        "win_pct": 44.666666666666664,
+        "total_sum": -0.5334679635489165,
+        "max_dd_sum_ret": 0.5672127711233732,
+        "pnl_usd": -56.43867945108912,
+        "reasons": {
+          "tp": 65,
+          "stop": 79,
+          "stop_both": 2,
+          "stop_gap": 0,
+          "time": 4
+        }
+      },
+      "OOS": {
+        "n": 181,
+        "mean": -0.004130428112234249,
+        "median": -0.012658379643141147,
+        "win_pct": 45.30386740331492,
+        "total_sum": -0.747607488314399,
+        "max_dd_sum_ret": 0.793414473240198,
+        "pnl_usd": -73.70194146798777,
+        "reasons": {
+          "tp": 81,
+          "stop": 92,
+          "stop_both": 5,
+          "stop_gap": 0,
+          "time": 3
+        }
+      },
+      "OOS_boot": {
+        "block": 10,
+        "resamples": 5000,
+        "ci95": [
+          -0.006477633725568229,
+          -0.0017404817396446176
+        ],
+        "p_mean_le_0": 0.9998
+      }
+    }
+  },
+  "baselines_summary": {
+    "label": "RESEARCH_ONLY",
+    "buy_hold_OOS": {
+      "start": "2025-01-01T00:00:00+00:00",
+      "end": "2026-09-30T20:00:00+00:00",
+      "gross": -0.10635633068308104,
+      "net_after_0_30RT": -0.10924952775386254,
+      "usd_on_100_notional": -10.924952775386254
+    },
+    "random_entries_1000": {
+      "desc": "1000 uniformly random OOS long entries, same TP/stop/time exits, costs, sizing",
+      "mean": -0.0038722320705327994,
+      "median": -0.00944820621025133,
+      "p95_trade": 0.014605222215189461,
+      "h2_mean_percentile_vs_single_trades": 51.800000000000004
+    },
+    "random_portfolios_1000": {
+      "desc": "1000 sims x 181 random OOS entries (n matched to H2 OOS); mean net ret per sim",
+      "mean": -0.003374555768283795,
+      "p95": -0.0016256534699687127,
+      "h2_mean": -0.00436685785892505,
+      "h2_percentile": 16.3,
+      "beats_95th": false
+    }
+  },
+  "verdict_test3": {
+    "verdict": "REJECT",
+    "oos_mean": -0.00436685785892505,
+    "ci95": [
+      -0.006689622462331964,
+      -0.0020045269990270793
+    ],
+    "ci_entirely_above_0": false,
+    "beats_random_95th": false,
+    "risk_paper_bar_0_30pct": false,
+    "rule": "PASS only if CI>0 AND beats random p95; mean<=0 => REJECT; CI incl 0 and fails random => REJECT; else UNKNOWN"
+  }
+}

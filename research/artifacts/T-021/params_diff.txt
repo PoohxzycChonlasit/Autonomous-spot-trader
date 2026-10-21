@@ -1,0 +1,8 @@
+53c53
+<    "if_below_min_trades": "UNKNOWN"
+---
+>    "if_below_min_trades": "INSUFFICIENT_DATA = FAIL"
+
+# sha256 before/after:
+7fafd87a02ed1285a39f5f4f9c18e020da7eb74901a3e3e0520a93ae153326d1  params_v0_pre.json
+c7dea44bae4f1b1fd3e41983a08ac70e74acee0a289f4e7bd6ced354ced45653  params.json

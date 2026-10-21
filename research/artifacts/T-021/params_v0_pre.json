@@ -1,0 +1,67 @@
+{
+ "strategy": "H6-NR7BO",
+ "variant": "v0",
+ "test_number": 6,
+ "frozen_after": "T-021 IS gate PASS (counts/moves only, no PnL); gate.py / T-021_gate.json / report.md",
+ "prior_tests": ["H1", "H1-SPOT", "H2", "H4", "H5-XSMOM"],
+ "markets": {"venue": "Binance spot", "symbols": ["BTCUSDT", "ETHUSDT"], "evaluate": ["BTCUSDT", "ETHUSDT", "COMBINED"], "data": "data.binance.vision spot monthly klines 1h + 15m; timestamps UTC; ms/us normalised (ts>=1e14 -> //1000); duplicates dropped"},
+ "periods": {"IS": ["2023-01-01", "2024-12-31"], "OOS": ["2025-01-01", "2026-09-30"], "holdout": "after 2026-09-30 UNTOUCHED", "lookback_warmup": "2022-12 data used only for NR7 lookback", "dates_inclusive": true, "date_refers_to": "trade day D (UTC)"},
+ "signal": {
+  "daily_bars": "resample 1h to 1D UTC: o=first, h=max, l=min, c=last",
+  "range": "h - l",
+  "nr7": "range[P] <= min(range[P-6..P]) (inclusive of P, ties count as NR7); requires 7 daily bars available",
+  "signal_day": "P = D - 1 day (previous UTC day) must be NR7"
+ },
+ "entry": {
+  "direction": "long_only",
+  "trigger": "first 1h bar on day D (00:00..23:00 UTC open) whose close > prev-day high h[P]",
+  "signal_time": "t = trigger bar open + 1h (trigger close)",
+  "fill_base": "max(open of 1h bar starting at t, close of 15m bar starting at t+15m [2nd 15m candle after signal close])",
+  "fill_time": "t + 30m (max 30 min fill delay)",
+  "fill_worst_case_sensitivity": "high of 15m bar starting at t+15m",
+  "skip_if": "t >= D+1day (i.e. breakout on 23:00 UTC bar) -> skipped, no carry to next day",
+  "max_trades_per_day_per_symbol": 1
+ },
+ "stop": {
+  "level": "prev-day low l[P]",
+  "immediate": "if fill <= stop: exit at fill (exit_kind stop_immediate) [as in gate.py]",
+  "monitoring": "15m bars with open time in [fill_time, D+1day); first bar with low <= stop",
+  "exit_price": "min(stop, bar open) (bar opening below stop exits at open, else at stop)"
+ },
+ "time_exit": "close of last 15m bar before 00:00 UTC (the 23:45 bar) of day D",
+ "sizing": {
+  "risk_usd": 0.50,
+  "stop_dist_pct": "(entry - stop) / entry, using the applicable fill (base or worst-case)",
+  "notional": "0.50 / stop_dist_pct",
+  "cap": "if notional > 100 -> notional = 100 (costs charged on the full $100)",
+  "min": "if notional < 5 -> skip trade",
+  "no_resizing": true
+ },
+ "portfolio_same_day": {
+  "limits": {"total_notional_usd": 100, "total_risk_usd": 2.0},
+  "conflict": "if both BTC and ETH enter on the same day and combined notional > 100 (or combined risk > 2): take the one whose breakout 1h candle closed first; if same candle take BTCUSDT; the other is skipped (no resizing)",
+  "applies_to": "COMBINED evaluation only; per-symbol tests take every eligible trade"
+ },
+ "costs": {"base_round_trip_pct": 0.30, "stress_round_trip_pct": 0.60, "charged_on": "notional (incl. capped $100)", "net_return_per_trade": "(exit/entry - 1) - cost, as % of notional"},
+ "evaluation_metric": "net return per trade in % of notional, OOS",
+ "pass_rules": {
+  "per_symbol_all_required": {
+   "mean_net_per_trade_pct_min": 0.30,
+   "block_bootstrap": {"stat": "mean net per trade", "ci": 0.95, "require": "lower bound > 0", "method": "circular block bootstrap over chronologically ordered trades", "block_length_trades": 5, "reps": 10000, "seed": 20261015},
+   "random_baseline": {"days": "random non-NR7 days in the same period (prev day not NR7), same symbol", "logic": "identical entry timing, fill, stop (prev-day low), time exit, sizing, skip and cost rules; no breakout -> no trade (same rule)", "draws": 10000, "sample_size": "number of NR7 signal days in the period for that symbol, sampled without replacement", "stat": "mean net per trade (base cost)", "require": "strategy mean >= 97.5th percentile of baseline distribution", "seed": 20261016},
+   "min_oos_trades": 30,
+   "if_below_min_trades": "UNKNOWN"
+  },
+  "combined": "reported with same metrics; not a pass requirement",
+  "verdict": "PASS only if all rules met for each symbol"
+ },
+ "robustness": {"cases": ["2x cost (0.60% RT)", "worst-case fill (high of 2nd 15m candle)"], "rule": "if mean net per trade turns negative in either case -> NOT ROBUST"},
+ "report_must_include": ["trade counts per symbol/combined", "mean/median net per trade", "bootstrap CI", "baseline percentile", "robustness cases", "mean cost as % of $0.50 risk", "share of trades capped at $100", "share skipped < $5", "same-day conflicts skipped"],
+ "interpretations_from_gate_py": [
+  "NR7 ties count (<=) and window includes P itself",
+  "2nd 15m candle after signal = 15m bar opening at signal_close+15m; fill_time = signal_close+30m",
+  "stop monitoring starts at 15m bar opening at fill_time; the fill candle's own low is not checked",
+  "fill <= stop -> immediate exit at fill",
+  "breakout on 22:00 bar is valid (fill 23:30, monitored on 23:30 and 23:45 bars)"
+ ]
+}

@@ -1,0 +1,9 @@
+2026-10-22 02:43:52 +07 | === T-055 v3 run start ===
+2026-10-22 02:43:52 +07 | prereg sha256 0a9775af156da75e616ad7223161d331eb40af659c0163e341ad0afb33284e3d
+2026-10-22 02:43:52 +07 | PHASE IS: loading data with timestamps < 2024-07-01 only (OOS months/days not opened)
+2026-10-22 02:43:56 +07 | thresholds_locked.json WRITTEN sha256 22b2d5a0a15a24ee309648c168d27fae3f27e1e627194c1dd893a58f1a85688b mtime_ns 1792611836139149191
+2026-10-22 02:43:56 +07 | PHASE OOS: OOS load begins now (first read of any file dated >= 2024-07-01)
+2026-10-22 02:44:01 +07 | OOS data loaded
+2026-10-22 02:44:01 +07 | main runs done {'A0-1h': 16, 'A1-1h': 3}
+2026-10-22 02:44:02 +07 | random baselines done
+2026-10-22 02:44:03 +07 | results.json written

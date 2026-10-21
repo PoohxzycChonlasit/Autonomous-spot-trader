@@ -1,0 +1,318 @@
+{
+  "label": "RESEARCH_ONLY / NOT_EXECUTABLE (until Risk paper clearance)",
+  "candidate": "H1-SPOT",
+  "multiple_testing_note": "Test #2 on related BTC 1H data (H1 futures REJECTed); higher significance bar applies.",
+  "params_file": "/workspace/h1-spot/params.json",
+  "params": {
+    "candidate_id": "H1-SPOT",
+    "parent": "H1",
+    "frozen_at_ict": "2026-10-14T21:57:00+07:00",
+    "frozen_before_h1_oos_results": true,
+    "label": "RESEARCH_ONLY until Risk paper clearance",
+    "market": "BINANCE_SPOT_BTCUSDT",
+    "timeframe": "1h",
+    "direction": "long_only",
+    "entry": "close > max(high of prior 20 completed bars) -> enter long at NEXT bar open",
+    "exit": [
+      "close < min(low of prior 20 completed bars) -> flatten at NEXT bar open (no short)",
+      "stop = entry - 2 * ATR(14) at entry; gap-through fills at open else at stop"
+    ],
+    "parameters_frozen": {
+      "donchian_n": 20,
+      "atr_n": 14,
+      "stop_atr_mult": 2.0
+    },
+    "no_tuning_on_oos": true,
+    "costs_model": {
+      "taker_fee_per_side": 0.001,
+      "maker_fee_per_side": 0.001,
+      "slippage_per_side": 0.0005,
+      "round_trip_base": 0.003,
+      "funding": "none_spot",
+      "fee_source_status": "PROVISIONAL_VIP0_0.1pct_pending_Scout_official_fee_page",
+      "min_notional_usd": 5.0,
+      "min_notional_source": "Binance exchangeInfo 2026-10-14 21:57 ICT via Market Scout"
+    },
+    "date_ranges_fixed": {
+      "IS": [
+        "2023-01-01",
+        "2024-12-31"
+      ],
+      "OOS": [
+        "2025-01-01",
+        "2026-09-30"
+      ]
+    },
+    "data": "Binance spot BTCUSDT 1H public klines (separate pull from H1 futures proxy)",
+    "variants_count_expected": 1,
+    "notes": "Filed blind relative to H1 OOS. Second test on related BTC 1H data; Validator raises significance bar."
+  },
+  "data": {
+    "source": "Binance SPOT BTCUSDT 1h, data-api.binance.vision/api/v3/klines",
+    "n_bars": 32856,
+    "first": "2023-01-01 00:00 UTC",
+    "last": "2026-10-01 00:00 UTC",
+    "gaps": [
+      [
+        "2023-03-24 12:00 UTC",
+        "2023-03-24 14:00 UTC"
+      ]
+    ]
+  },
+  "fill_rules": "signal on close; entry next open; exit next open on close<min(low prior 20) or stop entry-2*ATR14(Wilder, at signal bar) with gap-through fill at open; long-only, unit notional, one position",
+  "IS": {
+    "n": 228,
+    "mean": 0.0010446747880940113,
+    "median": -0.01138256316671776,
+    "win_rate": 0.2543859649122807,
+    "total": 0.23818585168543455,
+    "max_dd_additive": 0.4664003164892313,
+    "mean_gross": 0.004044674788094013,
+    "compounded": 0.0900614477272621
+  },
+  "OOS": {
+    "n": 209,
+    "mean": -0.003100212035480942,
+    "median": -0.010093161461446228,
+    "win_rate": 0.2679425837320574,
+    "total": -0.6479443154155169,
+    "max_dd_additive": 0.8460905122688811,
+    "mean_gross": -0.00010021203548094153,
+    "compounded": -0.5060037709455327
+  },
+  "OOS_mean_CI95_block_bootstrap": {
+    "block_trades": 10,
+    "resamples": 5000,
+    "ci95": [
+      -0.0054386528403774104,
+      -0.0003580382551558992
+    ]
+  },
+  "sensitivity": {
+    "fee_0.075pct": {
+      "n": 209,
+      "mean": -0.0026002120354809426,
+      "median": -0.00959316146144623,
+      "win_rate": 0.2727272727272727,
+      "total": -0.543444315415517,
+      "max_dd_additive": 0.7500905122688772,
+      "mean_gross": -0.00010021203548094153,
+      "compounded": -0.45139345654851626,
+      "ci95": [
+        -0.004938652840377411,
+        0.00014196174484410083
+      ]
+    },
+    "fee_0.100pct": {
+      "n": 209,
+      "mean": -0.003100212035480942,
+      "median": -0.010093161461446228,
+      "win_rate": 0.2679425837320574,
+      "total": -0.6479443154155169,
+      "max_dd_additive": 0.8460905122688811,
+      "mean_gross": -0.00010021203548094153,
+      "compounded": -0.5060037709455327,
+      "ci95": [
+        -0.0054386528403774104,
+        -0.0003580382551558992
+      ]
+    },
+    "fee_0.125pct": {
+      "n": 209,
+      "mean": -0.0036002120354809426,
+      "median": -0.010593161461446229,
+      "win_rate": 0.2535885167464115,
+      "total": -0.752444315415517,
+      "max_dd_additive": 0.9420905122688763,
+      "mean_gross": -0.00010021203548094153,
+      "compounded": -0.5552013956424724,
+      "ci95": [
+        -0.005938652840377411,
+        -0.0008580382551558998
+      ]
+    },
+    "stop_slip_2x": {
+      "n": 209,
+      "mean": -0.0033872933751938608,
+      "median": -0.010433730063405807,
+      "win_rate": 0.2679425837320574,
+      "total": -0.707944315415517,
+      "max_dd_additive": 0.9015905122688784,
+      "mean_gross": -0.00010021203548094153,
+      "compounded": -0.5351830658880802
+    },
+    "IS_fee_0.075pct": {
+      "n": 228,
+      "mean": 0.001544674788094011,
+      "median": -0.01088256316671776,
+      "win_rate": 0.2631578947368421,
+      "total": 0.35218585168543454,
+      "max_dd_additive": 0.4334003164892313,
+      "mean_gross": 0.004044674788094013,
+      "compounded": 0.22168663017568702
+    },
+    "IS_fee_0.125pct": {
+      "n": 228,
+      "mean": 0.0005446747880940107,
+      "median": -0.01188256316671776,
+      "win_rate": 0.25,
+      "total": 0.12418585168543445,
+      "max_dd_additive": 0.4994003164892313,
+      "mean_gross": 0.004044674788094013,
+      "compounded": -0.0274378926391895
+    }
+  },
+  "walk_forward_6m_OOS": [
+    {
+      "block": "2025-01-01..2025-06-30",
+      "n": 58,
+      "mean": -0.0042231376627940905,
+      "median": -0.011213663312322038,
+      "win_rate": 0.29310344827586204,
+      "total": -0.24494198444205723,
+      "max_dd_additive": 0.3330999122519917,
+      "mean_gross": -0.0012231376627940883,
+      "compounded": -0.22897720099282792
+    },
+    {
+      "block": "2025-07-01..2025-12-31",
+      "n": 69,
+      "mean": -0.005330919490390218,
+      "median": -0.009933730063405807,
+      "win_rate": 0.21739130434782608,
+      "total": -0.36783344483692504,
+      "max_dd_additive": 0.37384680242866003,
+      "mean_gross": -0.0023309194903902183,
+      "compounded": -0.31637427517565986
+    },
+    {
+      "block": "2026-01-01..2026-06-30",
+      "n": 52,
+      "mean": -0.0031679291370289896,
+      "median": -0.009624791207563207,
+      "win_rate": 0.2692307692307692,
+      "total": -0.16473231512550746,
+      "max_dd_additive": 0.21128076808519625,
+      "mean_gross": -0.000167929137028989,
+      "compounded": -0.15959247380989405
+    },
+    {
+      "block": "2026-07-01..2026-09-30 (partial 3m)",
+      "n": 30,
+      "mean": 0.004318780966299094,
+      "median": -0.007531601254925354,
+      "win_rate": 0.3333333333333333,
+      "total": 0.12956342898897283,
+      "max_dd_additive": 0.07568839217762569,
+      "mean_gross": 0.007318780966299095,
+      "compounded": 0.11518798984510292
+    }
+  ],
+  "walk_forward_6m_IS": [
+    {
+      "block": "2023-01-01..2023-06-30",
+      "n": 53,
+      "mean": 0.006290489900884838,
+      "median": -0.009749098534658659,
+      "win_rate": 0.2830188679245283,
+      "total": 0.3333959647468964,
+      "max_dd_additive": 0.19005455030307628,
+      "mean_gross": 0.00929048990088484,
+      "compounded": 0.3128457823093025
+    },
+    {
+      "block": "2023-07-01..2023-12-31",
+      "n": 56,
+      "mean": 5.609320759093166e-05,
+      "median": -0.009772989668110906,
+      "win_rate": 0.14285714285714285,
+      "total": 0.003141219625092173,
+      "max_dd_additive": 0.3274862216440952,
+      "mean_gross": 0.0030560932075909325,
+      "compounded": -0.028563933067420666
+    },
+    {
+      "block": "2024-01-01..2024-06-30",
+      "n": 60,
+      "mean": -0.0020397769250452063,
+      "median": -0.012790323710656411,
+      "win_rate": 0.2833333333333333,
+      "total": -0.12238661550271238,
+      "max_dd_additive": 0.19880242098062187,
+      "mean_gross": 0.000960223074954795,
+      "compounded": -0.14268337623045002
+    },
+    {
+      "block": "2024-07-01..2024-12-31",
+      "n": 59,
+      "mean": 0.00040737767485014164,
+      "median": -0.014801559706115294,
+      "win_rate": 0.3050847457627119,
+      "total": 0.024035282816158358,
+      "max_dd_additive": 0.17004356168849055,
+      "mean_gross": 0.0034073776748501433,
+      "compounded": -0.003030669894555915
+    }
+  ],
+  "baselines": {
+    "buy_and_hold_OOS": {
+      "entry": "2025-01-01 00:00 UTC",
+      "exit": "2026-10-01 00:00 UTC (close of last bar)",
+      "entry_px": 93576.0,
+      "exit_px": 83623.6,
+      "gross": -0.10635633068308104,
+      "net": -0.10935633068308104
+    },
+    "random_long_entries": {
+      "n_sims": 1000,
+      "target_trades": 209,
+      "achieved_trades_min": 209,
+      "mean_of_means": -0.0032013959748705824,
+      "p5": -0.005025080621480599,
+      "p50": -0.0032207938484820394,
+      "p95": -0.0012612038353199207,
+      "H1SPOT_OOS_mean": -0.003100212035480942,
+      "H1SPOT_percentile_vs_random": 54.7,
+      "beats_random_95th": false,
+      "note": "Long-only random signal bars in OOS, non-overlapping, same count, same 2xATR(14) stop with gap fill, same 0.30% RT cost; non-stop exit after hold resampled from H1-SPOT OOS non-stop holds."
+    }
+  },
+  "usd_account_sim_OOS": {
+    "base": {
+      "start_usd": 100.0,
+      "trades_taken": 209,
+      "skipped_below_min": 0,
+      "median_notional": 100.0,
+      "min_notional": 47.26265994084867,
+      "end_pnl_usd": -61.616173204032656,
+      "max_dd_usd": 81.43079288936906,
+      "within_15_halt": false,
+      "halt_hit_trade_index": 14,
+      "note": "non-compounding, fixed $100 account sizing; halt not enforced in path (reported only)"
+    },
+    "stop_slip_2x": {
+      "start_usd": 100.0,
+      "trades_taken": 209,
+      "skipped_below_min": 0,
+      "median_notional": 100.0,
+      "min_notional": 47.26265994084867,
+      "end_pnl_usd": -67.54298788851155,
+      "max_dd_usd": 86.90760757384793,
+      "within_15_halt": false,
+      "halt_hit_trade_index": 14,
+      "note": "non-compounding, fixed $100 account sizing; halt not enforced in path (reported only)"
+    }
+  },
+  "mean_vs_0p30pct_bar": {
+    "oos_mean": -0.003100212035480942,
+    "bar": 0.003,
+    "clears": false
+  },
+  "verdict": "REJECT",
+  "verdict_reasons": [
+    "OOS mean net <= 0",
+    "CI lower <= 0",
+    "not > random p95 (pct=54.7)"
+  ],
+  "verdict_rule": "REJECT if OOS mean<=0 or CI lower<=0 or not beating random 95th pct; UNKNOWN if OOS n<100; else CANDIDATE pending Risk"
+}

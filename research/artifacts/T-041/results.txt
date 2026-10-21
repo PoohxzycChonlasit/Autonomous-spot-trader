@@ -1,0 +1,145 @@
+== integrity of read-only inputs (T-037..T-040 SHA256SUMS) ==
+T-037/lifecycle.py: OK
+T-037/test_lifecycle.py: OK
+T-037/results.txt: OK
+T-037/README.md: OK
+T-038/raw_BTCUSDT_ETHUSDT.json: OK
+T-038/retrieved_at.txt: OK
+T-038/README.md: OK
+T-039/lifecycle_v2.py: OK
+T-039/test_t039.py: OK
+T-039/results.txt: OK
+T-039/README.md: OK
+T-040/lifecycle_v3.py: OK
+T-040/test_t040.py: OK
+T-040/test_repro.py: OK
+T-040/results.txt: OK
+T-040/README.md: OK
+T-040/handoff_timing.txt: OK
+
+== RUN 1: test_repro.py vs T-040 lifecycle_v3 (expected FAIL) ==
+test_R1_new_client_id_same_intent_not_sent (test_repro.Repro.test_R1_new_client_id_same_intent_not_sent) ... FAIL
+test_R2_lock_survives_restart (test_repro.Repro.test_R2_lock_survives_restart) ... FAIL
+test_R3_lock_survives_unknown_hold (test_repro.Repro.test_R3_lock_survives_unknown_hold) ... FAIL
+
+======================================================================
+FAIL: test_R1_new_client_id_same_intent_not_sent (test_repro.Repro.test_R1_new_client_id_same_intent_not_sent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-041/test_repro.py", line 20, in test_R1_new_client_id_same_intent_not_sent
+    self.assertEqual(self.ex.new_order_calls, 1); self.assertEqual(len(self.ex.orders), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_R2_lock_survives_restart (test_repro.Repro.test_R2_lock_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-041/test_repro.py", line 23, in test_R2_lock_survives_restart
+    self.assertEqual(self.ex.new_order_calls, 1); self.assertEqual(len(self.ex.orders), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_R3_lock_survives_unknown_hold (test_repro.Repro.test_R3_lock_survives_unknown_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-041/test_repro.py", line 27, in test_R3_lock_survives_unknown_hold
+    self._retry(self.om, "a4"); self.assertEqual(self.ex.new_order_calls, 1)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+FAILED (failures=3)
+
+== RUN 2: test_repro.py vs T-041 lifecycle_v4 (expected PASS) ==
+test_R1_new_client_id_same_intent_not_sent (test_repro.Repro.test_R1_new_client_id_same_intent_not_sent) ... ok
+test_R2_lock_survives_restart (test_repro.Repro.test_R2_lock_survives_restart) ... ok
+test_R3_lock_survives_unknown_hold (test_repro.Repro.test_R3_lock_survives_unknown_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+
+== RUN 3: test_t041.py (ledger + v4 idempotency) ==
+test_L10_pnl_realized_unrealized (test_t041.Ledger.test_L10_pnl_realized_unrealized) ... ok
+test_L11_gap_loss_breach_halts_and_persists (test_t041.Ledger.test_L11_gap_loss_breach_halts_and_persists) ... ok
+test_L12_normal_stop_loss_no_breach (test_t041.Ledger.test_L12_normal_stop_loss_no_breach) ... ok
+test_L13_reconcile_with_lifecycle_fills_idempotent (test_t041.Ledger.test_L13_reconcile_with_lifecycle_fills_idempotent) ... ok
+test_L1_starts_100_own_file (test_t041.Ledger.test_L1_starts_100_own_file) ... ok
+test_L2_notional_bounds (test_t041.Ledger.test_L2_notional_bounds) ... ok
+test_L3_max_notional_formula_tightens_with_wider_stop (test_t041.Ledger.test_L3_max_notional_formula_tightens_with_wider_stop) ... ok
+test_L4_stop_bounds (test_t041.Ledger.test_L4_stop_bounds) ... ok
+test_L5_risk_per_trade_le_050 (test_t041.Ledger.test_L5_risk_per_trade_le_050) ... ok
+test_L6_one_open_position_and_aggregate_cap (test_t041.Ledger.test_L6_one_open_position_and_aggregate_cap) ... ok
+test_L7_round_down_never_up (test_t041.Ledger.test_L7_round_down_never_up) ... ok
+test_L8_exchange_min_notional (test_t041.Ledger.test_L8_exchange_min_notional) ... ok
+test_L9_fees_default_and_stressed (test_t041.Ledger.test_L9_fees_default_and_stressed) ... ok
+test_V1_client_id_deterministic (test_t041.V4.test_V1_client_id_deterministic) ... ok
+test_V2_duplicate_place_one_exchange_call (test_t041.V4.test_V2_duplicate_place_one_exchange_call) ... ok
+test_V3_duplicate_place_after_timeout_blocked_no_call (test_t041.V4.test_V3_duplicate_place_after_timeout_blocked_no_call) ... ok
+test_V4_reconcile_by_client_id_releases_lock (test_t041.V4.test_V4_reconcile_by_client_id_releases_lock) ... ok
+test_V5_hold_resolve_releases_lock_no_auto_retry (test_t041.V4.test_V5_hold_resolve_releases_lock_no_auto_retry) ... ok
+test_V6_different_intent_not_blocked (test_t041.V4.test_V6_different_intent_not_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.012s
+
+OK
+
+== RUN 4: T-040 test_t040 + test_repro against v4 (copies in /tmp/tmp.T2jplWh1Qp, originals untouched) ==
+test_1_unauthorized_clear_denied (test_t040.T040.test_1_unauthorized_clear_denied) ... ok
+test_2_forged_role_or_mismatch_denied (test_t040.T040.test_2_forged_role_or_mismatch_denied) ... ok
+test_3_old_approval_reuse_denied (test_t040.T040.test_3_old_approval_reuse_denied) ... ok
+test_4_restart_while_halted_stays_halted (test_t040.T040.test_4_restart_while_halted_stays_halted) ... ok
+test_5_valid_clear_after_restart_resumes_safely (test_t040.T040.test_5_valid_clear_after_restart_resumes_safely) ... ok
+test_6_execution_cannot_write_approvals (test_t040.T040.test_6_execution_cannot_write_approvals) ... ok
+test_7_hold_resolution_needs_matching_approval_once (test_t040.T040.test_7_hold_resolution_needs_matching_approval_once) ... ok
+test_8_socket_blocked (test_t040.T040.test_8_socket_blocked) ... ok
+test_R1_halt_survives_restart (test_repro.Repro.test_R1_halt_survives_restart) ... ok
+test_R2_reason_and_escalations_survive_restart (test_repro.Repro.test_R2_reason_and_escalations_survive_restart) ... ok
+test_R3_string_approver_cannot_clear (test_repro.Repro.test_R3_string_approver_cannot_clear) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.022s
+
+OK
+
+== RUN 5: T-039 test_t039 against v4 (test_E errors by design, same as on v3) ==
+test_A_partial_fill_then_cancel_keeps_executedQty (test_t039.T039.test_A_partial_fill_then_cancel_keeps_executedQty) ... ok
+test_B_opening_plus_buy_minus_sell_reconciles (test_t039.T039.test_B_opening_plus_buy_minus_sell_reconciles) ... ok
+test_C2_expected_mismatch_also_halts (test_t039.T039.test_C2_expected_mismatch_also_halts) ... ok
+test_C_mismatch_hard_stops_new_orders (test_t039.T039.test_C_mismatch_hard_stops_new_orders) ... ok
+test_D2_never_not_placed_before_bound (test_t039.T039.test_D2_never_not_placed_before_bound) ... ok
+test_D_timeout_then_2013_then_found_bounded_no_resubmit (test_t039.T039.test_D_timeout_then_2013_then_found_bounded_no_resubmit) ... ok
+test_E2_crash_mid_submit_recover_holds (test_t039.T039.test_E2_crash_mid_submit_recover_holds) ... ok
+test_E_exhausted_goes_unknown_hold_and_escalates (test_t039.T039.test_E_exhausted_goes_unknown_hold_and_escalates) ... ERROR
+test_G_socket_blocked (test_t039.T039.test_G_socket_blocked) ... ok
+
+======================================================================
+ERROR: test_E_exhausted_goes_unknown_hold_and_escalates (test_t039.T039.test_E_exhausted_goes_unknown_hold_and_escalates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.T2jplWh1Qp/test_t039.py", line 64, in test_E_exhausted_goes_unknown_hold_and_escalates
+    self.assertEqual(self.om.risk_resolve_hold("c1", "Risk Officer")["state"], "NOT_PLACED")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.T2jplWh1Qp/lifecycle_v4.py", line 175, in risk_resolve_hold
+    self._verify(approval_id, "resolve_hold", r.get("hold_id"), "UNKNOWN_HOLD", r.get("held_at"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.T2jplWh1Qp/lifecycle_v4.py", line 105, in _verify
+    if row is None: raise PermissionError("no Risk approval record")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: no Risk approval record
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+FAILED (errors=1)
+
+== RUN 6: baseline T-039 test_t039 against v3 for comparison ==
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

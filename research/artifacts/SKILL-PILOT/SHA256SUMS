@@ -1,0 +1,4 @@
+2cc28ca74394a6d06094ac9ea28e40c87a05697a3e45dd35cbdd9f1db2f3e773  tools/handoff.py
+bc88531cf28997830a530c7ee7cbf263b62eb5d9930b8c85e91e13c130a2b1f4  tools/test_handoff.py
+c7c9bb6f629a724f6d79d68ebd07d63069c2a97f9ef109c0e1b24076d2d1c750  artifacts/SKILL-PILOT/regression-v2.json
+e33cdf0bf67497f3df838eba8f3ffdc0fad8cd15237c48e0d007455a75c1a21b  checkpoints/state-20261016T210140-T032-final.db

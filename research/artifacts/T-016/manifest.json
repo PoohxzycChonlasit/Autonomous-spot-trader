@@ -1,0 +1,72 @@
+{
+ "task": "T-016",
+ "strategy": "H5-FUND",
+ "created_by": "T-029",
+ "files": [
+  {
+   "file": "report.md",
+   "source": "/workspace/h5-fund/report.md",
+   "sha256_copy": "eb2db54abb361a2b0146873c8fa33497a4470633481e10272cdb76ea1456ed21",
+   "sha256_source": "eb2db54abb361a2b0146873c8fa33497a4470633481e10272cdb76ea1456ed21",
+   "match": true,
+   "mtime_source_ict": "2026-10-15 00:40:42 ICT",
+   "action": "pre-existing (not overwritten)"
+  },
+  {
+   "file": "T-016_signal_count.json",
+   "source": "/workspace/h5-fund/T-016_signal_count.json",
+   "sha256_copy": "bffc6376c006d7a80df2c99ba38a66ec2d9c32d3b9bce31cc1bc8a1a7eda5269",
+   "sha256_source": "bffc6376c006d7a80df2c99ba38a66ec2d9c32d3b9bce31cc1bc8a1a7eda5269",
+   "match": true,
+   "mtime_source_ict": "2026-10-15 00:40:42 ICT",
+   "action": "pre-existing (not overwritten)"
+  },
+  {
+   "file": "run.py",
+   "source": "/workspace/h5-fund/run.py",
+   "sha256_copy": "ed48444b064d4ae24d5865d3627cbf8c692667bd4adfe66cf4164fefe4606057",
+   "sha256_source": "ed48444b064d4ae24d5865d3627cbf8c692667bd4adfe66cf4164fefe4606057",
+   "match": true,
+   "mtime_source_ict": "2026-10-15 00:40:21 ICT",
+   "action": "copied"
+  },
+  {
+   "file": "funding_BTC_is.json",
+   "source": "/workspace/h5-fund/funding_BTC_is.json",
+   "sha256_copy": "9fa7ad8095d5b839d5ee1fcf7303c72dc2db2cf11a73d163e52199825dcdf393",
+   "sha256_source": "9fa7ad8095d5b839d5ee1fcf7303c72dc2db2cf11a73d163e52199825dcdf393",
+   "match": true,
+   "mtime_source_ict": "2026-10-15 00:40:31 ICT",
+   "action": "copied"
+  },
+  {
+   "file": "funding_ETH_is.json",
+   "source": "/workspace/h5-fund/funding_ETH_is.json",
+   "sha256_copy": "e98c8419b48e2ae5d726dea971001c95deb478d34def5a1197763a8cfb375fa2",
+   "sha256_source": "e98c8419b48e2ae5d726dea971001c95deb478d34def5a1197763a8cfb375fa2",
+   "match": true,
+   "mtime_source_ict": "2026-10-15 00:40:42 ICT",
+   "action": "copied"
+  }
+ ],
+ "IS_signal_counts": {
+  "BTC": 32,
+  "ETH": 15,
+  "source": "/workspace/h5-fund/T-016_signal_count.json"
+ },
+ "OOS": "NOT RUN",
+ "counted_as_test": false,
+ "gaps": {
+  "state_db_verdict_row": "UNKNOWN (none found)",
+  "cost_assumption": "UNKNOWN (not found)",
+  "risk_sizing_verdict": "NOT REVIEWED (shelved at IS, never submitted; confirmed by Risk Officer 2026-10-15 ~16:31 ICT)"
+ },
+ "version": "v1.1",
+ "amendments": [
+  {
+   "date": "2026-10-15",
+   "change": "risk_sizing_verdict UNKNOWN -> NOT REVIEWED",
+   "previous": "manifest.v1.0.json"
+  }
+ ]
+}

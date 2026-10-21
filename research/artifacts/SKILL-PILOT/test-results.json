@@ -1,0 +1,15 @@
+{
+ "success": "HANDED:T-X1|Quant Researcher|c8ea1d34b16e18de",
+ "duplicate": "DUPLICATE",
+ "missing": "BLOCKED_MISSING:nope.md",
+ "cont1": {
+  "next": "T-031",
+  "changes": 0
+ },
+ "cont2": {
+  "next": "T-031",
+  "changes": 0
+ },
+ "persist_new_conn": 1,
+ "prod_db_untouched_handoff_rows": 0
+}

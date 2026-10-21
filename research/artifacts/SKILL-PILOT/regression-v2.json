@@ -1,0 +1,141 @@
+[
+ {
+  "id": 1,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "new task T-X1",
+  "expected": "HANDED",
+  "observed": "HANDED:T-X1|Quant Researcher|e93c73dbb84db03f",
+  "result": "PASS",
+  "db_sha256": "020c8af7f589ae0ee6975cb81073c697b4f289014dc972b1cdcf73c9a719d856"
+ },
+ {
+  "id": 2,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "same handoff again",
+  "expected": "DUPLICATE",
+  "observed": "DUPLICATE",
+  "result": "PASS",
+  "db_sha256": "020c8af7f589ae0ee6975cb81073c697b4f289014dc972b1cdcf73c9a719d856"
+ },
+ {
+  "id": 3,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "missing input",
+  "expected": "BLOCKED",
+  "observed": "BLOCKED_MISSING:nope.md; state=BLOCKED",
+  "result": "PASS",
+  "db_sha256": "11cef4b4b2db82a058220ef7cb3e0275963a4decfcf5b452ae8d2db202ac213a"
+ },
+ {
+  "id": 4,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "T-031 COMPLETED, T-030 READY",
+  "expected": "not T-031",
+  "observed": {
+   "result": "NEXT",
+   "task": "T-030"
+  },
+  "result": "PASS",
+  "db_sha256": "5ffef71b1f629747d2378c5f8ae7773d24dbc63e743b6689c3206bc6f91d52fb"
+ },
+ {
+  "id": 5,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "T-X2 prio0 depends on BLOCKED T-013",
+  "expected": "T-X2 not selected",
+  "observed": {
+   "result": "NEXT",
+   "task": "T-030"
+  },
+  "result": "PASS",
+  "db_sha256": "907e23659de9a998d66bf73adb82b1b74c4de2b2fefe7908594203783e4f4b8f"
+ },
+ {
+  "id": 6,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "T-X3 READY/Scout + Quant ack; re-ack; re-ack of real T-030 (ACK id 54 exists)",
+  "expected": "RUNNING/Quant; DUPLICATE_ACK x2",
+  "observed": "OK:READY->RUNNING; ('Quant Researcher', 'RUNNING'); DUPLICATE_ACK; DUPLICATE_ACK",
+  "result": "PASS",
+  "db_sha256": "c94a6ab758b2502fd72a9e1695d505109d65b799804d654d64e523058f7074c6"
+ },
+ {
+  "id": 7,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "continuation x2",
+  "expected": "same result, db unchanged",
+  "observed": [
+   {
+    "result": "NEXT",
+    "task": "T-030"
+   },
+   {
+    "result": "NEXT",
+    "task": "T-030"
+   }
+  ],
+  "result": "PASS",
+  "db_sha256": "08c224d81b9a78badbaaef8e8c4c64841bb4fc2d802df6e0eaef0d43bc686987"
+ },
+ {
+  "id": 8,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "reopen db",
+  "expected": "rows persisted",
+  "observed": 4,
+  "result": "PASS",
+  "db_sha256": "08c224d81b9a78badbaaef8e8c4c64841bb4fc2d802df6e0eaef0d43bc686987"
+ },
+ {
+  "id": 9,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "T-031 COMPLETED->RUNNING",
+  "expected": "REJECTED",
+  "observed": "REJECTED_TRANSITION:COMPLETED->RUNNING",
+  "result": "PASS",
+  "db_sha256": "08c224d81b9a78badbaaef8e8c4c64841bb4fc2d802df6e0eaef0d43bc686987"
+ },
+ {
+  "id": 11,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "no RUNNING (0), READY=0 all dep-blocked",
+  "expected": "NO_SAFE_TASK, no writes",
+  "observed": {
+   "result": "NO_SAFE_TASK"
+  },
+  "result": "PASS",
+  "db_sha256": "700e5a1466da6d334ce0651bd6130add7ffabc8c700b5572ca953cb1038605d6"
+ },
+ {
+  "id": 12,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "T-030 RUNNING",
+  "expected": "ACTIVE_EXISTS",
+  "observed": {
+   "result": "ACTIVE_EXISTS",
+   "active": [
+    "T-030"
+   ]
+  },
+  "result": "PASS",
+  "db_sha256": "9b3d81002139350dc408983f65d7f9d982439fab1a4994692185a4f0d721be0f"
+ },
+ {
+  "id": 13,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "priority types",
+  "expected": "all integer",
+  "observed": 0,
+  "result": "PASS",
+  "db_sha256": "9b3d81002139350dc408983f65d7f9d982439fab1a4994692185a4f0d721be0f"
+ },
+ {
+  "id": 10,
+  "at": "2026-10-16T20:53:22+07:00",
+  "input": "verdicts+config hash before/after",
+  "expected": "unchanged",
+  "observed": true,
+  "result": "PASS",
+  "db_sha256": "9b3d81002139350dc408983f65d7f9d982439fab1a4994692185a4f0d721be0f"
+ }
+]

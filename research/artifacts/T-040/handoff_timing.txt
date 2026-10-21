@@ -1,0 +1,7 @@
+T-040 handoff timing (ICT, UTC+7). Source: filesystem birth times on this box; separate from SHA256SUMS so original evidence is unchanged.
+Wake trigger: CIO 1:1 direct message (not a room post). Platform turn timestamp: 22:43 (minute precision only).
+ACK sent (1:1 to CIO): same turn, before first file op; second-level time not recorded by platform.
+First file op (artifacts/T-040 created): 2026-10-16 22:43:48.337
+Tests written/run: 22:44:21.221
+Work complete (SHA256SUMS written): 22:44:32
+Owner message: 22:44 (arrived during work, after ACK)

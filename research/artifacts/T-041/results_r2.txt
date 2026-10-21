@@ -1,0 +1,112 @@
+== integrity: T-037..T-040 and round-1 T-041 files ==
+T-037/lifecycle.py: OK
+T-037/test_lifecycle.py: OK
+T-037/results.txt: OK
+T-037/README.md: OK
+T-038/raw_BTCUSDT_ETHUSDT.json: OK
+T-038/retrieved_at.txt: OK
+T-038/README.md: OK
+T-039/lifecycle_v2.py: OK
+T-039/test_t039.py: OK
+T-039/results.txt: OK
+T-039/README.md: OK
+T-040/lifecycle_v3.py: OK
+T-040/test_t040.py: OK
+T-040/test_repro.py: OK
+T-040/results.txt: OK
+T-040/README.md: OK
+T-040/handoff_timing.txt: OK
+T-041/lifecycle_v4.py: OK
+T-041/virtual_ledger.py: OK
+T-041/test_repro.py: OK
+T-041/test_t041.py: OK
+T-041/run_all.sh: OK
+T-041/results.txt: OK
+T-041/README.md: OK
+
+== RUN 1: R2Repro vs OLD virtual_ledger.py (expected FAIL) ==
+test_RR1_2750_at_1pct_rejected (test_t041_r2.R2Repro.test_RR1_2750_at_1pct_rejected) ... FAIL
+test_RR2_cap_is_constant_27 (test_t041_r2.R2Repro.test_RR2_cap_is_constant_27) ... FAIL
+test_RR3_sizing_uses_stressed_fees_and_02_slip (test_t041_r2.R2Repro.test_RR3_sizing_uses_stressed_fees_and_02_slip) ... ERROR
+test_RR4_15pct_stop_max (test_t041_r2.R2Repro.test_RR4_15pct_stop_max) ... ok
+
+======================================================================
+ERROR: test_RR3_sizing_uses_stressed_fees_and_02_slip (test_t041_r2.R2Repro.test_RR3_sizing_uses_stressed_fees_and_02_slip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-041/test_t041_r2.py", line 94, in test_RR3_sizing_uses_stressed_fees_and_02_slip
+    self.assertEqual(VL.SIZING_FEES_RT, D("0.0060")); self.assertEqual(VL.SIZING_SLIPPAGE, D("0.002"))   # ASSUMED
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'virtual_ledger' has no attribute 'SIZING_FEES_RT'
+
+======================================================================
+FAIL: test_RR1_2750_at_1pct_rejected (test_t041_r2.R2Repro.test_RR1_2750_at_1pct_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-041/test_t041_r2.py", line 89, in test_RR1_2750_at_1pct_rejected
+    with self.assertRaises(RiskReject): self.v.pretrade("BTCUSDT", 100000, 99000, 27.50)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: RiskReject not raised
+
+======================================================================
+FAIL: test_RR2_cap_is_constant_27 (test_t041_r2.R2Repro.test_RR2_cap_is_constant_27)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-041/test_t041_r2.py", line 91, in test_RR2_cap_is_constant_27
+    self.assertEqual(VL.MAX_NOTIONAL_CAP, D("27.00")); self.assertEqual(self.v.max_notional(D("0.01")), D("27.00"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('27.78') != Decimal('27.00')
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=2, errors=1)
+
+== RUN 2: full test_t041_r2 vs virtual_ledger_r2 (R2Repro + L1-L13 + v4 V1-V6) ==
+test_L10_pnl_realized_unrealized (test_t041_r2.Ledger.test_L10_pnl_realized_unrealized) ... ok
+test_L11_gap_loss_breach_halts_and_persists (test_t041_r2.Ledger.test_L11_gap_loss_breach_halts_and_persists) ... ok
+test_L12_normal_stop_loss_no_breach (test_t041_r2.Ledger.test_L12_normal_stop_loss_no_breach) ... ok
+test_L13_reconcile_with_lifecycle_fills_idempotent (test_t041_r2.Ledger.test_L13_reconcile_with_lifecycle_fills_idempotent) ... ok
+test_L1_starts_100_own_file (test_t041_r2.Ledger.test_L1_starts_100_own_file) ... ok
+test_L2_notional_bounds (test_t041_r2.Ledger.test_L2_notional_bounds) ... ok
+test_L3_max_notional_formula_tightens_with_wider_stop (test_t041_r2.Ledger.test_L3_max_notional_formula_tightens_with_wider_stop) ... ok
+test_L4_stop_bounds (test_t041_r2.Ledger.test_L4_stop_bounds) ... ok
+test_L5_risk_per_trade_le_050 (test_t041_r2.Ledger.test_L5_risk_per_trade_le_050) ... ok
+test_L6_one_open_position_and_aggregate_cap (test_t041_r2.Ledger.test_L6_one_open_position_and_aggregate_cap) ... ok
+test_L7_round_down_never_up (test_t041_r2.Ledger.test_L7_round_down_never_up) ... ok
+test_L8_exchange_min_notional (test_t041_r2.Ledger.test_L8_exchange_min_notional) ... ok
+test_L9_fees_default_and_stressed (test_t041_r2.Ledger.test_L9_fees_default_and_stressed) ... ok
+test_RR1_2750_at_1pct_rejected (test_t041_r2.R2Repro.test_RR1_2750_at_1pct_rejected) ... ok
+test_RR2_cap_is_constant_27 (test_t041_r2.R2Repro.test_RR2_cap_is_constant_27) ... ok
+test_RR3_sizing_uses_stressed_fees_and_02_slip (test_t041_r2.R2Repro.test_RR3_sizing_uses_stressed_fees_and_02_slip) ... ok
+test_RR4_15pct_stop_max (test_t041_r2.R2Repro.test_RR4_15pct_stop_max) ... ok
+test_V1_client_id_deterministic (test_t041_r2.V4.test_V1_client_id_deterministic) ... ok
+test_V2_duplicate_place_one_exchange_call (test_t041_r2.V4.test_V2_duplicate_place_one_exchange_call) ... ok
+test_V3_duplicate_place_after_timeout_blocked_no_call (test_t041_r2.V4.test_V3_duplicate_place_after_timeout_blocked_no_call) ... ok
+test_V4_reconcile_by_client_id_releases_lock (test_t041_r2.V4.test_V4_reconcile_by_client_id_releases_lock) ... ok
+test_V5_hold_resolve_releases_lock_no_auto_retry (test_t041_r2.V4.test_V5_hold_resolve_releases_lock_no_auto_retry) ... ok
+test_V6_different_intent_not_blocked (test_t041_r2.V4.test_V6_different_intent_not_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.015s
+
+OK
+
+== RUN 3: round-1 v4 suites re-run (test_repro v4, test_t041 V4, T-040 tests vs v4) ==
+test_R1_new_client_id_same_intent_not_sent (test_repro.Repro.test_R1_new_client_id_same_intent_not_sent) ... ok
+test_R2_lock_survives_restart (test_repro.Repro.test_R2_lock_survives_restart) ... ok
+test_R3_lock_survives_unknown_hold (test_repro.Repro.test_R3_lock_survives_unknown_hold) ... ok
+test_V1_client_id_deterministic (test_t041.V4.test_V1_client_id_deterministic) ... ok
+test_V2_duplicate_place_one_exchange_call (test_t041.V4.test_V2_duplicate_place_one_exchange_call) ... ok
+test_V3_duplicate_place_after_timeout_blocked_no_call (test_t041.V4.test_V3_duplicate_place_after_timeout_blocked_no_call) ... ok
+test_V4_reconcile_by_client_id_releases_lock (test_t041.V4.test_V4_reconcile_by_client_id_releases_lock) ... ok
+test_V5_hold_resolve_releases_lock_no_auto_retry (test_t041.V4.test_V5_hold_resolve_releases_lock_no_auto_retry) ... ok
+test_V6_different_intent_not_blocked (test_t041.V4.test_V6_different_intent_not_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.008s
+
+OK
+Ran 11 tests in 0.015s
+
+OK

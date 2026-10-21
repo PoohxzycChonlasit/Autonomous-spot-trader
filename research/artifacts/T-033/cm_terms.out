@@ -1,0 +1,594 @@
+<!DOCTYPE html><!-- Last Published: Thu Oct 08 2026 13:47:28 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.talos.com" data-wf-page="69a817487480e19d2658fae9" data-wf-site="637e4cd92c6f22a30d5225fc" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Digital Asset Data Community Resources | Talos</title><meta content="Explore free digital asset data, tools, and research resources from Talos and Coin Metrics, including charts, community API access, academic programs and insights." name="description"/><meta content="Explore Digital Asset Data Tools and Research | Talos" property="og:title"/><meta content="Discover free charts, community API access, academic resources and market insights from Talos and Coin Metrics for digital asset research and exploration." property="og:description"/><meta content="Explore Digital Asset Data Tools and Research | Talos" name="twitter:title"/><meta content="Discover free charts, community API access, academic resources and market insights from Talos and Coin Metrics for digital asset research and exploration." name="twitter:description"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/css/taloswebflow.webflow.shared.99b9cc05d.min.css" rel="stylesheet" type="text/css" integrity="sha384-mbnMBdS/SPamrmyywabLYjVIrQBGANA1RIuJb+koOJxKiC6EeybmZMNVFIJFROGj" crossorigin="anonymous"/><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/653fcae9c74458ecbf6aae60_Talos%20Favicon%2032.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/653fcae36eb6c6980a631d61_Talos%20Favicon%20256.png" rel="apple-touch-icon"/><link href="https://www.talos.com/our-solutions/data/community-resources" rel="canonical"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Digital Asset Data Community Resources",
+      "url": "https://www.talos.com/our-solutions/data/community-resources",
+      "description": "Explore free digital asset data, tools, and research resources from Talos and Coin Metrics. Access charts, community API data, academic programs, market insights, and early-stage labs projects designed to support research, learning, and discovery.",
+      "about": {
+        "@type": "Thing",
+        "name": "Digital asset data community resources"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Talos",
+        "url": "https://www.talos.com",
+        "logo": "https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/6400aef86808c0ad8f8182fd_TALOS_logo_white_green_RGB.png"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Talos",
+      "url": "https://www.talos.com",
+      "logo": "https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/6400aef86808c0ad8f8182fd_TALOS_logo_white_green_RGB.png",
+      "description": "Talos is an institutional-grade technology platform that powers the digital asset trading lifecycle for the world's most sophisticated financial institutions.",
+      "sameAs": [
+        "https://www.linkedin.com/company/talos-trading",
+        "https://twitter.com/TalosTrading",
+        "https://www.crunchbase.com/organization/talos-trading"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.talos.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Data",
+          "item": "https://www.talos.com/our-solutions/data"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Community Resources",
+          "item": "https://www.talos.com/our-solutions/data/community-resources"
+        }
+      ]
+    }
+  ]
+}
+</script><!-- Google Consent Mode v2 — default DENIED. MUST load before Finsweet + GTM. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'functionality_storage': 'denied',
+    'personalization_storage': 'denied',
+    'security_storage': 'granted',
+    'wait_for_update': 500
+  });
+</script>
+<!-- Finsweet Cookie Consent -->
+    <script async 
+            src="https://cdn.jsdelivr.net/npm/@finsweet/cookie-consent@1/fs-cc.js" 
+            fs-cc-mode="opt-in"
+            fs-cc-consentmode="true"></script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TNRS2PCM');</script>
+    <!-- End Google Tag Manager -->
+    <!-- gtag shim (needed because GA4 inline block was removed) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+    </script>
+    <!-- Function to grant all consents -->
+    <script>
+      function grantAllConsents() {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var acceptAllButton = document.getElementById('accept-all');
+      if (acceptAllButton) {
+        acceptAllButton.addEventListener('click', function() {
+          gtag('consent', 'update', {
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted',
+            'analytics_storage': 'granted'
+          });
+        });
+      }
+    });
+    </script>
+<style>
+@font-face {
+  font-family: "Urbanist";  font-display: swap;}
+</style>
+<style>
+  * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;}
+</style>
+<style>
+/*width*/
+cookie-pref-input-w::-webkit-scrollbar {
+width:6px;
+}
+/*track*/
+cookie-pref-input-w::-webkit-scrollbar-track {
+background:rgba(255, 255, 255, 0);
+}
+/*thumb*/
+cookie-pref-input-w::-webkit-scrollbar-thumb {
+background:rgb(51, 51, 51);
+}
+</style>
+<style>
+ ::selection {color: #FFFFFF; background: #20CAAD;}
+ </style>
+<style>
+	@media screen and (max-width: 1180px){
+		.nav-m-new{
+				display:block;
+			}
+		.nav-d-new{
+			display:none;
+		}
+	}
+	/* Default state: white logo visible, black logo hidden */
+.nav-m-logo-main {
+    display: block;  /* White logo */
+}
+.nav-m-logo-main-black {
+    display: none;  /* Black logo */
+}
+/* When the mobile menu is open: hide white logo and show black logo */
+.nav-m-new-open .nav-m-logo-main {
+    display: none;
+}
+.nav-m-new-open .nav-m-logo-main-black {
+    display: block;
+}
+</style>
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navMenu = document.querySelector('.nav-m-new');
+            navMenu.addEventListener('click', function () {
+                this.classList.toggle('nav-m-new-open'); // Toggle class to indicate menu is open or closed
+            });
+        });
+    </script>
+<script>
+/**
+ * TEMP FIX — Finsweet Cookie Consent v1
+ * -----------------------------------
+ * Adds accessible labels to empty <a> tags generated by
+ * Finsweet Cookie Consent v1 preference UI.
+ *
+ * Purpose:
+ * - Fix SEMrush / Lighthouse "links have no anchor text"
+ * - Preserve accessibility without modifying Finsweet source
+ *
+ * Safe to remove once migrating to Consent Pro or
+ * when Finsweet fixes markup upstream.
+ */
+(function () {
+  function fixFinsweetEmptyLinks() {
+    const emptyFsLinks = document.querySelectorAll(
+      '.cookie-pref-line a.text-style-link'
+    );
+    emptyFsLinks.forEach(link => {
+      if (!link.textContent.trim() && !link.hasAttribute('aria-label')) {
+        link.setAttribute('aria-label', 'Cookie detail');
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', fixFinsweetEmptyLinks);
+  setTimeout(fixFinsweetEmptyLinks, 500);
+})();
+</script><script src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc%2F6544eda5f000985a163a8687%2F6aa3d883466ca5d6b4c5834d%2Ffinsweetcomponentsconfig-1.0.6.js" type="module" async="" siteId="637e4cd92c6f22a30d5225fc" finsweet="components"></script></head><body><div class="styles w-embed"><style>
+
+/* Snippet gets rid of top margin on first element in any rich text*/
+.w-richtext>:first-child {
+	margin-top: 0;
+}
+
+/* Snippet gets rid of bottom margin on last element in any rich text*/
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+    margin-bottom: 0;
+}
+
+/* Snippet makes all link elements listed below to inherit color from their parent */
+a, 
+.w-tab-link,
+.w-nav-link,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link
+{
+color: inherit;
+}
+
+/* Snippet prevents all click and hover interaction with an element */
+.clickable-off {
+  pointer-events: none;
+}
+
+/* Snippet enables all click and hover interaction with an element */
+.clickable-on{
+  pointer-events: auto;
+}
+
+/* Snippet enables you to add class of div-square which creates and maintains a 1:1 dimension of a div.*/
+.div-square::after {
+  content: "";
+  display: block;
+  padding-bottom: 100%;
+}
+
+/*Hide focus outline for main content element*/
+    main:focus-visible {
+    outline: -webkit-focus-ring-color auto 0px;
+}
+
+/* Make sure containers never lose their center alignment*/
+.container-medium, .container-small, .container-large {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/*Reset selects, buttons, and links styles*/
+.w-input, .w-select, a {
+color: inherit;
+text-decoration: inherit;
+font-size: inherit;
+}
+
+/*Apply "..." After 4 lines of Text */
+.text-style-4lines {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+}
+
+/*Apply "..." After 3 lines of Text */
+.text-style-3lines {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/*Apply "..." After 2 lines of Text */
+.text-style-2lines {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+</style>
+
+<style>
+.w-slider-dot {
+  background: #D6D6D6;
+  height: 1rem;
+  width: 1rem;
+}
+.w-slider-dot.w-active {
+  background: #22CAAD;
+}
+
+</style></div><div class="navbar-w"><div data-w-id="01dcf6aa-78f4-f23b-3248-1abfe4f051ab" data-animation="over-right" data-collapse="all" data-duration="0" data-easing="ease" data-easing2="ease" role="banner" class="nav-m-new w-nav"><div class="container-large nav-m-container w-container"><a href="/" class="brand w-clearfix w-nav-brand"><div class="nav-m-logo-main"><div class="svg-nav-logo w-embed"><svg arialabel="true" width="100%" height="100%" viewBox="0 0 401 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.782 1.46918L37.482 10.5492H26.722V54.5492H16.702V10.5492H0.641968V1.46918H42.782Z" fill="currentcolor"/>
+<path d="M98.642 1.46918L113.346 54.5332H103.018L97.49 33.6172L93.678 42.7292H81.334L78.134 54.5572H67.842L82.562 1.46918H98.642ZM97.49 33.6172L91.062 9.80918H90.154L83.694 33.6172H97.49Z" fill="currentcolor"/>
+<path d="M156.758 1.46918V45.4692H175.89L181.318 54.5812H146.738V1.46918H156.758Z" fill="currentcolor"/>
+<path d="M227.206 0.417182C240.778 0.417182 249.042 8.81718 249.042 22.3772V33.5772C249.042 47.5372 240.77 55.5492 227.198 55.5492C213.626 55.5492 205.362 47.5212 205.362 33.5932V22.3932C205.394 8.81718 213.634 0.417182 227.206 0.417182ZM215.378 34.0772C215.378 41.7332 219.158 46.6452 227.206 46.6452C235.478 46.6452 239.034 41.4132 239.034 34.0772V21.9252C239.034 14.4292 234.634 9.35318 227.206 9.35318C219.546 9.35318 215.378 14.7532 215.378 21.9252V34.0772Z" fill="currentcolor"/>
+<path d="M317.01 17.2412V19.5012H307.314V17.9012C307.314 11.8292 303.438 9.17718 297.394 9.17718C292.094 9.17718 288.83 11.8292 288.83 15.4772C288.83 20.4892 293.518 21.3932 299.914 22.8452L300.594 23.0092C311.518 25.4332 317.946 29.3092 317.946 38.9412C317.946 49.6372 309.61 55.6132 298.298 55.6132C285.342 55.6132 277.002 48.6332 277.002 36.1932V34.5132H286.858V35.8692C286.858 42.4172 290.574 46.8172 298.642 46.8172C305.074 46.8172 308.11 43.3892 308.11 39.4492C308.11 34.8292 304.17 33.3092 297.19 31.7892L296.51 31.6292C285.502 29.2172 278.974 25.4172 278.974 15.7852C278.974 6.31718 287.086 0.405182 297.374 0.405182C308.738 0.417182 317.01 6.60918 317.01 17.2412Z" fill="currentcolor"/>
+<path d="M362.414 39.7012H347.582V54.5332H362.414V39.7012Z" fill="#22CAAD"/>
+<path d="M381.51 39.7012H366.678V54.5332H381.51V39.7012Z" fill="#22CAAD"/>
+<path d="M362.414 20.6012H347.582V35.4332H362.414V20.6012Z" fill="#22CAAD"/>
+<path d="M400.642 1.47318H385.81V16.3052H400.642V1.47318Z" fill="#22CAAD"/>
+<path d="M381.51 1.47318H366.678V16.3052H381.51V1.47318Z" fill="#22CAAD"/>
+<path d="M400.642 20.6012H385.81V35.4332H400.642V20.6012Z" fill="#22CAAD"/>
+</svg></div></div><div class="nav-m-logo-main-black"><div class="svg-nav-logo w-embed"><svg arialabel="true" width="100%" height="100%" viewBox="0 0 401 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.782 1.46918L37.482 10.5492H26.722V54.5492H16.702V10.5492H0.641968V1.46918H42.782Z" fill="currentcolor"/>
+<path d="M98.642 1.46918L113.346 54.5332H103.018L97.49 33.6172L93.678 42.7292H81.334L78.134 54.5572H67.842L82.562 1.46918H98.642ZM97.49 33.6172L91.062 9.80918H90.154L83.694 33.6172H97.49Z" fill="currentcolor"/>
+<path d="M156.758 1.46918V45.4692H175.89L181.318 54.5812H146.738V1.46918H156.758Z" fill="currentcolor"/>
+<path d="M227.206 0.417182C240.778 0.417182 249.042 8.81718 249.042 22.3772V33.5772C249.042 47.5372 240.77 55.5492 227.198 55.5492C213.626 55.5492 205.362 47.5212 205.362 33.5932V22.3932C205.394 8.81718 213.634 0.417182 227.206 0.417182ZM215.378 34.0772C215.378 41.7332 219.158 46.6452 227.206 46.6452C235.478 46.6452 239.034 41.4132 239.034 34.0772V21.9252C239.034 14.4292 234.634 9.35318 227.206 9.35318C219.546 9.35318 215.378 14.7532 215.378 21.9252V34.0772Z" fill="currentcolor"/>
+<path d="M317.01 17.2412V19.5012H307.314V17.9012C307.314 11.8292 303.438 9.17718 297.394 9.17718C292.094 9.17718 288.83 11.8292 288.83 15.4772C288.83 20.4892 293.518 21.3932 299.914 22.8452L300.594 23.0092C311.518 25.4332 317.946 29.3092 317.946 38.9412C317.946 49.6372 309.61 55.6132 298.298 55.6132C285.342 55.6132 277.002 48.6332 277.002 36.1932V34.5132H286.858V35.8692C286.858 42.4172 290.574 46.8172 298.642 46.8172C305.074 46.8172 308.11 43.3892 308.11 39.4492C308.11 34.8292 304.17 33.3092 297.19 31.7892L296.51 31.6292C285.502 29.2172 278.974 25.4172 278.974 15.7852C278.974 6.31718 287.086 0.405182 297.374 0.405182C308.738 0.417182 317.01 6.60918 317.01 17.2412Z" fill="currentcolor"/>
+<path d="M362.414 39.7012H347.582V54.5332H362.414V39.7012Z" fill="#22CAAD"/>
+<path d="M381.51 39.7012H366.678V54.5332H381.51V39.7012Z" fill="#22CAAD"/>
+<path d="M362.414 20.6012H347.582V35.4332H362.414V20.6012Z" fill="#22CAAD"/>
+<path d="M400.642 1.47318H385.81V16.3052H400.642V1.47318Z" fill="#22CAAD"/>
+<path d="M381.51 1.47318H366.678V16.3052H381.51V1.47318Z" fill="#22CAAD"/>
+<path d="M400.642 20.6012H385.81V35.4332H400.642V20.6012Z" fill="#22CAAD"/>
+</svg></div></div></a><nav role="navigation" class="nav-menu w-nav-menu"><div data-hover="false" data-delay="200" class="nav-m-dd w-dropdown"><div class="nav-m-dd-holder dd w-dropdown-toggle"><div class="nav-m-dd-icon w-icon-dropdown-toggle"></div><div class="heading-h4">Solutions</div></div><nav class="dropdown-list w-dropdown-list"><a href="/our-solutions/trading" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Trading Platform</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/white-label" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">White Label</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/rfq-platform" class="nav-m-dd-item is-line w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">RFQ Platform</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/portfolio-construction" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Portfolio Construction</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/portfolio-and-risk-management" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Portfolio &amp; Risk Management</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/treasury-and-settlement" class="nav-m-dd-item is-line w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Treasury &amp; Settlement</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/data/overview" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Data</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/our-solutions/analytics" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Post-Trade Analytics</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a></nav></div><div data-hover="false" data-delay="200" class="nav-m-dd w-dropdown"><div class="nav-m-dd-holder dd w-dropdown-toggle"><div class="nav-m-dd-icon w-icon-dropdown-toggle"></div><div class="heading-h4">Clients</div></div><nav class="dropdown-list dropdown-list-overflow w-dropdown-list"><a href="/clients/asset-managers" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Asset Managers</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/etf-issuers" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">ETF Issuers</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/hedge-funds" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Hedge Funds</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/crypto-funds" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Crypto Funds</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/proprietary-trading-firms" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Proprietary Trading Firms</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/token-holders" class="nav-m-dd-item is-line w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Token Holders</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/banks" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Banks</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/retail-investment-platforms" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Retail Investment Platforms</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/otc-desks" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">OTC Desks</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/broker-dealers" class="nav-m-dd-item is-line w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Broker-Dealers</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/custodians" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Custodians</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/clients/payment-service-providers" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Payment Service Providers</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a></nav></div><div data-hover="false" data-delay="200" class="nav-m-dd w-dropdown"><div class="nav-m-dd-holder dd w-dropdown-toggle"><div class="nav-m-dd-icon w-icon-dropdown-toggle"></div><div class="heading-h4">About Talos</div></div><nav class="dropdown-list w-dropdown-list"><a href="/about/why-talos" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Why Choose Talos?</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/about/the-talos-story" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">The Talos Story</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/about/the-leadership-team" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">The Leadership Team</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a></nav></div><div data-hover="false" data-delay="200" class="nav-m-dd w-dropdown"><div class="nav-m-dd-holder dd w-dropdown-toggle"><div class="nav-m-dd-icon w-icon-dropdown-toggle"></div><div class="heading-h4">Careers</div></div><nav class="dropdown-list w-dropdown-list"><a href="/working/life-at-talos" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Life at Talos</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/working/open-roles" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Open Roles</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/working/internships" class="nav-m-dd-item w-inline-block"><p class="heading-h5 is--text-black-500 is--nav-m-item">Internships</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a></nav></div><a href="/provider-network" class="nav-m-dd-item main-item w-inline-block"><p class="heading-h4">Provider Network</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/insights" class="nav-m-dd-item main-item w-inline-block"><p class="heading-h4">Insights</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><a href="/contact" class="nav-m-dd-item main-item w-inline-block"><p class="heading-h4">Contact</p><div class="nav-m-lnk-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a></nav><div class="m-men-holder"><a href="/request-a-demo" aria-label="button" class="m-req-btn text-style-nowrap w-inline-block"><div>Request a demo</div><div class="btn-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a><div class="menu-button w-nav-button"><div class="nav-m-line _1"></div><div class="nav-m-line _2"></div><div class="nav-m-line _3"></div></div></div></div></div><div data-w-id="33ea14e4-3da7-9d48-386d-cf93665eb8f4" class="nav-d-new"><div class="container-large"><div class="nav-d-holder"><a href="/" class="nav-d-home w-inline-block"><img src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/6400aef86808c0ad8f8182fd_TALOS_logo_white_green_RGB.png" loading="eager" sizes="(max-width: 1002px) 100vw, 1002px" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/6400aef86808c0ad8f8182fd_TALOS_logo_white_green_RGB-p-500.png 500w, https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/6400aef86808c0ad8f8182fd_TALOS_logo_white_green_RGB.png 1002w" alt="Talos" class="nav-logo"/></a><div class="nav-d-mm-hold"><div data-hover="true" data-delay="200" class="nav-d-item w-dropdown"><div class="nav-d-dd w-dropdown-toggle"><div class="icon-3 w-icon-dropdown-toggle"></div><a href="/our-solutions/all" class="w-inline-block"><div class="nav-d-text-hover">Solutions</div></a></div><nav class="nav-d-dropdown w-dropdown-list"><div class="nav-d-darkbg"><div class="nav-d-title">TradinG</div><div class="nav-d-dd-listitem"><a href="/our-solutions/trading" class="nav-d-dd-item w-dropdown-link">Trading Platform</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/white-label" class="nav-d-dd-item w-dropdown-link">White Label</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/rfq-platform" class="nav-d-dd-item w-dropdown-link">RFQ Platform</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-spacer hidden"></div><div class="nav-d-title">Portfolio management</div><div class="nav-d-dd-listitem"><a href="/our-solutions/portfolio-construction" class="nav-d-dd-item w-dropdown-link">Portfolio Construction</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/portfolio-and-risk-management" class="nav-d-dd-item w-dropdown-link">Portfolio &amp; Risk Management</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/treasury-and-settlement" class="nav-d-dd-item w-dropdown-link">Treasury &amp; Settlement</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-spacer hidden"></div><div class="nav-d-spacer hidden"></div><div class="nav-d-title">DATA &amp; ANALYTICS</div><div class="nav_sub-dropdown"><div class="nav_sub-dropdown-toggle is-old"><div class="nav_dropdown-line"></div><div class="nav_dropdown-toggle-txt">Data</div><div class="nav_sub-dropdown-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.75 0.75L6.75 6.75L12.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div><div class="nav_dropdown-list is-sub-list"><div class="nav_dropdown-list-wrp"><div class="nav_dropdown-title-txt">Coin Metrics</div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/overview" class="nav-d-dd-item w-dropdown-link">Overview</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/market-data-feed" class="nav-d-dd-item w-dropdown-link">Market Data Feed</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/market-data-pro" class="nav-d-dd-item w-dropdown-link">Market Data Pro</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/atlas" class="nav-d-dd-item w-dropdown-link">Atlas</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/network-data-pro" class="nav-d-dd-item w-dropdown-link">Network Data Pro</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/prices" class="nav-d-dd-item w-dropdown-link">Prices</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/indexes" class="nav-d-dd-item w-dropdown-link">Indexes</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/data/datonomy" class="nav-d-dd-item w-dropdown-link">datonomy<span class="span_trademark-small">TM</span></a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div></div></div><div class="nav-d-dd-listitem"><a href="/our-solutions/analytics" class="nav-d-dd-item w-dropdown-link">Post-Trade Analytics</a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div></nav></div><div data-hover="true" data-delay="200" class="nav-d-item w-dropdown"><div class="nav-d-dd w-dropdown-toggle"><div class="icon-3 w-icon-dropdown-toggle"></div><div class="nav-d-text-hover">Clients</div></div><nav class="nav-d-dropdown w-dropdown-list"><div class="nav-d-darkbg nav-d-grid"><div class="nav-d-grid-1"><div class="nav-d-title">Buy SIDE</div><div class="nav-d-dd-listitem"><a href="/clients/asset-managers" class="nav-d-dd-item w-dropdown-link">Asset Managers</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/etf-issuers" class="nav-d-dd-item w-dropdown-link">ETF Issuers</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/hedge-funds" class="nav-d-dd-item w-dropdown-link">Hedge Funds</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/crypto-funds" class="nav-d-dd-item w-dropdown-link">Crypto Funds</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/proprietary-trading-firms" class="nav-d-dd-item w-dropdown-link">Proprietary Trading Firms</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/token-holders" class="nav-d-dd-item w-dropdown-link">Token Holders</a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div><div class="nav-d-grid-1"><div class="nav-d-title">Sell Side</div><div class="nav-d-dd-listitem"><a href="/clients/banks" class="nav-d-dd-item w-dropdown-link">Banks</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/retail-investment-platforms" class="nav-d-dd-item w-dropdown-link">Retail Investment Platforms</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/otc-desks" class="nav-d-dd-item w-dropdown-link">OTC Desks</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/broker-dealers" class="nav-d-dd-item w-dropdown-link">Broker-Dealers</a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div><div class="nav-d-grid-1"><div class="nav-d-title">Service Providers</div><div class="nav-d-dd-listitem"><a href="/clients/custodians" class="nav-d-dd-item w-dropdown-link">Custodians</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/clients/payment-service-providers" class="nav-d-dd-item w-dropdown-link">Payment Service Providers</a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div><div class="nav-d-spacer hidden"></div><div class="nav-d-spacer hidden"></div><div class="nav-d-spacer hidden"></div></div></nav></div><div data-hover="true" data-delay="0" class="nav-d-item w-dropdown"><div class="nav-d-dd w-dropdown-toggle"><div class="icon-3 w-icon-dropdown-toggle"></div><div class="nav-d-text-hover">About Talos</div></div><nav class="nav-d-dropdown w-dropdown-list"><div class="nav-d-darkbg"><div class="nav-d-dd-listitem"><a href="/about/why-talos" class="nav-d-dd-item w-dropdown-link">Why Choose Talos?</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/about/the-talos-story" class="nav-d-dd-item w-dropdown-link">The Talos Story</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/about/the-leadership-team" class="nav-d-dd-item w-dropdown-link">The Leadership Team</a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div></nav></div><div data-hover="true" data-delay="0" class="nav-d-item w-dropdown"><div class="nav-d-dd w-dropdown-toggle"><div class="icon-3 w-icon-dropdown-toggle"></div><div class="nav-d-text-hover">Careers</div></div><nav class="nav-d-dropdown w-dropdown-list"><div class="nav-d-darkbg"><div class="nav-d-dd-listitem"><a href="/working/life-at-talos" class="nav-d-dd-item w-dropdown-link">Life at Talos</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/working/open-roles" class="nav-d-dd-item w-dropdown-link">Open Roles</a><div class="dd-line-holder"><div class="dd-line"></div></div></div><div class="nav-d-dd-listitem"><a href="/working/internships" class="nav-d-dd-item w-dropdown-link">Internships</a><div class="dd-line-holder"><div class="dd-line"></div></div></div></div></nav></div><a href="/provider-network" class="nav-d-item w-inline-block"><div class="nav-d-text-hover">Provider Network</div></a><a href="/insights" class="nav-d-item intel w-inline-block"><div class="nav-d-text-hover">Insights</div></a></div><div class="flex-horiz nav-rhs"><a href="/contact" class="nav-d-item rhs-margin w-inline-block"><img src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/64c9302ec3dfbebfd8988772_contact.svg" loading="lazy" alt="" class="contact-icon"/><div class="nav-d-text-hover">Contact</div></a><a href="/request-a-demo" id="nav-btn-demo" aria-label="button" data-w-id="b7a6dccf-5ea1-e6a9-2cbd-a300cc885aa5" class="btn text-style-nowrap w-inline-block"><div>Request a demo</div><div class="btn-icn w-embed"><svg width="100%" height="100%" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.09752 0.146447C6.29278 -0.0488155 6.60936 -0.0488155 6.80462 0.146447L12.638 5.97978C12.8332 6.17504 12.8332 6.49162 12.638 6.68689L6.80462 12.5202C6.60936 12.7155 6.29278 12.7155 6.09752 12.5202C5.90225 12.325 5.90225 12.0084 6.09752 11.8131L11.0773 6.83333H0.617737C0.341594 6.83333 0.117737 6.60948 0.117737 6.33333C0.117737 6.05719 0.341594 5.83333 0.617737 5.83333H11.0773L6.09752 0.853553C5.90225 0.658291 5.90225 0.341709 6.09752 0.146447Z" fill="currentcolor"/>
+</svg></div></a></div></div></div></div></div><div class="custom-code"></div><div class="page-wrapper"><main class="main-wrapper"><div class="cm_bg-gradient"></div><section class="section_community-hero"><div class="code_css-animation-candles w-embed"><style>
+/* Base dot styles */
+.community_bg-candle {
+  top: 0;
+  left: 0.25rem;
+  animation: floatY 8s ease-in-out infinite;
+}
+
+/* Staggered delays for wave effect */
+.community_bg-candle:nth-child(1)  { animation-delay: 0s; }
+.community_bg-candle:nth-child(2)  { animation-delay: 0.2s; }
+.community_bg-candle:nth-child(3)  { animation-delay: 0.4s; }
+.community_bg-candle:nth-child(4)  { animation-delay: 0.6s; }
+.community_bg-candle:nth-child(5)  { animation-delay: 0.8s; }
+.community_bg-candle:nth-child(6)  { animation-delay: 1s; }
+.community_bg-candle:nth-child(7)  { animation-delay: 1.2s; }
+.community_bg-candle:nth-child(8)  { animation-delay: 1.4s; }
+.community_bg-candle:nth-child(9)  { animation-delay: 1.6s; }
+.community_bg-candle:nth-child(10) { animation-delay: 1.8s; }
+.community_bg-candle:nth-child(11) { animation-delay: 2s; }
+.community_bg-candle:nth-child(12) { animation-delay: 2.2s; }
+.community_bg-candle:nth-child(13) { animation-delay: 2.4s; }
+
+/* Keyframes: vertical float only */
+@keyframes floatY {
+  0%, 100% {
+    top: 0%;
+    transform: translateX(-50%);
+  }
+  50% {
+    top: 100%;
+    transform: translate(-50%, -100%);
+  }
+}
+</style></div><div class="cm-community_bg-top"><div class="overview-hero_bg-line is-opacity-5"></div><div class="overview-hero_bg-line is-opacity-10"></div><div class="overview-hero_bg-line is-opacity-20"></div><div class="overview-hero_bg-line is-opacity-40"></div><div class="overview-hero_bg-line is-opacity-60"></div><div class="overview-hero_bg-line is-opacity-80"></div><div class="overview-hero_bg-line"></div><div class="overview-hero_bg-line is-opacity-80"></div><div class="overview-hero_bg-line is-opacity-60"></div><div class="overview-hero_bg-line is-opacity-40"></div><div class="overview-hero_bg-line is-opacity-20"></div><div class="overview-hero_bg-line is-opacity-10"></div><div class="overview-hero_bg-line is-opacity-5"></div></div><div class="cm-community_bg-candles"><div class="community_bg-candle is-7"></div><div class="community_bg-candle is-6"></div><div class="community_bg-candle is-5"></div><div class="community_bg-candle is-4"></div><div class="community_bg-candle is-3"></div><div class="community_bg-candle is-2"></div><div class="community_bg-candle"></div><div class="community_bg-candle is-2"></div><div class="community_bg-candle is-3"></div><div class="community_bg-candle is-4"></div><div class="community_bg-candle is-5"></div><div class="community_bg-candle is-6"></div><div class="community_bg-candle is-7"></div></div><div class="padding-global"><div class="container-large"><div class="community-hero_header-wrp"><h1 class="cm-hero_heading">Digital Asset Data Community Resources</h1><p class="cm-hero_paragraph">Explore free tools, data, and research resources from Talos and Coin Metrics to deepen your understanding of digital assets. Access charts, community API data, academic programs and market insights built for research, learning, and ecosystem exploration.</p></div></div></div></section><section class="section_community-trusted"><div class="community-trusted_bg-top"><div class="overview-hero_bg-line is-opacity-5"></div><div class="overview-hero_bg-line is-opacity-10"></div><div class="overview-hero_bg-line is-opacity-20"></div><div class="overview-hero_bg-line is-opacity-40"></div><div class="overview-hero_bg-line is-opacity-60"></div><div class="overview-hero_bg-line is-opacity-80"></div><div class="overview-hero_bg-line"></div><div class="overview-hero_bg-line is-opacity-80"></div><div class="overview-hero_bg-line is-opacity-60"></div><div class="overview-hero_bg-line is-opacity-40"></div><div class="overview-hero_bg-line is-opacity-20"></div><div class="overview-hero_bg-line is-opacity-10"></div><div class="overview-hero_bg-line is-opacity-5"></div><div class="overview-hero_bg-glass"></div><div class="overview-hero_bg-gradient"></div></div><div class="padding-global"><div class="container-large"><div class="community-trusted_wrp"><div class="community-trusted_header-wrp"><div class="cm-layout_tag-wrp"><div class="cm-layout_tag-line"></div><div class="global_cm-paragraph">Trusted by</div></div></div><div class="community-trusted_grid"><div class="community-trusted_content"><div class="community-trusted_num-txt">24k+</div><div class="global_cm-txt-grey">Newsletter subscribers</div></div><div class="community-trusted_content"><div class="community-trusted_num-txt">11k+</div><div class="global_cm-txt-grey">Monthly Charts Users</div></div><div class="community-trusted_content"><div class="community-trusted_num-txt">650+</div><div class="global_cm-txt-grey">Google Scholars<br/></div></div><div class="community-trusted_content"><div class="community-trusted_num-txt">21k+</div><div class="global_cm-txt-grey">Weekly Community API Users</div></div><div class="community-trusted_content is-last"><div class="community-trusted_num-txt">100+</div><div class="global_cm-txt-grey">Academic Users<br/></div></div></div></div></div></div></section><section class="section_community-tools"><div class="padding-global"><div class="container-large"><div class="cm-layout_wrp"><div class="cm-layout_grid"><div class="cm-layout_content-l"><div class="cm-layout_tag-wrp"><div class="cm-layout_tag-line"></div><div class="global_cm-paragraph">Community tools</div></div></div><div class="cm-layout_content-r"><div class="cm-resources_grid"><div data-w-id="d5f8bcb3-97be-b906-7f15-8d11d74278e1" class="cm-resources-card_component"><div class="global_cm-hover-bg"></div><div class="cm-resources-card_header-wrp"><div class="cm-resources-card_icon-wrp"><div class="cm-resources-card_icon w-embed"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.6668 0H11.3335V9.3331H20.6668V0Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 0H22.6665V9.3331H31.9998V0Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 11.332H0V20.6651H9.33333V11.332Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 11.332H22.6665V20.6651H31.9998V11.332Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 22.668H0V32.0011H9.33333V22.668Z" fill="var(--is-green-500)"/>
+<path d="M20.6668 22.668H11.3335V32.0011H20.6668V22.668Z" fill="var(--is-green-500)"/>
+</svg></div></div><div>Studio</div></div><div class="cm-resources-card_content"><p class="global_cm-txt-grey">Leverage Coin Metrics’ Studio to elucidate cryptoasset insights through charts and dashboards.</p><div class="cm-resources-card_link-wrp"><a href="https://charts.coinmetrics.io/crypto-data/" target="_blank" class="cm-resources-card_btn w-inline-block"><div>Explore charts</div><div class="global_cm-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4432_3637)">
+<path d="M24 23.1992H0V23.9992H24V23.1992Z" fill="#22CAAD"/>
+<path d="M1.6002 22.3984H5.6002C5.8211 22.3984 6.0002 22.2193 6.0002 21.9984V14.7984C6.0002 14.5775 5.8211 14.3984 5.6002 14.3984H1.6002C1.3793 14.3984 1.2002 14.5775 1.2002 14.7984V21.9984C1.2002 22.2193 1.3793 22.3984 1.6002 22.3984ZM2.0002 15.1984H5.2002V21.5984H2.0002V15.1984Z" fill="#22CAAD"/>
+<path d="M12.7999 22.4016H16.7999C17.0208 22.4016 17.1999 22.2225 17.1999 22.0016V10.0016C17.1999 9.78066 17.0208 9.60156 16.7999 9.60156H12.7999C12.579 9.60156 12.3999 9.78066 12.3999 10.0016V22.0016C12.3999 22.2225 12.579 22.4016 12.7999 22.4016ZM13.1999 10.4016H16.3999V21.6016H13.1999V10.4016Z" fill="#22CAAD"/>
+<path d="M7.1998 22.4008H11.1998C11.4207 22.4008 11.5998 22.2217 11.5998 22.0008V5.20078C11.5998 4.97988 11.4207 4.80078 11.1998 4.80078H7.1998C6.9789 4.80078 6.7998 4.97988 6.7998 5.20078V22.0008C6.7998 22.2217 6.9789 22.4008 7.1998 22.4008ZM7.5998 5.60078H10.7998V21.6008H7.5998V5.60078Z" fill="#22CAAD"/>
+<path d="M18.4 22.4H22.4C22.6209 22.4 22.8 22.2209 22.8 22V0.4C22.8 0.1791 22.6209 0 22.4 0H18.4C18.1791 0 18 0.1791 18 0.4V22C18 22.2209 18.1791 22.4 18.4 22.4ZM18.8 0.8H22V21.6H18.8V0.8Z" fill="#22CAAD"/>
+</g>
+<defs>
+<clipPath id="clip0_4432_3637">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg></div></a><a href="https://charts.coinmetrics.io/dashboard/" target="_blank" class="cm-resources-card_btn w-inline-block"><div>Explore dashboard</div><div class="global_cm-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4432_3622)">
+<path d="M9.5 8H1.5C0.673 8 0 7.327 0 6.5V1.5C0 0.673 0.673 0 1.5 0H9.5C10.327 0 11 0.673 11 1.5V6.5C11 7.327 10.327 8 9.5 8ZM1.5 1C1.225 1 1 1.224 1 1.5V6.5C1 6.776 1.225 7 1.5 7H9.5C9.775 7 10 6.776 10 6.5V1.5C10 1.224 9.775 1 9.5 1H1.5Z" fill="#22CAAD"/>
+<path d="M9.5 24H1.5C0.673 24 0 23.327 0 22.5V11.5C0 10.673 0.673 10 1.5 10H9.5C10.327 10 11 10.673 11 11.5V22.5C11 23.327 10.327 24 9.5 24ZM1.5 11C1.225 11 1 11.224 1 11.5V22.5C1 22.776 1.225 23 1.5 23H9.5C9.775 23 10 22.776 10 22.5V11.5C10 11.224 9.775 11 9.5 11H1.5Z" fill="#22CAAD"/>
+<path d="M22.5 24H14.5C13.673 24 13 23.327 13 22.5V17.5C13 16.673 13.673 16 14.5 16H22.5C23.327 16 24 16.673 24 17.5V22.5C24 23.327 23.327 24 22.5 24ZM14.5 17C14.225 17 14 17.224 14 17.5V22.5C14 22.776 14.225 23 14.5 23H22.5C22.775 23 23 22.776 23 22.5V17.5C23 17.224 22.775 17 22.5 17H14.5Z" fill="#22CAAD"/>
+<path d="M22.5 14H14.5C13.673 14 13 13.327 13 12.5V1.5C13 0.673 13.673 0 14.5 0H22.5C23.327 0 24 0.673 24 1.5V12.5C24 13.327 23.327 14 22.5 14ZM14.5 1C14.225 1 14 1.224 14 1.5V12.5C14 12.776 14.225 13 14.5 13H22.5C22.775 13 23 12.776 23 12.5V1.5C23 1.224 22.775 1 22.5 1H14.5Z" fill="#22CAAD"/>
+</g>
+<defs>
+<clipPath id="clip0_4432_3622">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg></div></a></div></div></div><div class="cm-resources-card_component"><div class="global_cm-hover-bg"></div><div class="cm-resources-card_header-wrp"><div class="cm-resources-card_icon-wrp"><div class="cm-resources-card_icon w-embed"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.6668 0H11.3335V9.3331H20.6668V0Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 0H22.6665V9.3331H31.9998V0Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 11.332H0V20.6651H9.33333V11.332Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 11.332H22.6665V20.6651H31.9998V11.332Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 22.668H0V32.0011H9.33333V22.668Z" fill="var(--is-green-500)"/>
+<path d="M20.6668 22.668H11.3335V32.0011H20.6668V22.668Z" fill="var(--is-green-500)"/>
+</svg></div></div><div>Community API</div></div><div class="cm-resources-card_content"><p class="global_cm-txt-grey">Explore Coin Metrics’ free blockchain and market data to gain a deeper ecosystem understanding.</p><div class="cm-resources-card_link-wrp"><a href="https://docs.coinmetrics.io/api/v4/" target="_blank" class="cm-resources-card_btn w-inline-block"><div>Explore community API</div><div class="global_cm-icon w-embed"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.75 1.25V3.55003C10.75 4.67013 10.75 5.23019 10.968 5.65801C11.1597 6.03433 11.4657 6.3403 11.842 6.53204C12.2698 6.75003 12.8299 6.75003 13.95 6.75003H16.25M7.75 9.75L5.75 11.75L7.75 13.75M9.75 11.75L11.75 13.75L9.75 15.75M16.75 9.06371V12.75C16.75 15.5503 16.75 16.9504 16.205 18.02C15.7257 18.9608 14.9608 19.7257 14.02 20.205C12.9504 20.75 11.5503 20.75 8.75 20.75C5.94974 20.75 4.54961 20.75 3.48005 20.205C2.53924 19.7257 1.77433 18.9608 1.29497 18.02C0.75 16.9504 0.75 15.5503 0.75 12.75V8.52817C0.75 5.93697 0.75 4.64136 1.21859 3.63663C1.71536 2.57147 2.57147 1.71536 3.63663 1.21859C4.64136 0.75 5.93697 0.75 8.52818 0.75C9.66046 0.75 10.2266 0.75 10.7613 0.868554C11.3306 0.994789 11.8735 1.21965 12.3653 1.53296C12.8272 1.82721 13.2275 2.22753 14.0282 3.02817L14.4069 3.40685C15.2716 4.27161 15.704 4.70399 16.0132 5.20858C16.2873 5.65594 16.4894 6.14366 16.6118 6.65384C16.75 7.22928 16.75 7.84076 16.75 9.06371Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div></div><div class="cm-resources-card_component"><div class="global_cm-hover-bg"></div><div class="cm-resources-card_header-wrp"><div class="cm-resources-card_icon-wrp"><div class="cm-resources-card_icon w-embed"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.6668 0H11.3335V9.3331H20.6668V0Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 0H22.6665V9.3331H31.9998V0Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 11.332H0V20.6651H9.33333V11.332Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 11.332H22.6665V20.6651H31.9998V11.332Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 22.668H0V32.0011H9.33333V22.668Z" fill="var(--is-green-500)"/>
+<path d="M20.6668 22.668H11.3335V32.0011H20.6668V22.668Z" fill="var(--is-green-500)"/>
+</svg></div></div><div>Academic Program</div></div><div class="cm-resources-card_content"><p class="global_cm-txt-grey">Join the hundreds of academic users advancing cryptoasset research with Coin Metrics data.</p><div class="cm-resources-card_link-wrp"><a href="/academic-program" target="_blank" class="cm-resources-card_btn w-inline-block"><div>Sign up for our academic program</div><div class="global_cm-icon w-embed"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.75 16.75C13.1768 15.1899 15.0146 14.7656 17.5498 14.6502C18.7207 14.5969 19.3062 14.5703 19.7143 14.3457C20.0843 14.1421 20.3576 13.856 20.5442 13.4771C20.75 13.0593 20.75 12.5086 20.75 11.4071V0.75C16.3056 0.75 14.0833 0.749999 10.75 2.89286M10.75 16.75C8.32324 15.1899 6.4854 14.7656 3.95023 14.6502C2.77927 14.5969 2.19379 14.5703 1.78575 14.3457C1.41572 14.1421 1.14236 13.856 0.955763 13.4771C0.75 13.0593 0.75 12.5086 0.75 11.4071V0.75C5.19444 0.750002 7.41667 0.749999 10.75 2.89286M10.75 16.75V2.89286M19.75 18.25C15.75 18.25 13.75 18.75 10.75 20.75C7.75 18.75 5.75 18.25 1.75 18.25" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div></div><div class="cm-resources-card_component"><div class="global_cm-hover-bg"></div><div class="cm-resources-card_header-wrp"><div class="cm-resources-card_icon-wrp"><div class="cm-resources-card_icon w-embed"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.6668 0H11.3335V9.3331H20.6668V0Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 0H22.6665V9.3331H31.9998V0Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 11.332H0V20.6651H9.33333V11.332Z" fill="var(--is-green-500)"/>
+<path d="M31.9998 11.332H22.6665V20.6651H31.9998V11.332Z" fill="var(--is-green-500)"/>
+<path d="M9.33333 22.668H0V32.0011H9.33333V22.668Z" fill="var(--is-green-500)"/>
+<path d="M20.6668 22.668H11.3335V32.0011H20.6668V22.668Z" fill="var(--is-green-500)"/>
+</svg></div></div><div>Insights</div></div><div class="cm-resources-card_content"><p class="global_cm-txt-grey">Stay up-to-date on the latest industry trends and developments within the digital asset industry.</p><div class="cm-resources-card_link-wrp"><a href="/insights" target="_blank" class="cm-resources-card_btn w-inline-block"><div>Explore Talos Insights</div><div class="global_cm-icon w-embed"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.2197 20.2803C19.5126 20.5732 19.9874 20.5732 20.2803 20.2803C20.5732 19.9874 20.5732 19.5126 20.2803 19.2197L19.75 19.75L19.2197 20.2803ZM6.75 9C6.33579 9 6 9.33579 6 9.75C6 10.1642 6.33579 10.5 6.75 10.5V9.75V9ZM12.75 10.5C13.1642 10.5 13.5 10.1642 13.5 9.75C13.5 9.33579 13.1642 9 12.75 9V9.75V10.5ZM10.5 6.75C10.5 6.33579 10.1642 6 9.75 6C9.33579 6 9 6.33579 9 6.75H9.75H10.5ZM9 12.75C9 13.1642 9.33579 13.5 9.75 13.5C10.1642 13.5 10.5 13.1642 10.5 12.75H9.75H9ZM9.75 18.75V18C5.19365 18 1.5 14.3063 1.5 9.75H0.75H0C0 15.1348 4.36522 19.5 9.75 19.5V18.75ZM0.75 9.75H1.5C1.5 5.19365 5.19365 1.5 9.75 1.5V0.75V0C4.36522 0 0 4.36522 0 9.75H0.75ZM9.75 0.75V1.5C14.3063 1.5 18 5.19365 18 9.75H18.75H19.5C19.5 4.36522 15.1348 0 9.75 0V0.75ZM18.75 9.75H18C18 12.0284 17.0774 14.0899 15.5836 15.5836L16.114 16.114L16.6443 16.6443C18.4079 14.8807 19.5 12.4422 19.5 9.75H18.75ZM16.114 16.114L15.5836 15.5836C14.0899 17.0774 12.0284 18 9.75 18V18.75V19.5C12.4422 19.5 14.8807 18.4079 16.6443 16.6443L16.114 16.114ZM16.114 16.114L15.5836 16.6443L19.2197 20.2803L19.75 19.75L20.2803 19.2197L16.6443 15.5836L16.114 16.114ZM6.75 9.75V10.5H9.75V9.75V9H6.75V9.75ZM9.75 9.75V10.5H12.75V9.75V9H9.75V9.75ZM9.75 9.75H10.5V6.75H9.75H9V9.75H9.75ZM9.75 9.75H9V12.75H9.75H10.5V9.75H9.75Z" fill="currentColor"/>
+</svg></div></a></div></div></div></div></div></div></div></div></div></section><section data-wf--cm-insights-section--variant="base" class="section_cm-insights"><div class="code_txt-decoration w-embed"><style>
+.cm-insights-card_component:hover .cm-insights-card_title-txt {
+  text-decoration: underline;
+}
+</style></div><div class="padding-global"><div class="container-large"><div class="cm-insights_wrp"><div class="cm-layout_tag-wrp is-large"><h2 class="global_cm-paragraph is-large-txt">Latest Insights &amp; Research</h2></div><div fs-slider-type="cms" fs-slider-instance="insight-slider" class="insight-slider_instance"><div fs-slider-element="list-wrapper" class="insight-slider_list-wrapper w-dyn-list"><div fs-slider-element="list" role="list" class="insight-slider_list w-dyn-items"><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>October 15, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:hsla(187.28971962616825, 100.00%, 41.96%, 1.00)" class="cm-insights-card_category-txt">WEBINAR</div></div></div><a href="/insights/beyond-spot-okx-options-execution-through-talos" class="cm-insights-card_img-wrp w-inline-block"><img alt="Beyond Spot: OKX Options Execution through Talos" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6acf8cbd20788f8e1b5d0c91_Webinar_Talos__OKX_blog-thumb.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6acf8cbd20788f8e1b5d0c91_Webinar_Talos__OKX_blog-thumb-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6acf8cbd20788f8e1b5d0c91_Webinar_Talos__OKX_blog-thumb.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/beyond-spot-okx-options-execution-through-talos" class="cm-insights-card_title-txt text-style-3lines">Beyond Spot: OKX Options Execution through Talos</a><p class="text-style-3lines">Webinar</p></div></div><a href="/insights/beyond-spot-okx-options-execution-through-talos" class="cm-insights-card_read-wrp w-inline-block"><div>3 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>October 13, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/fed-odds-defi-yields-and-ethereums-glamsterdam-upgrade" class="cm-insights-card_img-wrp w-inline-block"><img alt="Fed Odds, DeFi Yields, and Ethereum’s Glamsterdam Upgrade" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/69946c8822f03439b7ac3d54_SOTN%20thumb_v3.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/69946c8822f03439b7ac3d54_SOTN%20thumb_v3-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/69946c8822f03439b7ac3d54_SOTN%20thumb_v3.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/fed-odds-defi-yields-and-ethereums-glamsterdam-upgrade" class="cm-insights-card_title-txt text-style-3lines">Fed Odds, DeFi Yields, and Ethereum’s Glamsterdam Upgrade</a><p class="text-style-3lines">State of the Network #385</p></div></div><a href="/insights/fed-odds-defi-yields-and-ethereums-glamsterdam-upgrade" class="cm-insights-card_read-wrp w-inline-block"><div>4 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>October 12, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Commentary</div></div></div><a href="/insights/the-innovation-exemption-and-the-hybrid-market-in-between" class="cm-insights-card_img-wrp w-inline-block"><img alt="The Innovation Exemption and the Hybrid Market In Between" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6accd1faf60c44ee28a42e2f_TSV-blog-thumg%20(2).jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6accd1faf60c44ee28a42e2f_TSV-blog-thumg%20(2)-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6accd1faf60c44ee28a42e2f_TSV-blog-thumg%20(2).jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/the-innovation-exemption-and-the-hybrid-market-in-between" class="cm-insights-card_title-txt text-style-3lines">The Innovation Exemption and the Hybrid Market In Between</a><p class="text-style-3lines">The Rise of the Tokenized Securities Venue (TSV)</p></div></div><a href="/insights/the-innovation-exemption-and-the-hybrid-market-in-between" class="cm-insights-card_read-wrp w-inline-block"><div>4 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>October 8, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/state-of-the-market-2026-10-08" class="cm-insights-card_img-wrp w-inline-block"><img alt="State of the Market: A Risk-Off Turn as Yields and Oil Climb" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aac1b61102089250c4fd349_sotm-thumb_2.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aac1b61102089250c4fd349_sotm-thumb_2-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aac1b61102089250c4fd349_sotm-thumb_2.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/state-of-the-market-2026-10-08" class="cm-insights-card_title-txt text-style-3lines">State of the Market: A Risk-Off Turn as Yields and Oil Climb</a><p class="text-style-3lines">State of the Market | October 1 - 7, 2026</p></div></div><a href="/insights/state-of-the-market-2026-10-08" class="cm-insights-card_read-wrp w-inline-block"><div>4 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>October 6, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/the-death-and-life-of-the-average-memecoin" class="cm-insights-card_img-wrp w-inline-block"><img alt="The Death and Life of the Average Memecoin" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6965281c55eb5700524eb6b0_SOTN%20thumb.jpg" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/the-death-and-life-of-the-average-memecoin" class="cm-insights-card_title-txt text-style-3lines">The Death and Life of the Average Memecoin</a><p class="text-style-3lines">State of the Network #384</p></div></div><a href="/insights/the-death-and-life-of-the-average-memecoin" class="cm-insights-card_read-wrp w-inline-block"><div>4 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>October 1, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/state-of-the-market-markets-weather-a-historic-rise-in-bond-yields" class="cm-insights-card_img-wrp w-inline-block"><img alt="State of the Market: Markets Weather a Historic Rise in Bond Yields" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6a99664758138b416a7d9189_sotm-thumb.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6a99664758138b416a7d9189_sotm-thumb-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6a99664758138b416a7d9189_sotm-thumb.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/state-of-the-market-markets-weather-a-historic-rise-in-bond-yields" class="cm-insights-card_title-txt text-style-3lines">State of the Market: Markets Weather a Historic Rise in Bond Yields</a><p class="text-style-3lines">State of the Market | September 24-30, 2026</p></div></div><a href="/insights/state-of-the-market-markets-weather-a-historic-rise-in-bond-yields" class="cm-insights-card_read-wrp w-inline-block"><div>4 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 30, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">COMMENTARY</div></div></div><a href="/insights/regulatory-roundup-23" class="cm-insights-card_img-wrp w-inline-block"><img alt="Regulatory Roundup #23" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/688b68003eb6be20d46e2ae0_Regulatory%20Roundup_1%20-%20Website%20Thumbnai.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/688b68003eb6be20d46e2ae0_Regulatory%20Roundup_1%20-%20Website%20Thumbnai-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/688b68003eb6be20d46e2ae0_Regulatory%20Roundup_1%20-%20Website%20Thumbnai.jpg 800w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/regulatory-roundup-23" class="cm-insights-card_title-txt text-style-3lines">Regulatory Roundup #23</a><p class="text-style-3lines">Your dose of regulatory moves, missteps and melodrama, ensuring you’re always informed (and occasionally amused) by what global watchdogs are up to.</p></div></div><a href="/insights/regulatory-roundup-23" class="cm-insights-card_read-wrp w-inline-block"><div>10 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 30, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#00bcd6" class="cm-insights-card_category-txt">MEDIA</div></div></div><a href="/insights/the-infrastructure-behind-the-everything-brokerage" class="cm-insights-card_img-wrp w-inline-block"><img alt="The Infrastructure Behind the Everything Brokerage" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6abd0b0cbd3e9ffd347d1470_Media%20-%20Hubbis%20(1).jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6abd0b0cbd3e9ffd347d1470_Media%20-%20Hubbis%20(1)-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6abd0b0cbd3e9ffd347d1470_Media%20-%20Hubbis%20(1).jpg 800w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/the-infrastructure-behind-the-everything-brokerage" class="cm-insights-card_title-txt text-style-3lines">The Infrastructure Behind the Everything Brokerage</a><p class="text-style-3lines">Institutional digital asset activity now extends beyond cryptocurrencies to stablecoins, tokenised deposits, funds and conventional securities represented digitally. Banks, asset managers and investment platforms entering these markets need systems that connect these new investment products with familiar trading, risk and settlement processes. Talos provides technology and data for institutional digital asset trading and portfolio management. Its platform connects clients with their chosen venues and service providers for price discovery, execution, risk, treasury and settlement. It operates behind the scenes empowering banks, brokerages and asset managers to add digital assets to their offerings without having to rebuild their existing platforms. Samar Sen, Senior Vice President and Head of International Markets at Talos, expects more institutions to enter the sector as investment providers continue to add support for new digital assets and markets move towards longer trading hours. For private wealth firms, he believes the question is whether digital assets can be incorporated into the wider client relationship rather than being left on a separate platform or worse, unsupported and forcing clients to work with unproven external providers.</p></div></div><a href="/insights/the-infrastructure-behind-the-everything-brokerage" class="cm-insights-card_read-wrp w-inline-block"><div>5 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 29, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/hot-sectors-leading-altcoin-rally" class="cm-insights-card_img-wrp w-inline-block"><img alt="Hot Sectors Leading Altcoin Rally" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/698202ed517292aae9d66e7b_SOTN%20thumb_v1.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/698202ed517292aae9d66e7b_SOTN%20thumb_v1-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/698202ed517292aae9d66e7b_SOTN%20thumb_v1.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/hot-sectors-leading-altcoin-rally" class="cm-insights-card_title-txt text-style-3lines">Hot Sectors Leading Altcoin Rally</a><p class="text-style-3lines">State of the Network #383</p></div></div><a href="/insights/hot-sectors-leading-altcoin-rally" class="cm-insights-card_read-wrp w-inline-block"><div>5 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 28, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#e15b53" class="cm-insights-card_category-txt">News</div></div></div><a href="/insights/okx-expands-institutional-options-access-through-talos" class="cm-insights-card_img-wrp w-inline-block"><img alt="OKX Expands Institutional Options Access Through Talos" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab57b2a381aeb2f3d0bdf84_Talos-OKX-blog-thumb.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab57b2a381aeb2f3d0bdf84_Talos-OKX-blog-thumb-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab57b2a381aeb2f3d0bdf84_Talos-OKX-blog-thumb-p-800.jpg 800w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab57b2a381aeb2f3d0bdf84_Talos-OKX-blog-thumb.jpg 1080w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/okx-expands-institutional-options-access-through-talos" class="cm-insights-card_title-txt text-style-3lines">OKX Expands Institutional Options Access Through Talos</a><p class="text-style-3lines">Eligible clients can trade OKX options alongside existing spot and futures markets within the Talos platform</p></div></div><a href="/insights/okx-expands-institutional-options-access-through-talos" class="cm-insights-card_read-wrp w-inline-block"><div>2 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 25, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#00bcd6" class="cm-insights-card_category-txt">MEDIA</div></div></div><a href="/insights/trading-everything-all-the-time" class="cm-insights-card_img-wrp w-inline-block"><img alt="Trading Everything, All the Time" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab5dab4a665c3dd2fd858b0_Media-Walk%26Talk.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab5dab4a665c3dd2fd858b0_Media-Walk%26Talk-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6ab5dab4a665c3dd2fd858b0_Media-Walk%26Talk.jpg 800w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/trading-everything-all-the-time" class="cm-insights-card_title-txt text-style-3lines">Trading Everything, All the Time</a><p class="text-style-3lines">Andrew Theodosiou, Sales Director for EMEA at Talos, joined Luke Courtenay Smith, Managing Director of Flight3 and Zebu Live, for an episode of the Walk and Talk series. The conversation covered what happens when every asset trades on crypto&#x27;s terms - ‘the perpification of everything’.</p></div></div><a href="/insights/trading-everything-all-the-time" class="cm-insights-card_read-wrp w-inline-block"><div>1 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 22, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/the-race-for-tokenized-stocks-and-the-path-ahead" class="cm-insights-card_img-wrp w-inline-block"><img alt="The Race for Tokenized Stocks and the Path Ahead" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/699daecbb13d0c58ab01ee38_SOTN%20thumb_v4.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/699daecbb13d0c58ab01ee38_SOTN%20thumb_v4-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/699daecbb13d0c58ab01ee38_SOTN%20thumb_v4.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/the-race-for-tokenized-stocks-and-the-path-ahead" class="cm-insights-card_title-txt text-style-3lines">The Race for Tokenized Stocks and the Path Ahead</a><p class="text-style-3lines">State of the Network #382</p></div></div><a href="/insights/the-race-for-tokenized-stocks-and-the-path-ahead" class="cm-insights-card_read-wrp w-inline-block"><div>5 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 17, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#e15b53" class="cm-insights-card_category-txt">CMBI UPDATES</div></div></div><a href="/insights/consultation-conclusion-annoucement-cmbi-single-asset-and-candidate-market-guidelines" class="cm-insights-card_img-wrp w-inline-block"><img alt="Consultation Conclusion Annoucement: CMBI Single Asset and Candidate Market Guidelines" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6a9887faa33f9e14a0fc2d6b_Product%20thumb%205.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6a9887faa33f9e14a0fc2d6b_Product%20thumb%205-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6a9887faa33f9e14a0fc2d6b_Product%20thumb%205.jpg 520w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/consultation-conclusion-annoucement-cmbi-single-asset-and-candidate-market-guidelines" class="cm-insights-card_title-txt text-style-3lines">Consultation Conclusion Annoucement: CMBI Single Asset and Candidate Market Guidelines</a></div></div><a href="/insights/consultation-conclusion-annoucement-cmbi-single-asset-and-candidate-market-guidelines" class="cm-insights-card_read-wrp w-inline-block"><div>2 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 17, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/state-of-the-market-september-10-september-16-2026" class="cm-insights-card_img-wrp w-inline-block"><img alt="State of the Market: CLARITY Stalls, Fed Hikes" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aac1b6986539ab779100e29_sotm-thumb_3.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aac1b6986539ab779100e29_sotm-thumb_3-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aac1b6986539ab779100e29_sotm-thumb_3.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/state-of-the-market-september-10-september-16-2026" class="cm-insights-card_title-txt text-style-3lines">State of the Market: CLARITY Stalls, Fed Hikes</a><p class="text-style-3lines">State of the Market | September 10 - September 16, 2026</p></div></div><a href="/insights/state-of-the-market-september-10-september-16-2026" class="cm-insights-card_read-wrp w-inline-block"><div>4 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 16, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#e15b53" class="cm-insights-card_category-txt">News</div></div></div><a href="/insights/talos-named-best-crypto-digital-asset-data-provider-at-the-market-alt-data-insight-awards-usa-2026" class="cm-insights-card_img-wrp w-inline-block"><img alt="Talos Named Best Crypto &amp; Digital Asset Data Provider at the Market &amp; Alt Data Insight Awards USA 2026" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aa962823349509f0037d7ce_News%20-%20Awards%20-%20MADI%202026.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aa962823349509f0037d7ce_News%20-%20Awards%20-%20MADI%202026-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/6aa962823349509f0037d7ce_News%20-%20Awards%20-%20MADI%202026.jpg 800w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/talos-named-best-crypto-digital-asset-data-provider-at-the-market-alt-data-insight-awards-usa-2026" class="cm-insights-card_title-txt text-style-3lines">Talos Named Best Crypto &amp; Digital Asset Data Provider at the Market &amp; Alt Data Insight Awards USA 2026</a><p class="text-style-3lines">Talos was named Best Crypto &amp; Digital Asset Data Provider at the inaugural Market &amp; Alt Data Insight Awards USA 2026 in New York City on September 10, 2026. The award was accepted by Talos COO, Michael D&#x27;Alessio.</p></div></div><a href="/insights/talos-named-best-crypto-digital-asset-data-provider-at-the-market-alt-data-insight-awards-usa-2026" class="cm-insights-card_read-wrp w-inline-block"><div>1 minute read</div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div><div fs-slider-element="slide" role="listitem" class="insight-slider_slide w-dyn-item"><div class="cm-insights-card_component"><div class="cm-insights-card_wrp"><div class="cm-insights-card_top-wrp"><div class="cm-insights-card_content-l"><div>September 15, 2026</div></div><div class="cm-insights-card_content-r"><div style="color:#22caad" class="cm-insights-card_category-txt">Research</div></div></div><a href="/insights/the-perpification-of-pre-ipos" class="cm-insights-card_img-wrp w-inline-block"><img alt="The Perpification of pre-IPOs" loading="lazy" src="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/69946c8822f03439b7ac3d54_SOTN%20thumb_v3.jpg" sizes="100vw" srcset="https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/69946c8822f03439b7ac3d54_SOTN%20thumb_v3-p-500.jpg 500w, https://cdn.prod.website-files.com/637e4cd92c6f22c15a5225fd/69946c8822f03439b7ac3d54_SOTN%20thumb_v3.jpg 600w" class="cm-insights-card_img"/></a><div class="cm-insights-card_title-wrp"><a href="/insights/the-perpification-of-pre-ipos" class="cm-insights-card_title-txt text-style-3lines">The Perpification of pre-IPOs</a><p class="text-style-3lines">State of the Network #381</p></div></div><a href="/insights/the-perpification-of-pre-ipos" class="cm-insights-card_read-wrp w-inline-block"><div>5 minute read </div><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></a></div></div></div></div><div fs-slider-element="navigation" class="insight-slider_navigation"><div fs-slider-element="pagination" class="insight-slider_pagination"><div fs-slider-element="pagination-bullet" class="insight-slider_pagination_bullet"></div><div fs-slider-element="pagination-bullet-active" class="insight-slider_pagination_bullet is-bullet-active"></div></div><button fs-slider-element="previous" class="insight-slider_button"><div class="insight-slider_btn-icon w-embed"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75 0.75L0.75 7.74993M0.75 7.74993L7.75 14.7499M0.75 7.74993H14.7505" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></button><button fs-slider-element="next" class="insight-slider_button"><div class="insight-slider_btn-icon w-embed"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></button></div></div><div class="cm-insights_link-wrp"><a href="/insights" class="cm-insights_txt-link">View all our latest insights</a><div class="global_cm-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.75049 14.7499L14.7505 7.75001M14.7505 7.75001L7.75049 0.750008M14.7505 7.75001L0.750001 7.75001" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div></div></div></div></section><footer data-wf--footer-01--variant="base" class="footer"><div class="page-padding"><div class="container-large"><div class="footer-w"><div class="footer-menu"><div id="w-node-a1a4ec08-9e8a-c724-c6a5-b944fc6186a5-fc6186a0" class="footer-icn-w"><a aria-label="homepage" href="/" class="nav-logo-lnk w-inline-block"><div class="svg-nav-logo w-embed"><svg  arialabel="true" width="100%" height="100%" viewBox="0 0 401 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.782 1.46918L37.482 10.5492H26.722V54.5492H16.702V10.5492H0.641968V1.46918H42.782Z" fill="currentcolor"/>
+<path d="M98.642 1.46918L113.346 54.5332H103.018L97.49 33.6172L93.678 42.7292H81.334L78.134 54.5572H67.842L82.562 1.46918H98.642ZM97.49 33.6172L91.062 9.80918H90.154L83.694 33.6172H97.49Z" fill="currentcolor"/>
+<path d="M156.758 1.46918V45.4692H175.89L181.318 54.5812H146.738V1.46918H156.758Z" fill="currentcolor"/>
+<path d="M227.206 0.417182C240.778 0.417182 249.042 8.81718 249.042 22.3772V33.5772C249.042 47.5372 240.77 55.5492 227.198 55.5492C213.626 55.5492 205.362 47.5212 205.362 33.5932V22.3932C205.394 8.81718 213.634 0.417182 227.206 0.417182ZM215.378 34.0772C215.378 41.7332 219.158 46.6452 227.206 46.6452C235.478 46.6452 239.034 41.4132 239.034 34.0772V21.9252C239.034 14.4292 234.634 9.35318 227.206 9.35318C219.546 9.35318 215.378 14.7532 215.378 21.9252V34.0772Z" fill="currentcolor"/>
+<path d="M317.01 17.2412V19.5012H307.314V17.9012C307.314 11.8292 303.438 9.17718 297.394 9.17718C292.094 9.17718 288.83 11.8292 288.83 15.4772C288.83 20.4892 293.518 21.3932 299.914 22.8452L300.594 23.0092C311.518 25.4332 317.946 29.3092 317.946 38.9412C317.946 49.6372 309.61 55.6132 298.298 55.6132C285.342 55.6132 277.002 48.6332 277.002 36.1932V34.5132H286.858V35.8692C286.858 42.4172 290.574 46.8172 298.642 46.8172C305.074 46.8172 308.11 43.3892 308.11 39.4492C308.11 34.8292 304.17 33.3092 297.19 31.7892L296.51 31.6292C285.502 29.2172 278.974 25.4172 278.974 15.7852C278.974 6.31718 287.086 0.405182 297.374 0.405182C308.738 0.417182 317.01 6.60918 317.01 17.2412Z" fill="currentcolor"/>
+<path d="M362.414 39.7012H347.582V54.5332H362.414V39.7012Z" fill="#22CAAD"/>
+<path d="M381.51 39.7012H366.678V54.5332H381.51V39.7012Z" fill="#22CAAD"/>
+<path d="M362.414 20.6012H347.582V35.4332H362.414V20.6012Z" fill="#22CAAD"/>
+<path d="M400.642 1.47318H385.81V16.3052H400.642V1.47318Z" fill="#22CAAD"/>
+<path d="M381.51 1.47318H366.678V16.3052H381.51V1.47318Z" fill="#22CAAD"/>
+<path d="M400.642 20.6012H385.81V35.4332H400.642V20.6012Z" fill="#22CAAD"/>
+</svg></div><div class="link-description">link to homepage</div></a></div><div id="w-node-_30594d77-498d-8c0d-deed-ab4d8e97bbaf-fc6186a0" class="footer-form-w"><div class="small-w"><div class="text-size-p2 text-weight-medium is--text-green-500">Keep up-to-date with Talos news<br/></div></div><div class="form-emb w-embed w-script"><script src="//go.talos.com/js/forms2/js/forms2.min.js" data-footer="true"></script> <form id="mktoForm_1262"></form> <script>MktoForms2.loadForm("//go.talos.com", "545-ATY-448", 1262);</script></div></div><div id="w-node-a1a4ec08-9e8a-c724-c6a5-b944fc6186b4-fc6186a0" class="footer-menu-w"><div class="footer-menu-col"><div class="text-size-p2 text-weight-medium is--text-green-500">Solutions</div><div class="footer-menu-lnk-w"><a href="/our-solutions/trading" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Trading Platform</div></a><a href="/our-solutions/white-label" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">White Label</div></a><a href="/our-solutions/rfq-platform" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">RFQ Platform</div></a><a href="/our-solutions/portfolio-construction" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Portfolio Construction</div></a><a href="/our-solutions/portfolio-and-risk-management" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Portfolio &amp; Risk Management</div></a><a href="/our-solutions/treasury-and-settlement" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Treasury &amp; Settlement</div></a><a href="/our-solutions/data/overview" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Data</div></a><a href="/our-solutions/analytics" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Post-Trade Analytics</div></a></div></div><div class="footer-menu-col"><div class="text-size-p2 text-weight-medium is--text-green-500">Company</div><div class="footer-menu-lnk-w"><a href="/about/why-talos" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Why Talos</div></a><a href="/about/the-talos-story" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Talos Story</div></a><a href="/about/the-leadership-team" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Meet the Team</div></a></div></div><div class="footer-menu-col"><div class="text-size-p2 text-weight-medium is--text-green-500">Working at Talos</div><div class="footer-menu-lnk-w"><a href="/working/life-at-talos" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Life at Talos</div></a><a href="/working/open-roles" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Open Roles</div></a><a href="/working/internships" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Internships</div></a><a href="/contact" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Contact us</div></a></div></div><div class="footer-menu-col"><div class="text-size-p2 text-weight-medium is--text-green-500">Resources</div><div class="footer-menu-lnk-w"><a href="/insights" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Insights</div></a><a href="/provider-network" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Provider Network</div></a></div></div><div class="footer-menu-col"><div class="text-size-p2 text-weight-medium is--text-green-500">Legal</div><div class="footer-menu-lnk-w"><a href="/legals/terms" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Terms</div></a><a href="/legals/privacy" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Privacy</div></a><a href="/legals/data-processing-addendums" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Data Processing Addendums</div></a><a href="/faqs" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">FAQs</div></a><a href="/legals/employee-privacy-policy" class="footer-lnk w-inline-block"><div class="text-size-p2 footer">Employee Privacy Notice</div></a></div></div></div></div><div class="footer_end"><div class="footer-end-holder"><div class="text-size-p2">© 2026 Talos Global, Inc.</div><div id="w-node-a1a4ec08-9e8a-c724-c6a5-b944fc6186ff-fc6186a0" class="footer-social-w"><a aria-label="linkedin" href="https://www.linkedin.com/company/talos-trading" target="_blank" class="footer-social-emb-w w-inline-block"><div class="footer-social-emb w-embed"><svg width="100%" height="100%" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.2234 0.136719H1.77187C0.792187 0.136719 0 0.910156 0 1.86641V22.4023C0 23.3586 0.792187 24.1367 1.77187 24.1367H22.2234C23.2031 24.1367 24 23.3586 24 22.407V1.86641C24 0.910156 23.2031 0.136719 22.2234 0.136719ZM7.12031 20.5883H3.55781V9.13203H7.12031V20.5883ZM5.33906 7.57109C4.19531 7.57109 3.27188 6.64766 3.27188 5.50859C3.27188 4.36953 4.19531 3.44609 5.33906 3.44609C6.47813 3.44609 7.40156 4.36953 7.40156 5.50859C7.40156 6.64297 6.47813 7.57109 5.33906 7.57109ZM20.4516 20.5883H16.8937V15.0195C16.8937 13.693 16.8703 11.982 15.0422 11.982C13.1906 11.982 12.9094 13.4305 12.9094 14.9258V20.5883H9.35625V9.13203H12.7687V10.6977H12.8156C13.2891 9.79766 14.4516 8.84609 16.1813 8.84609C19.7859 8.84609 20.4516 11.218 20.4516 14.3023V20.5883Z" fill="currentcolor"/>
+</svg></div><div class="link-description">link to linkedin<br/>‍</div></a><a aria-label="twitter" href="https://twitter.com/talostrading" target="_blank" class="footer-social-emb-w w-inline-block"><div class="footer-social-emb w-embed"><?xml version="1.0" encoding="UTF-8"?>
+<svg width="24" height="auto" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+ <path d="M14.29,10.16L23.22,0h-2.12l-7.76,8.82L7.15,0H0l9.37,13.34L0,24h2.12l8.19-9.32,6.54,9.32h7.15M2.88,1.56h3.25l14.97,20.95h-3.25" fill="currentcolor"/>
+</svg></div><div class="link-description">link to Twitter<br/>‍</div></a><a aria-label="twitter" href="https://www.youtube.com/@talostrading" target="_blank" class="footer-social-emb-w w-inline-block"><div class="footer-social-emb w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="2.14em" height="1.5em" viewBox="0 0 256 180"><path fill="#ffff" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"/><path fill="#262626" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"/></svg></div><div class="link-description">link to YouTube<br/>‍</div></a></div></div><div class="legal-holder"><p class="text-size-p4 is--text-white-75">Talos Trading, LLC and certain other affiliates (collectively, &quot;Talos&quot;) offer software-as-a-service products that provide connectivity tools for institutional customers. Talos does not provide clients with any pre-negotiated arrangements with liquidity providers or other parties. Clients are required to independently negotiate arrangements with liquidity providers and other parties bilaterally. Talos is not party to any of these arrangements.<br/></p><p class="text-size-p4 is--text-white-75">In addition to offering an industry-leading software platform, Talos has established certain affiliates that hold relevant licenses to engage in specific virtual asset service provider activities. Talos Global, Inc. is the holding company for a corporate group that includes the Talos software business and other separately regulated affiliates. Any services provided by regulated affiliates are not included with the Talos software platform and require eligible parties to undergo a separate onboarding and contracting process.</p><p class="text-size-p4 is--text-white-75">In respect of recipients resident in the UK, this communication is aimed solely at high-net worth companies, associations and trusts (as defined in Article 49 of the Financial Services and Markets Act 2000 (Financial Promotion) Order 2005). These are any of the following: (i) a body corporate which has (or a body corporate which is in the same corporate group as a body corporate which has) either net assets or called-up share capital of at least £5m (or, if the body corporate has more than 20 members, £500,000); (ii) a partnership or unincorporated association with net assets of at least £5 million and (iii) a trustee of a trust which has had gross assets (i.e. total assets held before deduction of any liabilities) of at least £10 million at any time within the year preceding the date of this communication  The services described within this communication are only available to said persons. Any other persons resident in the UK must not rely or act upon this communication.</p><p class="text-size-p4 is--text-white-75">Talos is not regulated by the Seychelles Financial Services Authority.<br/></p><p class="text-size-p4 is--text-white-75">All Talos product images and simulations presented are for informational and demonstrative purposes only. Not all features may be available to all Talos customers.</p></div></div></div></div></div></footer></main></div><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=637e4cd92c6f22a30d5225fc" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/js/webflow.schunk.b36de0610a35aa79.js" type="text/javascript" integrity="sha384-bOZ0zosqGRfOla7kqUultK9km3dXI3K5kOn6mDnozBPY/ZGl9/GKllrjZ0EdPONC" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/js/webflow.schunk.a4ec12f6900aeea8.js" type="text/javascript" integrity="sha384-ZxE3Wmb/ZI/zBT+p5DqK4Wfm1bSZkpdJmXLDy5XH7h2GbT3S1jBS9XcPZy+znCCc" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/js/webflow.schunk.38769ad5014dbe5a.js" type="text/javascript" integrity="sha384-ZUAPe7vtqP4qyK4gi26cSVesYmeLlm/nn58HATODmG1NhiDxP9HxYWL3fjGGCvGT" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/637e4cd92c6f22a30d5225fc/js/webflow.54f9443a.186377a74d8137bf.js" type="text/javascript" integrity="sha384-IeUyJrC7OOvKIlvVOQAaA7X7lD5xqCUyyThw0C4UhJ/31MNbzVkdw4fKgJbTIqE8" crossorigin="anonymous"></script><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNRS2PCM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  // Match height of right panel to left panel
+  function matchHeight() {
+    var leftPanel = document.querySelector('.nav-d-darkbg');
+    var rightPanel = document.querySelector('.nav_dropdown-list');
+    if (leftPanel && rightPanel) {
+      rightPanel.style.height = leftPanel.offsetHeight + 'px';
+    }
+  }
+
+  // Run on sub-dropdown toggle click
+  var toggle = document.querySelector('.nav_sub-dropdown-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      setTimeout(matchHeight, 100);
+    });
+  }
+
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var toggle = document.querySelector('.nav_sub-dropdown-toggle');
+  var list = document.querySelector('.nav_dropdown-list');
+  var mainDropdown = document.querySelector('.nav-d-dd');
+  
+  if (toggle && list) {
+    list.style.display = 'none';
+    
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (list.style.display === 'none') {
+        list.style.display = 'block';
+      } else {
+        list.style.display = 'none';
+      }
+    });
+  }
+
+  // Reset submenu every time main dropdown opens
+  if (mainDropdown) {
+    mainDropdown.addEventListener('mouseenter', function() {
+      if (list) {
+        list.style.display = 'none';
+      }
+    });
+  }
+
+}); 
+</script></body></html>

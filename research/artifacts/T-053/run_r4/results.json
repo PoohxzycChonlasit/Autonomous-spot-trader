@@ -1,0 +1,507 @@
+{
+ "prereg_sha256": "851bc6e4cfdc65e5b96aabed1832af5ab3b03cb7229f748565594e769bf09d17",
+ "metrics_file_check": {
+  "files": 1765,
+  "dups_dropped_total": 0,
+  "dups_per_file": {}
+ },
+ "excluded_days": {
+  "IS": [
+   "2024-02-16"
+  ],
+  "OOS": []
+ },
+ "metrics_gaps": {
+  "oos_days": 822,
+  "missing_days": 0,
+  "pct": 0.0,
+  "missing_5m_rows_oos": 5
+ },
+ "units": {
+  "klines_5m": {
+   "klines_5m__ETHUSDT-5m-2021-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-09.zip": 13
+  },
+  "markPrice_5m": {
+   "markPriceKlines_5m__ETHUSDT-5m-2021-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-09.zip": 13
+  },
+  "premiumIndex_1h": {
+   "premiumIndexKlines_1h__ETHUSDT-1h-2021-12.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-01.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-02.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-03.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-04.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-05.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-06.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-07.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-08.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-09.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-10.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-11.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2022-12.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-01.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-02.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-03.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-04.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-05.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-06.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-07.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-08.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-09.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-10.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-11.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2023-12.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-01.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-02.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-03.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-04.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-05.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-06.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-07.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-08.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-09.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-10.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-11.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2024-12.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-01.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-02.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-03.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-04.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-05.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-06.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-07.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-08.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-09.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-10.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-11.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2025-12.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-01.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-02.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-03.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-04.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-05.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-06.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-07.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-08.zip": 13,
+   "premiumIndexKlines_1h__ETHUSDT-1h-2026-09.zip": 13
+  },
+  "funding": {
+   "fundingRate__ETHUSDT-fundingRate-2021-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-09.zip": 13
+  }
+ },
+ "funding_interval_check": {
+  "rows": 5295,
+  "mismatches": 0,
+  "examples": [],
+  "intervals": [
+   8
+  ]
+ },
+ "boundary_2024_12_2025_01": {
+  "bars": 25,
+  "contiguous": true
+ },
+ "kline_gaps": [],
+ "kline_dups_dropped": 0,
+ "skipped_decisions_missing_data": {
+  "IS": 93002,
+  "OOS": 476
+ },
+ "decisions_on_excluded_days": {
+  "IS": 288,
+  "OOS": 0
+ },
+ "thresholds_IS": {
+  "fund80": 0.0001,
+  "fund20": 3.411e-05,
+  "prem80": 0.00040422,
+  "prem20": -0.000495126,
+  "oi80": 0.010753267460320704,
+  "tl80": 2.567209134,
+  "tl20": 1.2673769555978034
+ },
+ "thresholds_sha256": "71a0d11a9c875f8834d01ca355dec4e4a19191d7ef294747829ec8c09261cb21",
+ "holds": {
+  "1h": {
+   "IS": {
+    "n": 162,
+    "gross_mean": 0.0007860758377549045,
+    "net_base_mean": -0.0011881069402849287,
+    "net_base_sd": 0.011754845140089988,
+    "net_stress_mean": -0.0031895041246685,
+    "net_stress_sd": 0.011750452896278402,
+    "funding_usd_sum": 0.09682270757056674,
+    "funding_usd_mean": 0.0005976710343862145,
+    "n_with_funding": 13,
+    "exits": {
+     "time": 126,
+     "stop": 36
+    },
+    "sides": {
+     "-1": 120,
+     "1": 42
+    },
+    "per_side_stress_mean": {
+     "-1": -0.0043771877062313775,
+     "1": 0.00020387753693972013
+    },
+    "worst_stress_usd": -0.33477236400000016,
+    "breaches_gt_0.50": [],
+    "gap_gt_1.5pct": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 0.8562,
+    "ci95_base": [
+     -0.0030005081587310503,
+     0.0010961463475078885
+    ],
+    "p_stress": 1.0,
+    "ci95_stress": [
+     -0.005001553137201846,
+     -0.000906524938524397
+    ]
+   },
+   "OOS": {
+    "n": 124,
+    "gross_mean": 0.00040584544281201877,
+    "net_base_mean": -0.0015781224231990463,
+    "net_base_sd": 0.008396811732004928,
+    "net_stress_mean": -0.0035777601640449323,
+    "net_stress_sd": 0.008402604057086592,
+    "funding_usd_sum": 0.04145274314529439,
+    "funding_usd_mean": 0.00033429631568785795,
+    "n_with_funding": 12,
+    "exits": {
+     "time": 99,
+     "stop": 25
+    },
+    "sides": {
+     "-1": 102,
+     "1": 22
+    },
+    "per_side_stress_mean": {
+     "-1": -0.003511850477817483,
+     "1": -0.003883341436554012
+    },
+    "worst_stress_usd": -0.3269337820000007,
+    "breaches_gt_0.50": [],
+    "gap_gt_1.5pct": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 0.9986,
+    "ci95_base": [
+     -0.002721950269124469,
+     -0.000889311149440867
+    ],
+    "p_stress": 1.0,
+    "ci95_stress": [
+     -0.0047222594267627704,
+     -0.002888433192207727
+    ]
+   },
+   "signals_total_in_window": 1587,
+   "skips": {
+    "size_skip": 0,
+    "data_gap": 0,
+    "in_position": 1301
+   },
+   "skip_rate_size": 0.0,
+   "skip_rate_all_excl_in_position": 0.0,
+   "baseline": {
+    "p95": -0.0031322432867503503,
+    "mean": -0.003982885978690043,
+    "strategy_pct": 80.10000000000001
+   }
+  },
+  "4h": {
+   "IS": {
+    "n": 91,
+    "gross_mean": 0.002014074077807237,
+    "net_base_mean": 8.404879294137019e-05,
+    "net_base_sd": 0.017900375392601538,
+    "net_stress_mean": -0.0019182736757352137,
+    "net_stress_sd": 0.017892555648982497,
+    "funding_usd_sum": 0.14496120487813324,
+    "funding_usd_mean": 0.0015929802733860795,
+    "n_with_funding": 23,
+    "exits": {
+     "time": 52,
+     "stop": 39
+    },
+    "sides": {
+     "-1": 62,
+     "1": 29
+    },
+    "per_side_stress_mean": {
+     "-1": -0.004122363424669224,
+     "1": 0.002793918201296116
+    },
+    "worst_stress_usd": -0.33477236400000016,
+    "breaches_gt_0.50": [],
+    "gap_gt_1.5pct": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 0.4662,
+    "ci95_base": [
+     -0.0035094064787127236,
+     0.003922930856012119
+    ],
+    "p_stress": 0.831,
+    "ci95_stress": [
+     -0.005512056711212538,
+     0.0019207833203110731
+    ]
+   },
+   "OOS": {
+    "n": 67,
+    "gross_mean": 0.0013173897471957586,
+    "net_base_mean": -0.0006245774062803869,
+    "net_base_sd": 0.012171860728939901,
+    "net_stress_mean": -0.002622629135474089,
+    "net_stress_sd": 0.012180735941996718,
+    "funding_usd_sum": 0.08160828632863451,
+    "funding_usd_mean": 0.0012180341243079778,
+    "n_with_funding": 23,
+    "exits": {
+     "time": 39,
+     "stop": 28
+    },
+    "sides": {
+     "-1": 51,
+     "1": 16
+    },
+    "per_side_stress_mean": {
+     "-1": -0.0017749280527576297,
+     "1": -0.0053246763366328045
+    },
+    "worst_stress_usd": -0.3270535128000016,
+    "breaches_gt_0.50": [],
+    "gap_gt_1.5pct": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 0.3959,
+    "ci95_base": [
+     -0.0028892126196265215,
+     0.00013618685231801283
+    ],
+    "p_stress": 0.993,
+    "ci95_stress": [
+     -0.004890165154267478,
+     -0.0018609332531263141
+    ]
+   },
+   "signals_total_in_window": 1549,
+   "skips": {
+    "size_skip": 0,
+    "data_gap": 0,
+    "in_position": 1391
+   },
+   "skip_rate_size": 0.0,
+   "skip_rate_all_excl_in_position": 0.0,
+   "baseline": {
+    "p95": -0.0017775676475527918,
+    "mean": -0.0038576469666761074,
+    "strategy_pct": 84.6
+   }
+  }
+ },
+ "perturb_plus1": {
+  "1h": {
+   "n": 125,
+   "net_stress_mean": -0.0039121694574026705,
+   "material_improvement": false
+  },
+  "4h": {
+   "n": 68,
+   "net_stress_mean": -0.0030065481715254405,
+   "material_improvement": false
+  }
+ },
+ "truncation": {
+  "2025-01-01": true,
+  "2026-01-01": true
+ },
+ "holm_full_family": {
+  "m": 11,
+  "adj": {
+   "#4 H4-D1 (min of BTC/ETH)": 1,
+   "#1 H1 Donchian perp": 1,
+   "#2 H1-SPOT": 1,
+   "#6 H6-NR7BO": 1,
+   "T-053r3_4h": 1,
+   "#3 H2-MR4H": 1,
+   "#5 H5 (shelved, not run)": 1,
+   "#7 T-046": 1,
+   "T-049 (not run)": 1,
+   "T-053 r1 (not run)": 1,
+   "T-053r3_1h": 1
+  }
+ },
+ "holm_m9_prereg": "m=9 per prereg counter; family list has m=11 entries; the larger (conservative) m is binding"
+}

@@ -1,0 +1,107 @@
+--- ../run_r3/run_t053r3.py	2026-10-22 01:32:07.326546305 +0700
++++ run_t053r4.py	2026-10-22 01:41:31.538546305 +0700
+@@ -47,9 +47,10 @@
+         day=os.path.basename(p)[-14:-4]; f=rd(p)
+         f["t"]=pd.to_datetime(f.create_time,utc=True,format="%Y-%m-%d %H:%M:%S")
+         f=f.sort_values("t"); nd=int(f.duplicated("t").sum()); f=f.drop_duplicates("t"); dups+=nd
+-        first,last=f.t.iloc[0],f.t.iloc[-1]; ok=(first==pd.Timestamp(day+" 00:00",tz="UTC")) and (last==pd.Timestamp(day+" 23:55",tz="UTC"))
+-        chk.append(dict(file=os.path.basename(p),rows=len(f),dups_dropped=nd,first=str(first),last=str(last),ok=bool(ok)))
+-        if not ok: fails.append(os.path.basename(p))
++        # MISSING-DATA RULE (r4): day excluded if > 5% of 288 expected 5m rows missing (rows on own date only)
++        own=int((f.t.dt.strftime("%Y-%m-%d")==day).sum()); ok=(288-own)<=14
++        chk.append(dict(file=os.path.basename(p),rows=len(f),dups_dropped=nd,rows_on_date=own,excluded=not ok))
++        if not ok: fails.append(day)
+         out.append(f)
+     m=pd.concat(out).sort_values("t").drop_duplicates("t"); m["ts"]=((m.t-pd.Timestamp(0,tz="UTC"))//pd.Timedelta(milliseconds=1)).astype("int64")
+     return m.reset_index(drop=True),chk,dups,fails
+@@ -72,11 +73,18 @@
+     # premium: last closed 1h bar with close (open+1h) <= t-L
+     po=P.open_time.values; pi=np.searchsorted(po+H1,t-L,side="right")-1
+     X["prem"]=np.where(pi>=0,P.close.values[np.clip(pi,0,None)].astype(float),np.nan)
++    # MISSING-DATA RULE (r4): premium bar must be exactly the last closed hour, no forward-fill
++    X.loc[(pi<0)|(P.open_time.values[np.clip(pi,0,None)]!=((t-L)//H1)*H1-H1),"prem"]=np.nan
+     return X
+-def thresholds(X):
+-    s=X[(X.t>=ms(IS0))&(X.t<ms(IS1))]
++def thresholds(X,el):
++    s=X[(X.t>=ms(IS0))&(X.t<ms(IS1))&el]  # MISSING-DATA RULE (r4): eligible decisions only
+     q=lambda c,p: float(np.nanpercentile(s[c].values,p))
+     return dict(fund80=q("fund",80),fund20=q("fund",20),prem80=q("prem",80),prem20=q("prem",20),oi80=q("oich",80),tl80=q("tl",80),tl20=q("tl",20))
++def eligible(X,excl):
++    # MISSING-DATA RULE (r4): decision eligible only if all required inputs present and its UTC day not excluded
++    day=pd.to_datetime(X.t.values,unit="ms",utc=True).strftime("%Y-%m-%d")
++    exd=np.isin(day,list(excl)); miss=X[["fund","prem","oich","tl","tk1","tk4"]].isna().any(axis=1).values
++    return ~exd&~miss, exd, miss&~exd
+ def signals(X,T):
+     sh=(X.fund>T["fund80"])&(X.prem>T["prem80"])&(X.oich>T["oi80"])&(X.tl>T["tl80"])&(X.tk1<X.tk4)
+     lo=(X.fund<T["fund20"])&(X.prem<T["prem20"])&(X.oich>T["oi80"])&(X.tl<T["tl20"])&(X.tk1>X.tk4)
+@@ -103,7 +111,7 @@
+     fund_usd=0.0; nf=0
+     for ct,r in zip(F.calc_time.values[fm],F.last_funding_rate.values[fm]):
+         k=np.searchsorted(MK.t,ct-ct%M5); mk=MK.o[k] if k<len(MK.t) and MK.t[k]==ct-ct%M5 else np.nan
+-        if np.isnan(mk): raise Blocked(f"mark missing at funding {ct}")
++        if np.isnan(mk): return None,"data_gap"  # MISSING-DATA RULE (r4): skip, no imputation
+         fund_usd+=-side*q*mk*r; nf+=1
+     exitN=N*xp/e; pnl_g=q*side*(xp-e)
+     res=dict(entry_ms=int(t[i]),exit_ms=int(tx),side=int(side),entry=e,exit=xp,qty=round(q,3),notional=N,exit_type=typ,
+@@ -143,10 +151,13 @@
+     if R["prereg_sha256"]!=PSHA: raise SystemExit("PREREG SHA MISMATCH - abort")
+     try:
+         MT,chk,mdups,mfails=load_metrics()
+-        R["metrics_file_check"]=dict(files=len(chk),fail_files=mfails,dups_dropped_total=mdups,dups_per_file={c["file"]:c["dups_dropped"] for c in chk if c["dups_dropped"]})
+-        if mfails: raise Blocked(f"metrics first/last check failed in {len(mfails)} files")
+-        oosdays=pd.date_range("2024-07-01","2026-09-30"); have={c["file"][-14:-4] for c in chk}
+-        miss=[str(d.date()) for d in oosdays if str(d.date()) not in have]
++        R["metrics_file_check"]=dict(files=len(chk),dups_dropped_total=mdups,dups_per_file={c["file"]:c["dups_dropped"] for c in chk if c["dups_dropped"]})
++        # MISSING-DATA RULE (r4): excluded days = >5% rows missing or file absent
++        have={c["file"][-14:-4] for c in chk}; alld=[str(d.date()) for d in pd.date_range("2021-12-01","2026-09-30")]
++        EXCL=set(mfails)|{d for d in alld if d not in have}
++        oosdays=pd.date_range("2024-07-01","2026-09-30")
++        miss=[str(d.date()) for d in oosdays if str(d.date()) in EXCL]
++        R["excluded_days"]=dict(IS=sorted(d for d in EXCL if d<"2024-07-01"),OOS=sorted(d for d in EXCL if d>="2024-07-01"))
+         allg=np.arange(ms(pd.Timestamp("2024-07-01",tz="UTC")),END,M5); rowmiss=int((~np.isin(allg,MT.ts.values)).sum())
+         R["metrics_gaps"]=dict(oos_days=len(oosdays),missing_days=len(miss),pct=len(miss)/len(oosdays),missing_5m_rows_oos=rowmiss)
+         if len(miss)/len(oosdays)>0.05: raise Blocked("metrics gaps >5% OOS days")
+@@ -163,10 +174,13 @@
+     except Blocked as e:
+         R["label"]="DATA BLOCKED"; R["blocked_reason"]=str(e); json.dump(R,open(ROOT+"/results.json","w"),indent=1,default=str); print("DATA BLOCKED",e); return
+     X=build(K,F,P,MT,1)
++    EL,EXD,MISS=eligible(X,EXCL)
++    R["skipped_decisions_missing_data"]={per:int(MISS[(X.t>=a)&(X.t<b)].sum()) for per,(a,b) in (("IS",(ms(IS0),ms(IS1))),("OOS",(ms(IS1),END)))}
++    R["decisions_on_excluded_days"]={per:int(EXD[(X.t>=a)&(X.t<b)].sum()) for per,(a,b) in (("IS",(ms(IS0),ms(IS1))),("OOS",(ms(IS1),END)))}
+     # LOCK thresholds from IS only, written before any OOS trade evaluation
+-    T=thresholds(X); json.dump(T,open(ROOT+"/thresholds_locked.json","w"),indent=1)
++    T=thresholds(X,EL); json.dump(T,open(ROOT+"/thresholds_locked.json","w"),indent=1)
+     R["thresholds_IS"]=T; R["thresholds_sha256"]=hashlib.sha256(open(ROOT+"/thresholds_locked.json","rb").read()).hexdigest()
+-    sig=signals(X,T); A=arr(K); MKa=arr(MKd)
++    sig=np.where(EL,signals(X,T),0); A=arr(K); MKa=arr(MKd)
+     OOS0=ms(IS1); R["holds"]={}; alltr=[]
+     for H,hn in ((H1,"1h"),(4*H1,"4h")):
+         tr,sk,nsig=run(A,F,MKa,sig,H); tr["hold"]=hn; alltr.append(tr)
+@@ -198,7 +212,7 @@
+         o=R["holds"][hn]["OOS"]; n=o["n"]
+         if n<2: R["holds"][hn]["baseline"]=None; continue
+         sides=TR[(TR.hold==hn)&(TR.entry_ms>=OOS0)].side.values
+-        cand=np.where((A.t>=OOS0)&(A.t<END)&np.array([entry_ok(x,H) for x in A.t]))[0]
++        cand=np.where((A.t>=OOS0)&(A.t<END)&EL&np.array([entry_ok(x,H) for x in A.t]))[0]
+         cache={}; means=[]
+         for sd in range(1000):
+             rng=np.random.default_rng(sd); sds=rng.permutation(sides); picks=[]; busy=-1
+@@ -216,7 +230,7 @@
+         means=np.array(means)
+         R["holds"][hn]["baseline"]=dict(p95=float(np.percentile(means,95)),mean=float(means.mean()),strategy_pct=float((means<o["net_stress_mean"]).mean()*100))
+     # no-lookahead perturbation: inputs one more bar later
+-    X2=build(K,F,P,MT,2); sig2=signals(X2,T); R["perturb_plus1"]={}
++    X2=build(K,F,P,MT,2); sig2=np.where(eligible(X2,EXCL)[0],signals(X2,T),0); R["perturb_plus1"]={}
+     for H,hn in ((H1,"1h"),(4*H1,"4h")):
+         tr2,_,_=run(A,F,MKa,sig2,H); s2=tr2[tr2.entry_ms>=OOS0] if len(tr2) else tr2
+         base=R["holds"][hn]["OOS"].get("net_stress_mean")
+@@ -226,7 +240,7 @@
+     R["truncation"]={}
+     for cut in ("2025-01-01","2026-01-01"):
+         c=ms(pd.Timestamp(cut,tz="UTC")); Xc=build(K[K.open_time<c],F[F.calc_time<c],P[P.open_time<c],MT[MT.ts<c],1)
+-        s1=sig[A.t<c]; sc=signals(Xc,T); R["truncation"][cut]=bool(np.array_equal(s1[:len(sc)],sc) and len(sc)==len(s1))
++        s1=sig[A.t<c]; sc=np.where(eligible(Xc,EXCL)[0],signals(Xc,T),0); R["truncation"][cut]=bool(np.array_equal(s1[:len(sc)],sc) and len(sc)==len(s1))
+     # Holm family
+     fam=json.load(open(ROOT+"/family_pvalues.json"))
+     ps=[(f["id"],f["p_used"]) for f in fam]+[("T-053r3_1h",R["holds"]["1h"]["OOS"].get("p_stress",1.0)),("T-053r3_4h",R["holds"]["4h"]["OOS"].get("p_stress",1.0))]

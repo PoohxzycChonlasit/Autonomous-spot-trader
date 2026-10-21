@@ -1,0 +1,184 @@
+== integrity BEFORE ==
+T-037/SHA256SUMS: lifecycle.py: OK
+T-037/SHA256SUMS: test_lifecycle.py: OK
+T-037/SHA256SUMS: results.txt: OK
+T-037/SHA256SUMS: README.md: OK
+T-038/SHA256SUMS: raw_BTCUSDT_ETHUSDT.json: OK
+T-038/SHA256SUMS: retrieved_at.txt: OK
+T-038/SHA256SUMS: README.md: OK
+T-039/SHA256SUMS: lifecycle_v2.py: OK
+T-039/SHA256SUMS: test_t039.py: OK
+T-039/SHA256SUMS: results.txt: OK
+T-039/SHA256SUMS: README.md: OK
+T-040/SHA256SUMS: lifecycle_v3.py: OK
+T-040/SHA256SUMS: test_t040.py: OK
+T-040/SHA256SUMS: test_repro.py: OK
+T-040/SHA256SUMS: results.txt: OK
+T-040/SHA256SUMS: README.md: OK
+T-040/SHA256SUMS: handoff_timing.txt: OK
+T-041/SHA256SUMS: lifecycle_v4.py: OK
+T-041/SHA256SUMS: virtual_ledger.py: OK
+T-041/SHA256SUMS: test_repro.py: OK
+T-041/SHA256SUMS: test_t041.py: OK
+T-041/SHA256SUMS: run_all.sh: OK
+T-041/SHA256SUMS: results.txt: OK
+T-041/SHA256SUMS: README.md: OK
+T-041/SHA256SUMS_r2: virtual_ledger_r2.py: OK
+T-041/SHA256SUMS_r2: test_t041_r2.py: OK
+T-041/SHA256SUMS_r2: run_all_r2.sh: OK
+T-041/SHA256SUMS_r2: results_r2.txt: OK
+T-041/SHA256SUMS_r2: README_r2.md: OK
+
+== RUN 1: test_t043 vs T-041 virtual_ledger_r2 (expected FAIL) ==
+test_C1_two_half_sells_at_2940_halt (test_t043.PartialExit.test_C1_two_half_sells_at_2940_halt) ... FAIL
+test_C2_risk_scenario_two_halves_0593_excl_fees (test_t043.PartialExit.test_C2_risk_scenario_two_halves_0593_excl_fees) ... FAIL
+test_C3_three_sells_halt_on_third (test_t043.PartialExit.test_C3_three_sells_halt_on_third) ... FAIL
+test_C4_cumulative_within_limit_no_halt (test_t043.PartialExit.test_C4_cumulative_within_limit_no_halt) ... ok
+test_C5_halt_survives_restart (test_t043.PartialExit.test_C5_halt_survives_restart) ... FAIL
+test_C6_cum_persists_across_restart_mid_position (test_t043.PartialExit.test_C6_cum_persists_across_restart_mid_position) ... FAIL
+test_C7_bounds_not_relaxed (test_t043.PartialExit.test_C7_bounds_not_relaxed) ... ok
+
+======================================================================
+FAIL: test_C1_two_half_sells_at_2940_halt (test_t043.PartialExit.test_C1_two_half_sells_at_2940_halt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-043/test_t043.py", line 24, in test_C1_two_half_sells_at_2940_halt
+    self.assertTrue(self.v.halted); self.assertEqual(len(self.v.breaches), 1)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_C2_risk_scenario_two_halves_0593_excl_fees (test_t043.PartialExit.test_C2_risk_scenario_two_halves_0593_excl_fees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-043/test_t043.py", line 28, in test_C2_risk_scenario_two_halves_0593_excl_fees
+    self.assertTrue(self.v.halted); self.assertIn("cumulative", self.v.halt_reason)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_C3_three_sells_halt_on_third (test_t043.PartialExit.test_C3_three_sells_halt_on_third)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-043/test_t043.py", line 31, in test_C3_three_sells_halt_on_third
+    self._sells([("0.0030", "2940")]); self.assertTrue(self.v.halted)                        # cum ~ -0.58
+                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_C5_halt_survives_restart (test_t043.PartialExit.test_C5_halt_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-043/test_t043.py", line 39, in test_C5_halt_survives_restart
+    v2 = VL.VirtualLedger(self.p); self.assertTrue(v2.halted); self.assertEqual(len(v2.breaches), 1)
+                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_C6_cum_persists_across_restart_mid_position (test_t043.PartialExit.test_C6_cum_persists_across_restart_mid_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/autonomous-ai-trading-team/artifacts/T-043/test_t043.py", line 43, in test_C6_cum_persists_across_restart_mid_position
+    v2 = VL.VirtualLedger(self.p); v2.apply_fill("X9", "ETHUSDT", "SELL", D("0.0045"), D("2940")); self.assertTrue(v2.halted)
+                                                                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+FAILED (failures=5)
+
+== RUN 2: test_t043 vs virtual_ledger_r3 (expected PASS) ==
+test_C1_two_half_sells_at_2940_halt (test_t043.PartialExit.test_C1_two_half_sells_at_2940_halt) ... ok
+test_C2_risk_scenario_two_halves_0593_excl_fees (test_t043.PartialExit.test_C2_risk_scenario_two_halves_0593_excl_fees) ... ok
+test_C3_three_sells_halt_on_third (test_t043.PartialExit.test_C3_three_sells_halt_on_third) ... ok
+test_C4_cumulative_within_limit_no_halt (test_t043.PartialExit.test_C4_cumulative_within_limit_no_halt) ... ok
+test_C5_halt_survives_restart (test_t043.PartialExit.test_C5_halt_survives_restart) ... ok
+test_C6_cum_persists_across_restart_mid_position (test_t043.PartialExit.test_C6_cum_persists_across_restart_mid_position) ... ok
+test_C7_bounds_not_relaxed (test_t043.PartialExit.test_C7_bounds_not_relaxed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK
+
+== RUN 3: UNMODIFIED T-041 test_t041_r2.py vs r3 (temp copy; only import target rewritten) ==
+7c7
+< VL = importlib.import_module(os.environ.get("LEDGER_MODULE", "virtual_ledger_r2"))
+---
+> VL = importlib.import_module(os.environ.get("LEDGER_MODULE", "virtual_ledger_r3"))
+test_L10_pnl_realized_unrealized (test_t041_r2.Ledger.test_L10_pnl_realized_unrealized) ... ok
+test_L11_gap_loss_breach_halts_and_persists (test_t041_r2.Ledger.test_L11_gap_loss_breach_halts_and_persists) ... ok
+test_L12_normal_stop_loss_no_breach (test_t041_r2.Ledger.test_L12_normal_stop_loss_no_breach) ... ok
+test_L13_reconcile_with_lifecycle_fills_idempotent (test_t041_r2.Ledger.test_L13_reconcile_with_lifecycle_fills_idempotent) ... ok
+test_L1_starts_100_own_file (test_t041_r2.Ledger.test_L1_starts_100_own_file) ... ok
+test_L2_notional_bounds (test_t041_r2.Ledger.test_L2_notional_bounds) ... ok
+test_L3_max_notional_formula_tightens_with_wider_stop (test_t041_r2.Ledger.test_L3_max_notional_formula_tightens_with_wider_stop) ... ok
+test_L4_stop_bounds (test_t041_r2.Ledger.test_L4_stop_bounds) ... ok
+test_L5_risk_per_trade_le_050 (test_t041_r2.Ledger.test_L5_risk_per_trade_le_050) ... ok
+test_L6_one_open_position_and_aggregate_cap (test_t041_r2.Ledger.test_L6_one_open_position_and_aggregate_cap) ... ok
+test_L7_round_down_never_up (test_t041_r2.Ledger.test_L7_round_down_never_up) ... ok
+test_L8_exchange_min_notional (test_t041_r2.Ledger.test_L8_exchange_min_notional) ... ok
+test_L9_fees_default_and_stressed (test_t041_r2.Ledger.test_L9_fees_default_and_stressed) ... ok
+test_RR1_2750_at_1pct_rejected (test_t041_r2.R2Repro.test_RR1_2750_at_1pct_rejected) ... ok
+test_RR2_cap_is_constant_27 (test_t041_r2.R2Repro.test_RR2_cap_is_constant_27) ... ok
+test_RR3_sizing_uses_stressed_fees_and_02_slip (test_t041_r2.R2Repro.test_RR3_sizing_uses_stressed_fees_and_02_slip) ... ok
+test_RR4_15pct_stop_max (test_t041_r2.R2Repro.test_RR4_15pct_stop_max) ... ok
+test_V1_client_id_deterministic (test_t041_r2.V4.test_V1_client_id_deterministic) ... ok
+test_V2_duplicate_place_one_exchange_call (test_t041_r2.V4.test_V2_duplicate_place_one_exchange_call) ... ok
+test_V3_duplicate_place_after_timeout_blocked_no_call (test_t041_r2.V4.test_V3_duplicate_place_after_timeout_blocked_no_call) ... ok
+test_V4_reconcile_by_client_id_releases_lock (test_t041_r2.V4.test_V4_reconcile_by_client_id_releases_lock) ... ok
+test_V5_hold_resolve_releases_lock_no_auto_retry (test_t041_r2.V4.test_V5_hold_resolve_releases_lock_no_auto_retry) ... ok
+test_V6_different_intent_not_blocked (test_t041_r2.V4.test_V6_different_intent_not_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.015s
+
+OK
+
+== RUN 4: v4 tests (T-041 test_repro + test_t041.V4) ==
+test_R1_new_client_id_same_intent_not_sent (test_repro.Repro.test_R1_new_client_id_same_intent_not_sent) ... ok
+test_R2_lock_survives_restart (test_repro.Repro.test_R2_lock_survives_restart) ... ok
+test_R3_lock_survives_unknown_hold (test_repro.Repro.test_R3_lock_survives_unknown_hold) ... ok
+test_V1_client_id_deterministic (test_t041.V4.test_V1_client_id_deterministic) ... ok
+test_V2_duplicate_place_one_exchange_call (test_t041.V4.test_V2_duplicate_place_one_exchange_call) ... ok
+test_V3_duplicate_place_after_timeout_blocked_no_call (test_t041.V4.test_V3_duplicate_place_after_timeout_blocked_no_call) ... ok
+test_V4_reconcile_by_client_id_releases_lock (test_t041.V4.test_V4_reconcile_by_client_id_releases_lock) ... ok
+test_V5_hold_resolve_releases_lock_no_auto_retry (test_t041.V4.test_V5_hold_resolve_releases_lock_no_auto_retry) ... ok
+test_V6_different_intent_not_blocked (test_t041.V4.test_V6_different_intent_not_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.008s
+
+OK
+
+== integrity AFTER ==
+T-037/SHA256SUMS: lifecycle.py: OK
+T-037/SHA256SUMS: test_lifecycle.py: OK
+T-037/SHA256SUMS: results.txt: OK
+T-037/SHA256SUMS: README.md: OK
+T-038/SHA256SUMS: raw_BTCUSDT_ETHUSDT.json: OK
+T-038/SHA256SUMS: retrieved_at.txt: OK
+T-038/SHA256SUMS: README.md: OK
+T-039/SHA256SUMS: lifecycle_v2.py: OK
+T-039/SHA256SUMS: test_t039.py: OK
+T-039/SHA256SUMS: results.txt: OK
+T-039/SHA256SUMS: README.md: OK
+T-040/SHA256SUMS: lifecycle_v3.py: OK
+T-040/SHA256SUMS: test_t040.py: OK
+T-040/SHA256SUMS: test_repro.py: OK
+T-040/SHA256SUMS: results.txt: OK
+T-040/SHA256SUMS: README.md: OK
+T-040/SHA256SUMS: handoff_timing.txt: OK
+T-041/SHA256SUMS: lifecycle_v4.py: OK
+T-041/SHA256SUMS: virtual_ledger.py: OK
+T-041/SHA256SUMS: test_repro.py: OK
+T-041/SHA256SUMS: test_t041.py: OK
+T-041/SHA256SUMS: run_all.sh: OK
+T-041/SHA256SUMS: results.txt: OK
+T-041/SHA256SUMS: README.md: OK
+T-041/SHA256SUMS_r2: virtual_ledger_r2.py: OK
+T-041/SHA256SUMS_r2: test_t041_r2.py: OK
+T-041/SHA256SUMS_r2: run_all_r2.sh: OK
+T-041/SHA256SUMS_r2: results_r2.txt: OK
+T-041/SHA256SUMS_r2: README_r2.md: OK

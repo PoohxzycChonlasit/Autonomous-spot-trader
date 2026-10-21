@@ -1,0 +1,25 @@
+{
+  "label": "RESEARCH_ONLY",
+  "buy_hold_OOS": {
+    "start": "2025-01-01T00:00:00+00:00",
+    "end": "2026-09-30T20:00:00+00:00",
+    "gross": -0.10635633068308104,
+    "net_after_0_30RT": -0.10924952775386254,
+    "usd_on_100_notional": -10.924952775386254
+  },
+  "random_entries_1000": {
+    "desc": "1000 uniformly random OOS long entries, same TP/stop/time exits, costs, sizing",
+    "mean": -0.0038722320705327994,
+    "median": -0.00944820621025133,
+    "p95_trade": 0.014605222215189461,
+    "h2_mean_percentile_vs_single_trades": 51.800000000000004
+  },
+  "random_portfolios_1000": {
+    "desc": "1000 sims x 181 random OOS entries (n matched to H2 OOS); mean net ret per sim",
+    "mean": -0.003374555768283795,
+    "p95": -0.0016256534699687127,
+    "h2_mean": -0.00436685785892505,
+    "h2_percentile": 16.3,
+    "beats_95th": false
+  }
+}

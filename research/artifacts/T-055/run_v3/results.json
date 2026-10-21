@@ -1,0 +1,1751 @@
+{
+ "prereg_sha256": "0a9775af156da75e616ad7223161d331eb40af659c0163e341ad0afb33284e3d",
+ "pit": "PIT_UNVERIFIED (label capped at PROVISIONAL)",
+ "units": {
+  "ETHUSDT_IS": {
+   "klines_5m__ETHUSDT-5m-2021-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2021-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2021-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-06.zip": 13
+  },
+  "BTCUSDT_IS": {
+   "klines_5m__BTCUSDT-5m-2021-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-09.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-10.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-11.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-09.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-10.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-11.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2021-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-10.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-11.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-10.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-11.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2021-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-10.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-11.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-10.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-11.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-06.zip": 13
+  },
+  "ETHUSDT_FULL": {
+   "klines_5m__ETHUSDT-5m-2021-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2022-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2023-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2024-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-09.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-10.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-11.zip": 13,
+   "klines_5m__ETHUSDT-5m-2025-12.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-01.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-02.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-03.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-04.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-05.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-06.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-07.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-08.zip": 13,
+   "klines_5m__ETHUSDT-5m-2026-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2021-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2022-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2023-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2024-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-09.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-10.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-11.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2025-12.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-01.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-02.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-03.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-04.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-05.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-06.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-07.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-08.zip": 13,
+   "markPriceKlines_5m__ETHUSDT-5m-2026-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2021-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2022-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2023-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2024-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-09.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-10.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-11.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2025-12.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-01.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-02.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-03.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-04.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-05.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-06.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-07.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-08.zip": 13,
+   "fundingRate__ETHUSDT-fundingRate-2026-09.zip": 13
+  },
+  "BTCUSDT_FULL": {
+   "klines_5m__BTCUSDT-5m-2021-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-09.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-10.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-11.zip": 13,
+   "klines_5m__BTCUSDT-5m-2022-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-09.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-10.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-11.zip": 13,
+   "klines_5m__BTCUSDT-5m-2023-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-09.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-10.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-11.zip": 13,
+   "klines_5m__BTCUSDT-5m-2024-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-09.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-10.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-11.zip": 13,
+   "klines_5m__BTCUSDT-5m-2025-12.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-01.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-02.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-03.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-04.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-05.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-06.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-07.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-08.zip": 13,
+   "klines_5m__BTCUSDT-5m-2026-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2021-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-10.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-11.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2022-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-10.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-11.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2023-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-10.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-11.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2024-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-09.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-10.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-11.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2025-12.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-01.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-02.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-03.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-04.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-05.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-06.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-07.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-08.zip": 13,
+   "markPriceKlines_5m__BTCUSDT-5m-2026-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2021-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-10.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-11.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2022-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-10.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-11.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2023-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-10.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-11.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2024-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-09.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-10.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-11.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2025-12.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-01.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-02.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-03.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-04.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-05.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-06.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-07.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-08.zip": 13,
+   "fundingRate__BTCUSDT-fundingRate-2026-09.zip": 13
+  }
+ },
+ "kline_dups_dropped": {
+  "ETHUSDT_IS": 0,
+  "BTCUSDT_IS": 0,
+  "ETHUSDT_FULL": 0,
+  "BTCUSDT_FULL": 0
+ },
+ "excluded_days_IS": {
+  "ETHUSDT": [],
+  "BTCUSDT": []
+ },
+ "thresholds_sha256": "22b2d5a0a15a24ee309648c168d27fae3f27e1e627194c1dd893a58f1a85688b",
+ "thresholds": {
+  "ETHUSDT": {
+   "grid_IS": {
+    "A0_p70": {
+     "thr": 0.004629644354876783,
+     "n": 1329,
+     "is_mean_stress_pct": -0.3668827686812948
+    },
+    "A1_p70_z0.5": {
+     "thr": 0.004629644354876783,
+     "n": 129,
+     "is_mean_stress_pct": -0.25130766857794024
+    },
+    "A1_p70_z1.0": {
+     "thr": 0.004629644354876783,
+     "n": 33,
+     "is_mean_stress_pct": -0.18731132344574597
+    },
+    "A0_p80": {
+     "thr": 0.006401974520180715,
+     "n": 869,
+     "is_mean_stress_pct": -0.3801339731175232
+    },
+    "A1_p80_z0.5": {
+     "thr": 0.006401974520180715,
+     "n": 77,
+     "is_mean_stress_pct": -0.2923279832252
+    },
+    "A1_p80_z1.0": {
+     "thr": 0.006401974520180715,
+     "n": 18,
+     "is_mean_stress_pct": -0.43257856238894865
+    },
+    "A0_p90": {
+     "thr": 0.0094056584415666,
+     "n": 402,
+     "is_mean_stress_pct": -0.3465317696316862
+    },
+    "A1_p90_z0.5": {
+     "thr": 0.0094056584415666,
+     "n": 33,
+     "is_mean_stress_pct": -0.29696741051587
+    },
+    "A1_p90_z1.0": {
+     "thr": 0.0094056584415666,
+     "n": 5,
+     "is_mean_stress_pct": -0.798277083278218
+    }
+   },
+   "A0": {
+    "X": 90,
+    "slope_thr": 0.0094056584415666
+   },
+   "A1": {
+    "X": 70,
+    "slope_thr": 0.004629644354876783,
+    "z_star": 1.0
+   }
+  },
+  "BTCUSDT_research_unsized": {
+   "note": "BTC INFEASIBLE; thresholds chosen on IS with nominal $25.6 notional ignoring 0.001 step (research only)",
+   "grid_IS": {
+    "A0_p70": {
+     "thr": 0.0037121585356982845,
+     "n": 1374,
+     "is_mean_stress_pct": -0.4016410764822034
+    },
+    "A1_p70_z0.5": {
+     "thr": 0.0037121585356982845,
+     "n": 120,
+     "is_mean_stress_pct": -0.39392463445880666
+    },
+    "A1_p70_z1.0": {
+     "thr": 0.0037121585356982845,
+     "n": 25,
+     "is_mean_stress_pct": -0.4623402188215063
+    },
+    "A0_p80": {
+     "thr": 0.005117080843120771,
+     "n": 879,
+     "is_mean_stress_pct": -0.41370921649205833
+    },
+    "A1_p80_z0.5": {
+     "thr": 0.005117080843120771,
+     "n": 66,
+     "is_mean_stress_pct": -0.5010905439276908
+    },
+    "A1_p80_z1.0": {
+     "thr": 0.005117080843120771,
+     "n": 13,
+     "is_mean_stress_pct": -0.4995422837944028
+    },
+    "A0_p90": {
+     "thr": 0.007451832210250364,
+     "n": 392,
+     "is_mean_stress_pct": -0.4153037253352165
+    },
+    "A1_p90_z0.5": {
+     "thr": 0.007451832210250364,
+     "n": 27,
+     "is_mean_stress_pct": -0.43056963934262216
+    },
+    "A1_p90_z1.0": {
+     "thr": 0.007451832210250364,
+     "n": 6,
+     "is_mean_stress_pct": -0.041454692867195296
+    }
+   },
+   "A0": {
+    "X": 70,
+    "slope_thr": 0.0037121585356982845
+   },
+   "A1": {
+    "X": 90,
+    "slope_thr": 0.007451832210250364,
+    "z_star": 1.0
+   }
+  },
+  "selection_rule": "max IS mean net at 0.40% stress; X grid {70,80,90} pct of |EMA50(1h) 6-bar rel. slope| on IS eligible decisions; z* grid {0.5,1.0}"
+ },
+ "excluded_days": {
+  "ETHUSDT": {
+   "IS": [],
+   "OOS": []
+  },
+  "BTCUSDT": {
+   "IS": [],
+   "OOS": []
+  }
+ },
+ "oos_days": 822,
+ "boundary_2024_12_2025_01": {
+  "bars": 25,
+  "contiguous": true,
+  "agg_present": true
+ },
+ "gap_summary": {
+  "ETHUSDT": {
+   "IS": {
+    "days": 943,
+    "days_with_tid_gaps": 933,
+    "tid_gaps": 5331807,
+    "agg_id_gaps": 2,
+    "status": {
+     "OK": 943
+    }
+   },
+   "OOS": {
+    "days": 822,
+    "days_with_tid_gaps": 822,
+    "tid_gaps": 3717294,
+    "agg_id_gaps": 0,
+    "status": {
+     "OK": 822
+    }
+   }
+  },
+  "BTCUSDT": {
+   "IS": {
+    "days": 943,
+    "days_with_tid_gaps": 943,
+    "tid_gaps": 341561,
+    "agg_id_gaps": 2,
+    "status": {
+     "OK": 943
+    }
+   },
+   "OOS": {
+    "days": 822,
+    "days_with_tid_gaps": 822,
+    "tid_gaps": 3011334,
+    "agg_id_gaps": 0,
+    "status": {
+     "OK": 822
+    }
+   }
+  }
+ },
+ "decisions_OOS_in_hours": {
+  "total": 217008,
+  "on_excluded_days": 0,
+  "missing_inputs_A0": 0,
+  "missing_inputs_A1": 541,
+  "funding_window": 7536,
+  "trade_id_gap": 195469,
+  "trade_id_gap_pct": 0.900745594632456
+ },
+ "manifest_summary": {
+  "files": 3878,
+  "checksum_fail": []
+ },
+ "paired_A1_minus_A0": {
+  "unit": "daily OOS stress $ P&L, shared eligible days",
+  "n_days": 822,
+  "mean_diff_usd_per_day": 0.0019387333333333342,
+  "p": 0.0507,
+  "ci95": [
+   -0.00017685749391727697,
+   0.004451234629075424
+  ],
+  "per_fold_mean": {
+   "2024Q3": 0.019167411304347858,
+   "2024Q4": 0.0,
+   "2025Q1": 0.0,
+   "2025Q2": 0.0,
+   "2025Q3": -0.0018452504347826325,
+   "2025Q4": 0.0,
+   "2026Q1": 0.0,
+   "2026Q2": 0.0,
+   "2026Q3": 0.0
+  },
+  "folds_positive": 1
+ },
+ "truncation": {
+  "2025-01-01": true,
+  "2026-01-01": true
+ },
+ "holm": {
+  "m": 13,
+  "inputs": [
+   [
+    "#1 H1 Donchian perp",
+    0.93
+   ],
+   [
+    "#2 H1-SPOT",
+    0.99
+   ],
+   [
+    "#3 H2-MR4H",
+    0.9998
+   ],
+   [
+    "#4 H4-D1 (min of BTC/ETH)",
+    0.32
+   ],
+   [
+    "#5 H5 (shelved, not run)",
+    1.0
+   ],
+   [
+    "#6 H6-NR7BO",
+    0.99
+   ],
+   [
+    "#7 T-046",
+    1.0
+   ],
+   [
+    "T-049 (not run)",
+    1.0
+   ],
+   [
+    "T-053 r1 (not run)",
+    1.0
+   ],
+   [
+    "T-053r3_1h",
+    1.0
+   ],
+   [
+    "T-053r3_4h",
+    0.993
+   ],
+   [
+    "T-055 A0-1h",
+    1.0
+   ],
+   [
+    "T-055 A1-1h",
+    1.0
+   ]
+  ],
+  "adj": {
+   "#4 H4-D1 (min of BTC/ETH)": 1,
+   "#1 H1 Donchian perp": 1,
+   "#2 H1-SPOT": 1,
+   "#6 H6-NR7BO": 1,
+   "T-053r3_4h": 1,
+   "#3 H2-MR4H": 1,
+   "#5 H5 (shelved, not run)": 1,
+   "#7 T-046": 1,
+   "T-049 (not run)": 1,
+   "T-053 r1 (not run)": 1,
+   "T-053r3_1h": 1,
+   "T-055 A0-1h": 1,
+   "T-055 A1-1h": 1
+  }
+ },
+ "BTC": {
+  "A0-1h": {
+   "label": "INFEASIBLE",
+   "sized_OOS": {
+    "n": 0,
+    "skips": {
+     "in_position": 0,
+     "excluded_day": 0,
+     "funding_window": 76,
+     "trade_id_gap": 2473,
+     "size_skip": 409,
+     "data_gap": 0,
+     "missing_mark": 0,
+     "missing_inputs": 0
+    },
+    "signals": 2958
+   },
+   "unsized_IS": {
+    "n": 1374,
+    "gross_mean_pct": -0.0016333205989456957,
+    "net_base_mean_pct": -0.20166995671827476,
+    "net_stress_mean_pct": -0.4016410764822034,
+    "net_base_usd": -70.93619725591286,
+    "net_stress_usd": -141.27483880615617,
+    "net_stress_usd_mean": -0.10282011557944408,
+    "funding_usd": -0.023044982029746527,
+    "win_rate": 0.12299854439592431,
+    "avg_win_usd": 0.1395759335977983,
+    "avg_loss_usd": -0.13681591002836854,
+    "pf": 0.14307824210444112,
+    "maxdd_usd": 141.71967653885787,
+    "maxdd_pct_of_100": 141.71967653885787,
+    "worst_trade_usd": -0.3589120001368136,
+    "sum_gains_usd": 23.58833277802791,
+    "breaches_gt_050": 0,
+    "exits": {
+     "thesis_vwap": 836,
+     "time": 491,
+     "regime_lost": 27,
+     "stop": 20
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 674,
+      "net_stress_mean_pct": -0.3719871387538973
+     },
+     "LONG(trend-up)": {
+      "n": 700,
+      "net_stress_mean_pct": -0.43019358223774395
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 1.0,
+    "ci95_base_pct": [
+     -0.22668460313549593,
+     -0.1751810546431577
+    ],
+    "p_stress": 1.0,
+    "ci95_stress_pct": [
+     -0.42665329685379044,
+     -0.3751520744077193
+    ]
+   },
+   "unsized_OOS": {
+    "n": 165,
+    "gross_mean_pct": 0.0018987162039740824,
+    "net_base_mean_pct": -0.1981447216042406,
+    "net_stress_mean_pct": -0.39817065663690027,
+    "net_base_usd": -8.369633040563123,
+    "net_stress_usd": -16.81872853634266,
+    "net_stress_usd_mean": -0.10193168809904643,
+    "funding_usd": -0.0007393178800355297,
+    "win_rate": 0.11515151515151516,
+    "avg_win_usd": 0.1329575866556176,
+    "avg_loss_usd": -0.13249947043013288,
+    "pf": 0.1305869342503451,
+    "maxdd_usd": 16.81872853634266,
+    "maxdd_pct_of_100": 16.81872853634266,
+    "worst_trade_usd": -0.35891200026182357,
+    "sum_gains_usd": 2.5261941464567346,
+    "breaches_gt_050": 0,
+    "exits": {
+     "thesis_vwap": 102,
+     "time": 59,
+     "regime_lost": 3,
+     "stop": 1
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 71,
+      "net_stress_mean_pct": -0.42792964495107716
+     },
+     "LONG(trend-up)": {
+      "n": 94,
+      "net_stress_mean_pct": -0.3756931229102346
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 1.0,
+    "ci95_base_pct": [
+     -0.2687866873044073,
+     -0.13825502472932225
+    ],
+    "p_stress": 1.0,
+    "ci95_stress_pct": [
+     -0.46888886831081245,
+     -0.33827536971228783
+    ]
+   },
+   "folds_unsized": {
+    "2024Q3": {
+     "n": 154,
+     "net_stress_mean_pct": -0.39767611099149,
+     "net_stress_usd": -15.677982999728501
+    },
+    "2024Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q1": {
+     "n": 1,
+     "net_stress_mean_pct": -0.5692744094008362,
+     "net_stress_usd": -0.14573424880661406
+    },
+    "2025Q2": {
+     "n": 5,
+     "net_stress_mean_pct": -0.3408641140773781,
+     "net_stress_usd": -0.43630606601904404
+    },
+    "2025Q3": {
+     "n": 5,
+     "net_stress_mean_pct": -0.4364884545222705,
+     "net_stress_usd": -0.5587052217885062
+    },
+    "2025Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    }
+   }
+  },
+  "A1-1h": {
+   "label": "INFEASIBLE",
+   "sized_OOS": {
+    "n": 0,
+    "skips": {
+     "in_position": 0,
+     "excluded_day": 0,
+     "funding_window": 0,
+     "trade_id_gap": 10,
+     "size_skip": 0,
+     "data_gap": 0,
+     "missing_mark": 0,
+     "missing_inputs": 0
+    },
+    "signals": 10
+   },
+   "unsized_IS": {
+    "n": 6,
+    "gross_mean_pct": 0.35971469095483577,
+    "net_base_mean_pct": 0.15829719809097456,
+    "net_stress_mean_pct": -0.041454692867195296,
+    "net_base_usd": 0.24314449626773693,
+    "net_stress_usd": -0.06367440824401199,
+    "net_stress_usd_mean": -0.010612401374001998,
+    "funding_usd": -0.002558364988012554,
+    "win_rate": 0.5,
+    "avg_win_usd": 0.1734284276328296,
+    "avg_loss_usd": -0.19465323038083357,
+    "pf": 0.8909609529393463,
+    "maxdd_usd": 0.4228723521368636,
+    "maxdd_pct_of_100": 0.4228723521368636,
+    "worst_trade_usd": -0.3364743388916913,
+    "sum_gains_usd": 0.5202852828984887,
+    "breaches_gt_050": 0,
+    "exits": {
+     "time": 4,
+     "regime_lost": 1,
+     "thesis_vwap": 1
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 2,
+      "net_stress_mean_pct": 0.5135590706085057
+     },
+     "LONG(trend-up)": {
+      "n": 4,
+      "net_stress_mean_pct": -0.3189615746050458
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 0.0,
+    "ci95_base_pct": [
+     0.15829719809097456,
+     0.15829719809097456
+    ],
+    "p_stress": 1.0,
+    "ci95_stress_pct": [
+     -0.041454692867195296,
+     -0.041454692867195296
+    ]
+   },
+   "unsized_OOS": {
+    "n": 0
+   },
+   "folds_unsized": {
+    "2024Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2024Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    }
+   }
+  }
+ },
+ "risk_study": {
+  "A0-1h": {
+   "baseline_initial_stop": {
+    "n": 16,
+    "net_stress_mean_pct": -0.6269194840755834,
+    "net_stress_usd": -2.1011137800000013,
+    "maxdd_usd": 2.1857707639999973,
+    "worst_usd": -0.2930909040000006,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "fixed_fractional_0.5pct": {
+    "n": 16,
+    "net_stress_mean_pct": -0.6269194840755834,
+    "net_stress_usd": -2.397231413000002,
+    "maxdd_usd": 2.4924705199999977,
+    "worst_usd": -0.32565656000000065,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "vol_adjusted": {
+    "n": 4,
+    "net_stress_mean_pct": -0.640711248475646,
+    "net_stress_usd": -0.5866583599999997,
+    "maxdd_usd": 0.5866583600000013,
+    "worst_usd": -0.18166736000000117,
+    "size_skips": 28,
+    "p_stress": 1.0
+   },
+   "halve_after_-3pct_dd": {
+    "n": 16,
+    "net_stress_mean_pct": -0.6269194840755834,
+    "net_stress_usd": -2.1011137800000013,
+    "maxdd_usd": 2.1857707639999973,
+    "worst_usd": -0.2930909040000006,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "hwm_giveback_50pct_after_0.5pct": {
+    "n": 17,
+    "net_stress_mean_pct": -0.5968723222420081,
+    "net_stress_usd": -2.1199405999999983,
+    "maxdd_usd": 2.2045975839999983,
+    "worst_usd": -0.2930909040000006,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "trailing_1pct_stop": {
+    "n": 16,
+    "net_stress_mean_pct": -0.6269194840755834,
+    "net_stress_usd": -2.1011137800000013,
+    "maxdd_usd": 2.1857707639999973,
+    "worst_usd": -0.2930909040000006,
+    "size_skips": 0,
+    "p_stress": 1.0
+   }
+  },
+  "A1-1h": {
+   "baseline_initial_stop": {
+    "n": 3,
+    "net_stress_mean_pct": -0.7755949759952174,
+    "net_stress_usd": -0.5074749800000007,
+    "maxdd_usd": 0.5074749799999978,
+    "worst_usd": -0.2580955999999981,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "fixed_fractional_0.5pct": {
+    "n": 3,
+    "net_stress_mean_pct": -0.7755949759952174,
+    "net_stress_usd": -0.5620383000000007,
+    "maxdd_usd": 0.5620382999999975,
+    "worst_usd": -0.29496639999999785,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "vol_adjusted": {
+    "n": 0,
+    "net_stress_mean_pct": null,
+    "net_stress_usd": null,
+    "maxdd_usd": null,
+    "worst_usd": null,
+    "size_skips": 4,
+    "p_stress": null
+   },
+   "halve_after_-3pct_dd": {
+    "n": 3,
+    "net_stress_mean_pct": -0.7755949759952174,
+    "net_stress_usd": -0.5074749800000007,
+    "maxdd_usd": 0.5074749799999978,
+    "worst_usd": -0.2580955999999981,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "hwm_giveback_50pct_after_0.5pct": {
+    "n": 3,
+    "net_stress_mean_pct": -0.7755949759952174,
+    "net_stress_usd": -0.5074749800000007,
+    "maxdd_usd": 0.5074749799999978,
+    "worst_usd": -0.2580955999999981,
+    "size_skips": 0,
+    "p_stress": 1.0
+   },
+   "trailing_1pct_stop": {
+    "n": 3,
+    "net_stress_mean_pct": -0.7755949759952174,
+    "net_stress_usd": -0.5074749800000007,
+    "maxdd_usd": 0.5074749799999978,
+    "worst_usd": -0.2580955999999981,
+    "size_skips": 0,
+    "p_stress": 1.0
+   }
+  },
+  "note": "vol_adjusted: N=$20*1.28*(IS median ATR%/current ATR%), floor $20 (else SKIP), cap $25.6. Trailing stop ratchets on 5m closes toward profit only. No m slot; not used for selection."
+ },
+ "leverage": {
+  "A0-1h": {
+   "5x": {
+    "A_equal_notional": {
+     "margin_mean_usd": 4.1729405,
+     "margin_roi_mean_pct": -3.134597420377917,
+     "account_return_total_pct_of_100": -2.1011137800000013,
+     "liq_distance": 0.18,
+     "stop_plus_worst_gap": 0.014,
+     "headroom": 0.16599999999999998,
+     "status": "OK"
+    },
+    "B_equal_margin": {
+     "label": "OUTSIDE_RISK_LIMITS",
+     "notional_mean_usd": 104.32351249999999,
+     "net_stress_usd_total": -10.505568900000007,
+     "worst_trade_usd": -1.4654545200000029,
+     "breaches_gt_050": 14
+    }
+   },
+   "10x": {
+    "A_equal_notional": {
+     "margin_mean_usd": 2.08647025,
+     "margin_roi_mean_pct": -6.269194840755834,
+     "account_return_total_pct_of_100": -2.1011137800000013,
+     "liq_distance": 0.084,
+     "stop_plus_worst_gap": 0.014,
+     "headroom": 0.07,
+     "status": "OK"
+    },
+    "B_equal_margin": {
+     "label": "OUTSIDE_RISK_LIMITS",
+     "notional_mean_usd": 208.64702499999999,
+     "net_stress_usd_total": -21.011137800000014,
+     "worst_trade_usd": -2.9309090400000057,
+     "breaches_gt_050": 14
+    }
+   },
+   "20x": {
+    "A_equal_notional": {
+     "margin_mean_usd": 1.043235125,
+     "margin_roi_mean_pct": -12.538389681511669,
+     "account_return_total_pct_of_100": -2.1011137800000013,
+     "liq_distance": 0.034,
+     "stop_plus_worst_gap": 0.014,
+     "headroom": 0.020000000000000004,
+     "status": "OK"
+    },
+    "B_equal_margin": {
+     "label": "OUTSIDE_RISK_LIMITS",
+     "notional_mean_usd": 417.29404999999997,
+     "net_stress_usd_total": -42.02227560000003,
+     "worst_trade_usd": -5.8618180800000115,
+     "breaches_gt_050": 14
+    }
+   }
+  },
+  "A1-1h": {
+   "5x": {
+    "A_equal_notional": {
+     "margin_mean_usd": 4.312459333333333,
+     "margin_roi_mean_pct": -3.8779748799760863,
+     "account_return_total_pct_of_100": -0.5074749800000007,
+     "liq_distance": 0.18,
+     "stop_plus_worst_gap": 0.014,
+     "headroom": 0.16599999999999998,
+     "status": "OK"
+    },
+    "B_equal_margin": {
+     "label": "OUTSIDE_RISK_LIMITS",
+     "notional_mean_usd": 107.81148333333333,
+     "net_stress_usd_total": -2.537374900000003,
+     "worst_trade_usd": -1.2904779999999905,
+     "breaches_gt_050": 2
+    }
+   },
+   "10x": {
+    "A_equal_notional": {
+     "margin_mean_usd": 2.1562296666666665,
+     "margin_roi_mean_pct": -7.7559497599521725,
+     "account_return_total_pct_of_100": -0.5074749800000007,
+     "liq_distance": 0.084,
+     "stop_plus_worst_gap": 0.014,
+     "headroom": 0.07,
+     "status": "OK"
+    },
+    "B_equal_margin": {
+     "label": "OUTSIDE_RISK_LIMITS",
+     "notional_mean_usd": 215.62296666666666,
+     "net_stress_usd_total": -5.074749800000006,
+     "worst_trade_usd": -2.580955999999981,
+     "breaches_gt_050": 3
+    }
+   },
+   "20x": {
+    "A_equal_notional": {
+     "margin_mean_usd": 1.0781148333333332,
+     "margin_roi_mean_pct": -15.511899519904345,
+     "account_return_total_pct_of_100": -0.5074749800000007,
+     "liq_distance": 0.034,
+     "stop_plus_worst_gap": 0.014,
+     "headroom": 0.020000000000000004,
+     "status": "OK"
+    },
+    "B_equal_margin": {
+     "label": "OUTSIDE_RISK_LIMITS",
+     "notional_mean_usd": 431.2459333333333,
+     "net_stress_usd_total": -10.149499600000013,
+     "worst_trade_usd": -5.161911999999962,
+     "breaches_gt_050": 3
+    }
+   }
+  }
+ },
+ "slots": {
+  "A0-1h": {
+   "IS": {
+    "n": 402,
+    "gross_mean_pct": 0.05365225833748855,
+    "net_base_mean_pct": -0.14660599916594289,
+    "net_stress_mean_pct": -0.3465317696316862,
+    "net_base_usd": -12.196418001323629,
+    "net_stress_usd": -29.135791860123632,
+    "net_stress_usd_mean": -0.07247709417941202,
+    "funding_usd": -0.028083542523650053,
+    "win_rate": 0.21641791044776118,
+    "avg_win_usd": 0.17357138249082035,
+    "avg_loss_usd": -0.14043334011690478,
+    "pf": 0.3413631174995338,
+    "maxdd_usd": 29.406795440123602,
+    "maxdd_pct_of_100": 29.406795440123602,
+    "worst_trade_usd": -0.3160514520000005,
+    "sum_gains_usd": 15.10071027670137,
+    "breaches_gt_050": 0,
+    "exits": {
+     "thesis_vwap": 219,
+     "time": 146,
+     "stop": 24,
+     "regime_lost": 13
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 212,
+      "net_stress_mean_pct": -0.27851713185380944
+     },
+     "LONG(trend-up)": {
+      "n": 190,
+      "net_stress_mean_pct": -0.42242178652068557
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 1.0,
+    "ci95_base_pct": [
+     -0.2174588381660375,
+     -0.07214372145238623
+    ],
+    "p_stress": 1.0,
+    "ci95_stress_pct": [
+     -0.41743376236260665,
+     -0.27204124544769914
+    ]
+   },
+   "OOS": {
+    "n": 16,
+    "gross_mean_pct": -0.22586370540745582,
+    "net_base_mean_pct": -0.4267070767670188,
+    "net_stress_mean_pct": -0.6269194840755834,
+    "net_base_usd": -1.4327315580000015,
+    "net_stress_usd": -2.1011137800000013,
+    "net_stress_usd_mean": -0.13131961125000008,
+    "funding_usd": -0.002047336,
+    "win_rate": 0.0625,
+    "avg_win_usd": 0.08465698399999987,
+    "avg_loss_usd": -0.14571805093333343,
+    "pf": 0.03873095266636104,
+    "maxdd_usd": 2.1857707639999973,
+    "maxdd_pct_of_100": 2.1857707639999973,
+    "worst_trade_usd": -0.2930909040000006,
+    "sum_gains_usd": 0.08465698399999987,
+    "breaches_gt_050": 0,
+    "exits": {
+     "thesis_vwap": 13,
+     "time": 2,
+     "stop": 1
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 12,
+      "net_stress_mean_pct": -0.6927650373333426
+     },
+     "LONG(trend-up)": {
+      "n": 4,
+      "net_stress_mean_pct": -0.42938282430230584
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 1.0,
+    "ci95_base_pct": [
+     -0.4267070767670188,
+     -0.4267070767670188
+    ],
+    "p_stress": 1.0,
+    "ci95_stress_pct": [
+     -0.6269194840755834,
+     -0.6269194840755834
+    ]
+   },
+   "folds": {
+    "2024Q3": {
+     "n": 16,
+     "net_stress_mean_pct": -0.6269194840755834,
+     "net_stress_usd": -2.1011137800000013
+    },
+    "2024Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    }
+   },
+   "losing_months_OOS": {
+    "2024-07": -0.6935794600000001,
+    "2024-08": -0.968480863999999,
+    "2024-09": -0.4390534560000024
+   },
+   "skips_IS": {
+    "in_position": 713,
+    "excluded_day": 0,
+    "funding_window": 32,
+    "trade_id_gap": 246,
+    "size_skip": 0,
+    "data_gap": 0,
+    "missing_mark": 0,
+    "missing_inputs": 0
+   },
+   "signals_IS": 1393,
+   "skips_OOS": {
+    "in_position": 24,
+    "excluded_day": 0,
+    "funding_window": 35,
+    "trade_id_gap": 1115,
+    "size_skip": 0,
+    "data_gap": 0,
+    "missing_mark": 0,
+    "missing_inputs": 0
+   },
+   "signals_OOS": 1190,
+   "gap_skip_rate_OOS": 0.9562607204116638,
+   "size_skip_rate_OOS": 0.0,
+   "skip_rate_denominator": "OOS signals in entry hours not blocked by an open position",
+   "folds_positive": 0,
+   "random": {
+    "seeds": 1000,
+    "mean_pct": -0.402104580512107,
+    "p95_pct": -0.3167522412616677,
+    "strategy_percentile": 0.1,
+    "beats_p95": false
+   },
+   "perturb_plus1": {
+    "n": 19,
+    "net_stress_mean_pct": -0.40004102857186,
+    "material_improvement": true
+   },
+   "holm_p": 1,
+   "gates": {
+    "1_oos_mean_gt0_and_holm": false,
+    "2_is_mean_gt0": false,
+    "3_incremental": "n/a (baseline)",
+    "4_random_p95": false,
+    "5_perturb_trunc": false,
+    "6_risk_skips_n": false,
+    "7_folds_ge5": false
+   },
+   "proposed_label": "DATA BLOCKED (gap-skips > 5%)  [proposal; the Validator decides]"
+  },
+  "A1-1h": {
+   "IS": {
+    "n": 33,
+    "gross_mean_pct": 0.21294153588173073,
+    "net_base_mean_pct": 0.012691106860912172,
+    "net_stress_mean_pct": -0.18731132344574597,
+    "net_base_usd": 0.11433089011691694,
+    "net_stress_usd": -1.2842694021830832,
+    "net_stress_usd_mean": -0.03891725461160858,
+    "funding_usd": -0.0017565175830735716,
+    "win_rate": 0.30303030303030304,
+    "avg_win_usd": 0.21393080165219303,
+    "avg_loss_usd": -0.14885119211760922,
+    "pf": 0.6248750224936159,
+    "maxdd_usd": 2.013635904600008,
+    "maxdd_pct_of_100": 2.013635904600008,
+    "worst_trade_usd": -0.28966890239999943,
+    "sum_gains_usd": 2.1393080165219303,
+    "breaches_gt_050": 0,
+    "exits": {
+     "time": 17,
+     "thesis_vwap": 12,
+     "stop": 3,
+     "regime_lost": 1
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 16,
+      "net_stress_mean_pct": -0.18224922690691533
+     },
+     "LONG(trend-up)": {
+      "n": 17,
+      "net_stress_mean_pct": -0.19207564959993942
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 0.6567,
+    "ci95_base_pct": [
+     -0.20273246314698795,
+     0.2053245703842195
+    ],
+    "p_stress": 0.9574,
+    "ci95_stress_pct": [
+     -0.4028885204607119,
+     0.005582230570495113
+    ]
+   },
+   "OOS": {
+    "n": 3,
+    "gross_mean_pct": -0.3758702257334582,
+    "net_base_mean_pct": -0.5757326008643379,
+    "net_stress_mean_pct": -0.7755949759952174,
+    "net_base_usd": -0.37819249000000077,
+    "net_stress_usd": -0.5074749800000007,
+    "net_stress_usd_mean": -0.16915832666666689,
+    "funding_usd": 0.0,
+    "win_rate": 0.0,
+    "avg_win_usd": null,
+    "avg_loss_usd": -0.16915832666666689,
+    "pf": 0.0,
+    "maxdd_usd": 0.5074749799999978,
+    "maxdd_pct_of_100": 0.5074749799999978,
+    "worst_trade_usd": -0.2580955999999981,
+    "sum_gains_usd": 0.0,
+    "breaches_gt_050": 0,
+    "exits": {
+     "thesis_vwap": 2,
+     "time": 1
+    },
+    "per_side": {
+     "SHORT(trend-down)": {
+      "n": 2,
+      "net_stress_mean_pct": -0.5790413854946451
+     },
+     "LONG(trend-up)": {
+      "n": 1,
+      "net_stress_mean_pct": -1.168702156996362
+     }
+    },
+    "gaps_gt_1_5pct": [],
+    "gap_stops": [],
+    "max_gap_beyond_stop": 0.0,
+    "p_base": 1.0,
+    "ci95_base_pct": [
+     -0.5757326008643379,
+     -0.5757326008643379
+    ],
+    "p_stress": 1.0,
+    "ci95_stress_pct": [
+     -0.7755949759952174,
+     -0.7755949759952174
+    ]
+   },
+   "folds": {
+    "2024Q3": {
+     "n": 2,
+     "net_stress_mean_pct": -0.7775666715822894,
+     "net_stress_usd": -0.33771193999999854
+    },
+    "2024Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2025Q3": {
+     "n": 1,
+     "net_stress_mean_pct": -0.7716515848210733,
+     "net_stress_usd": -0.1697630400000022
+    },
+    "2025Q4": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q1": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q2": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    },
+    "2026Q3": {
+     "n": 0,
+     "net_stress_mean_pct": null,
+     "net_stress_usd": 0.0
+    }
+   },
+   "losing_months_OOS": {
+    "2024-07": -0.2580955999999981,
+    "2024-09": -0.07961634000000047,
+    "2025-08": -0.1697630400000022
+   },
+   "skips_IS": {
+    "in_position": 8,
+    "excluded_day": 0,
+    "funding_window": 6,
+    "trade_id_gap": 40,
+    "size_skip": 0,
+    "data_gap": 0,
+    "missing_mark": 0,
+    "missing_inputs": 0
+   },
+   "signals_IS": 87,
+   "skips_OOS": {
+    "in_position": 1,
+    "excluded_day": 0,
+    "funding_window": 0,
+    "trade_id_gap": 92,
+    "size_skip": 0,
+    "data_gap": 0,
+    "missing_mark": 0,
+    "missing_inputs": 0
+   },
+   "signals_OOS": 96,
+   "gap_skip_rate_OOS": 0.968421052631579,
+   "size_skip_rate_OOS": 0.0,
+   "skip_rate_denominator": "OOS signals in entry hours not blocked by an open position",
+   "folds_positive": 0,
+   "random": {
+    "seeds": 1000,
+    "mean_pct": -0.39090029686380534,
+    "p95_pct": -0.13556219664806188,
+    "strategy_percentile": 1.0999999999999999,
+    "beats_p95": false
+   },
+   "perturb_plus1": {
+    "n": 6,
+    "net_stress_mean_pct": -0.9680659605987021,
+    "material_improvement": false
+   },
+   "holm_p": 1,
+   "gates": {
+    "1_oos_mean_gt0_and_holm": false,
+    "2_is_mean_gt0": false,
+    "3_incremental": false,
+    "4_random_p95": false,
+    "5_perturb_trunc": true,
+    "6_risk_skips_n": false,
+    "7_folds_ge5": false
+   },
+   "proposed_label": "DATA BLOCKED (gap-skips > 5%)  [proposal; the Validator decides]"
+  }
+ },
+ "label_note": "Labels are proposals only. The Validator decides."
+}

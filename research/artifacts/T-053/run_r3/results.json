@@ -1,0 +1,13 @@
+{
+ "prereg_sha256": "851bc6e4cfdc65e5b96aabed1832af5ab3b03cb7229f748565594e769bf09d17",
+ "metrics_file_check": {
+  "files": 1765,
+  "fail_files": [
+   "metrics__ETHUSDT-metrics-2024-02-16.zip"
+  ],
+  "dups_dropped_total": 0,
+  "dups_per_file": {}
+ },
+ "label": "DATA BLOCKED",
+ "blocked_reason": "metrics first/last check failed in 1 files"
+}

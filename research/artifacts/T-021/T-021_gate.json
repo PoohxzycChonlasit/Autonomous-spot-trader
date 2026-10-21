@@ -1,0 +1,1744 @@
+{
+ "task": "T-021",
+ "strategy": "H6-NR7BO",
+ "IS": [
+  "2023-01-01",
+  "2024-12-31"
+ ],
+ "no_pnl": true,
+ "symbols": {
+  "BTCUSDT": {
+   "nr7_days_IS": 102,
+   "entries": 54,
+   "no_breakout": 46,
+   "breakout_last_hour_skipped": 2,
+   "exits_stop": 12,
+   "exits_time": 42,
+   "mean_abs_move_pct": 1.217,
+   "median_abs_move_pct": 0.741,
+   "expected_oos_trades": 47.2,
+   "pass_move_gt_0.60pct": true,
+   "pass_oos_ge_30": true,
+   "gate_pass": true,
+   "max_data_ts": "2024-12-31 23:45:00",
+   "trades": [
+    {
+     "date": "2023-01-02",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-02 03:00:00",
+     "fill": 16662.38,
+     "stop": 16499.01,
+     "exit": 16672.87,
+     "exit_kind": "time",
+     "abs_move": 0.0006295619233265573
+    },
+    {
+     "date": "2023-01-06",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-06 19:00:00",
+     "fill": 16945.6,
+     "stop": 16753.0,
+     "exit": 16950.65,
+     "exit_kind": "time",
+     "abs_move": 0.000298012463412503
+    },
+    {
+     "date": "2023-01-08",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-08 15:00:00",
+     "fill": 17000.43,
+     "stop": 16908.0,
+     "exit": 17127.83,
+     "exit_kind": "time",
+     "abs_move": 0.007493928094760041
+    },
+    {
+     "date": "2023-01-27",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-01-29",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-29 01:00:00",
+     "fill": 23231.22,
+     "stop": 22878.46,
+     "exit": 23742.3,
+     "exit_kind": "time",
+     "abs_move": 0.021999705568626963
+    },
+    {
+     "date": "2023-02-05",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-02-12",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-02-12 09:00:00",
+     "fill": 21907.0,
+     "stop": 21599.78,
+     "exit": 21783.54,
+     "exit_kind": "time",
+     "abs_move": 0.005635641575752003
+    },
+    {
+     "date": "2023-02-19",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-02-19 15:00:00",
+     "fill": 25071.89,
+     "stop": 24430.0,
+     "exit": 24430.0,
+     "exit_kind": "stop",
+     "abs_move": 0.025601978949333276
+    },
+    {
+     "date": "2023-02-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-02-26 02:00:00",
+     "fill": 23237.29,
+     "stop": 22722.0,
+     "exit": 23554.85,
+     "exit_kind": "time",
+     "abs_move": 0.013665965351381235
+    },
+    {
+     "date": "2023-03-05",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-03-05 01:00:00",
+     "fill": 22591.14,
+     "stop": 22157.08,
+     "exit": 22430.24,
+     "exit_kind": "time",
+     "abs_move": 0.007122261205056399
+    },
+    {
+     "date": "2023-03-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-03-26 11:00:00",
+     "fill": 27865.96,
+     "stop": 27156.09,
+     "exit": 27968.05,
+     "exit_kind": "time",
+     "abs_move": 0.0036636096513452308
+    },
+    {
+     "date": "2023-04-02",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-07",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-08",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-04-08 05:00:00",
+     "fill": 28140.91,
+     "stop": 27766.94,
+     "exit": 27938.38,
+     "exit_kind": "time",
+     "abs_move": 0.007196995406331879
+    },
+    {
+     "date": "2023-04-09",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-04-09 21:00:00",
+     "fill": 28437.2,
+     "stop": 27859.02,
+     "exit": 28323.76,
+     "exit_kind": "time",
+     "abs_move": 0.003989140984344532
+    },
+    {
+     "date": "2023-04-16",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-24",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-30",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-04-30 15:00:00",
+     "fill": 29655.18,
+     "stop": 29031.0,
+     "exit": 29233.21,
+     "exit_kind": "time",
+     "abs_move": 0.014229217290200267
+    },
+    {
+     "date": "2023-05-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-05-10 12:00:00",
+     "fill": 28175.27,
+     "stop": 27353.0,
+     "exit": 27353.0,
+     "exit_kind": "stop",
+     "abs_move": 0.029184103648341272
+    },
+    {
+     "date": "2023-05-14",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-05-14 15:00:00",
+     "fill": 27082.01,
+     "stop": 26692.03,
+     "exit": 26917.62,
+     "exit_kind": "time",
+     "abs_move": 0.006070081208891047
+    },
+    {
+     "date": "2023-05-21",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-05-21 00:00:00",
+     "fill": 27237.76,
+     "stop": 26825.11,
+     "exit": 26825.11,
+     "exit_kind": "stop",
+     "abs_move": 0.015149924222843503
+    },
+    {
+     "date": "2023-05-28",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-05-28 00:00:00",
+     "fill": 27124.3,
+     "stop": 26551.0,
+     "exit": 28065.0,
+     "exit_kind": "time",
+     "abs_move": 0.03468107932739281
+    },
+    {
+     "date": "2023-06-04",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-06-13",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-06-13 02:00:00",
+     "fill": 26125.49,
+     "stop": 25602.11,
+     "exit": 25934.25,
+     "exit_kind": "time",
+     "abs_move": 0.0073200540927654024
+    },
+    {
+     "date": "2023-06-19",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-06-19 20:00:00",
+     "fill": 26724.0,
+     "stop": 26255.85,
+     "exit": 26844.35,
+     "exit_kind": "time",
+     "abs_move": 0.004503442598413357
+    },
+    {
+     "date": "2023-07-02",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-07-09",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-07-16",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-07-16 14:00:00",
+     "fill": 30406.15,
+     "stop": 30200.0,
+     "exit": 30200.0,
+     "exit_kind": "stop",
+     "abs_move": 0.006779878412755362
+    },
+    {
+     "date": "2023-07-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-07-26 18:00:00",
+     "fill": 29377.5,
+     "stop": 29047.65,
+     "exit": 29351.96,
+     "exit_kind": "time",
+     "abs_move": 0.0008693728193345544
+    },
+    {
+     "date": "2023-07-30",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-08-06",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-08-13",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-08-21",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-08-27",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-08-27 14:00:00",
+     "fill": 26158.96,
+     "stop": 25985.92,
+     "exit": 26101.77,
+     "exit_kind": "time",
+     "abs_move": 0.0021862489946082985
+    },
+    {
+     "date": "2023-09-10",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-09-17",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-09-18",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-09-18 02:00:00",
+     "fill": 26663.12,
+     "stop": 26399.0,
+     "exit": 26762.51,
+     "exit_kind": "time",
+     "abs_move": 0.0037276207735628623
+    },
+    {
+     "date": "2023-09-24",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-09-24 17:00:00",
+     "fill": 26673.07,
+     "stop": 26509.0,
+     "exit": 26509.0,
+     "exit_kind": "stop",
+     "abs_move": 0.006151147955597152
+    },
+    {
+     "date": "2023-10-01",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-10-01 06:00:00",
+     "fill": 27128.85,
+     "stop": 26886.31,
+     "exit": 27992.57,
+     "exit_kind": "time",
+     "abs_move": 0.031837693083193765
+    },
+    {
+     "date": "2023-10-08",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-10-08 03:00:00",
+     "fill": 28064.87,
+     "stop": 27842.08,
+     "exit": 27842.08,
+     "exit_kind": "stop",
+     "abs_move": 0.00793839415611037
+    },
+    {
+     "date": "2023-10-15",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-10-15 18:00:00",
+     "fill": 27056.4,
+     "stop": 26789.0,
+     "exit": 27154.15,
+     "exit_kind": "time",
+     "abs_move": 0.003612823583329637
+    },
+    {
+     "date": "2023-11-05",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-11-05 03:00:00",
+     "fill": 35277.02,
+     "stop": 34585.18,
+     "exit": 34585.18,
+     "exit_kind": "stop",
+     "abs_move": 0.019611633862497358
+    },
+    {
+     "date": "2023-11-07",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-11-07 18:00:00",
+     "fill": 35383.04,
+     "stop": 34725.9,
+     "exit": 35399.12,
+     "exit_kind": "time",
+     "abs_move": 0.00045445501573640213
+    },
+    {
+     "date": "2023-11-13",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-11-26",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-12-10",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-12-11",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-12-22",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-12-24",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-01-01",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-01-01 18:00:00",
+     "fill": 43262.01,
+     "stop": 41965.84,
+     "exit": 44179.55,
+     "exit_kind": "time",
+     "abs_move": 0.02120890823149458
+    },
+    {
+     "date": "2024-01-07",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-01-07 13:00:00",
+     "fill": 44409.31,
+     "stop": 43397.05,
+     "exit": 43929.02,
+     "exit_kind": "time",
+     "abs_move": 0.01081507458683778
+    },
+    {
+     "date": "2024-01-14",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-01-21",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-01-22",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-02-04",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-02-17",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-02-20",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-02-20 13:00:00",
+     "fill": 52840.14,
+     "stop": 51677.0,
+     "exit": 51677.0,
+     "exit_kind": "stop",
+     "abs_move": 0.02201243221535748
+    },
+    {
+     "date": "2024-02-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-02-26 15:00:00",
+     "fill": 53256.62,
+     "stop": 51279.8,
+     "exit": 54476.47,
+     "exit_kind": "time",
+     "abs_move": 0.022905133671644925
+    },
+    {
+     "date": "2024-03-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-03-10 01:00:00",
+     "fill": 69043.66,
+     "stop": 67861.1,
+     "exit": 68955.88,
+     "exit_kind": "time",
+     "abs_move": 0.001271369449417931
+    },
+    {
+     "date": "2024-03-27",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-03-30",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-03-31",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-03-31 05:00:00",
+     "fill": 70345.63,
+     "stop": 69540.0,
+     "exit": 71280.01,
+     "exit_kind": "time",
+     "abs_move": 0.013282701427224264
+    },
+    {
+     "date": "2024-04-08",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-04-08 07:00:00",
+     "fill": 71272.0,
+     "stop": 68824.0,
+     "exit": 71620.0,
+     "exit_kind": "time",
+     "abs_move": 0.004882702884723314
+    },
+    {
+     "date": "2024-04-21",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-04-22",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-04-22 03:00:00",
+     "fill": 65703.49,
+     "stop": 64237.5,
+     "exit": 66819.32,
+     "exit_kind": "time",
+     "abs_move": 0.016982811719742766
+    },
+    {
+     "date": "2024-04-24",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-05-06",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-05-06 08:00:00",
+     "fill": 65231.99,
+     "stop": 62822.17,
+     "exit": 62822.17,
+     "exit_kind": "stop",
+     "abs_move": 0.036942303921741464
+    },
+    {
+     "date": "2024-05-12",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-05-12 17:00:00",
+     "fill": 61616.3,
+     "stop": 60487.09,
+     "exit": 61483.99,
+     "exit_kind": "time",
+     "abs_move": 0.0021473214068356093
+    },
+    {
+     "date": "2024-05-19",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-05-26",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-06-02",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-02 11:00:00",
+     "fill": 68251.53,
+     "stop": 67428.44,
+     "exit": 67428.44,
+     "exit_kind": "stop",
+     "abs_move": 0.012059656391585603
+    },
+    {
+     "date": "2024-06-09",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-09 12:00:00",
+     "fill": 69712.96,
+     "stop": 69168.02,
+     "exit": 69648.14,
+     "exit_kind": "time",
+     "abs_move": 0.0009298127636526548
+    },
+    {
+     "date": "2024-06-16",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-16 10:00:00",
+     "fill": 66716.31,
+     "stop": 65857.1,
+     "exit": 66676.87,
+     "exit_kind": "time",
+     "abs_move": 0.0005911597928602815
+    },
+    {
+     "date": "2024-06-23",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-06-30",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-30 07:00:00",
+     "fill": 61528.01,
+     "stop": 60383.77,
+     "exit": 62772.01,
+     "exit_kind": "time",
+     "abs_move": 0.020218433848258704
+    },
+    {
+     "date": "2024-07-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-10 04:00:00",
+     "fill": 59347.43,
+     "stop": 56289.45,
+     "exit": 57725.85,
+     "exit_kind": "time",
+     "abs_move": 0.027323508364220688
+    },
+    {
+     "date": "2024-07-13",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-13 09:00:00",
+     "fill": 58678.02,
+     "stop": 56542.47,
+     "exit": 59204.02,
+     "exit_kind": "time",
+     "abs_move": 0.008964174319447044
+    },
+    {
+     "date": "2024-07-19",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-19 13:00:00",
+     "fill": 65555.31,
+     "stop": 63238.48,
+     "exit": 66660.0,
+     "exit_kind": "time",
+     "abs_move": 0.01685126651067629
+    },
+    {
+     "date": "2024-07-21",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-21 20:00:00",
+     "fill": 67812.93,
+     "stop": 66222.46,
+     "exit": 68165.34,
+     "exit_kind": "time",
+     "abs_move": 0.0051967965401289035
+    },
+    {
+     "date": "2024-07-29",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-29 00:00:00",
+     "fill": 68714.01,
+     "stop": 67066.66,
+     "exit": 67066.66,
+     "exit_kind": "stop",
+     "abs_move": 0.023974004718979307
+    },
+    {
+     "date": "2024-08-10",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-08-11",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-08-18",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-08-18 02:00:00",
+     "fill": 60125.99,
+     "stop": 58785.05,
+     "exit": 58785.05,
+     "exit_kind": "stop",
+     "abs_move": 0.022302169161788357
+    },
+    {
+     "date": "2024-08-25",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-01",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-08",
+     "signal": true,
+     "entered": false,
+     "reason": "breakout_on_last_hour"
+    },
+    {
+     "date": "2024-09-15",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-22",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-09-22 22:00:00",
+     "fill": 63881.5,
+     "stop": 62758.0,
+     "exit": 63578.76,
+     "exit_kind": "time",
+     "abs_move": 0.004739087216173664
+    },
+    {
+     "date": "2024-09-29",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-30",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-10-13",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-10-20",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-10-20 20:00:00",
+     "fill": 68781.98,
+     "stop": 68010.0,
+     "exit": 69031.99,
+     "exit_kind": "time",
+     "abs_move": 0.0036348183056086687
+    },
+    {
+     "date": "2024-10-27",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-10-27 13:00:00",
+     "fill": 67682.78,
+     "stop": 66439.9,
+     "exit": 68021.7,
+     "exit_kind": "time",
+     "abs_move": 0.005007477529735012
+    },
+    {
+     "date": "2024-11-03",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-11-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-11-10 02:00:00",
+     "fill": 77397.99,
+     "stop": 75714.66,
+     "exit": 80370.01,
+     "exit_kind": "time",
+     "abs_move": 0.038399188402696106
+    },
+    {
+     "date": "2024-11-17",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-11-24",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-01",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-12-01 21:00:00",
+     "fill": 97767.61,
+     "stop": 96092.01,
+     "exit": 97185.18,
+     "exit_kind": "time",
+     "abs_move": 0.005957289945003335
+    },
+    {
+     "date": "2024-12-08",
+     "signal": true,
+     "entered": false,
+     "reason": "breakout_on_last_hour"
+    },
+    {
+     "date": "2024-12-15",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-12-15 11:00:00",
+     "fill": 102741.56,
+     "stop": 100609.41,
+     "exit": 104463.99,
+     "exit_kind": "time",
+     "abs_move": 0.016764686072510554
+    },
+    {
+     "date": "2024-12-26",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-29",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    }
+   ]
+  },
+  "ETHUSDT": {
+   "nr7_days_IS": 97,
+   "entries": 47,
+   "no_breakout": 50,
+   "breakout_last_hour_skipped": 0,
+   "exits_stop": 9,
+   "exits_time": 38,
+   "mean_abs_move_pct": 1.402,
+   "median_abs_move_pct": 0.983,
+   "expected_oos_trades": 41.1,
+   "pass_move_gt_0.60pct": true,
+   "pass_oos_ge_30": true,
+   "gate_pass": true,
+   "max_data_ts": "2024-12-31 23:45:00",
+   "trades": [
+    {
+     "date": "2023-01-01",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-01-02",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-02 07:00:00",
+     "fill": 1215.24,
+     "stop": 1190.57,
+     "exit": 1214.0,
+     "exit_kind": "time",
+     "abs_move": 0.0010203745762154054
+    },
+    {
+     "date": "2023-01-08",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-08 15:00:00",
+     "fill": 1274.25,
+     "stop": 1261.3,
+     "exit": 1290.16,
+     "exit_kind": "time",
+     "abs_move": 0.01248577594663534
+    },
+    {
+     "date": "2023-01-27",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-01-29",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-01-29 10:00:00",
+     "fill": 1611.85,
+     "stop": 1555.99,
+     "exit": 1644.72,
+     "exit_kind": "time",
+     "abs_move": 0.020392716443837902
+    },
+    {
+     "date": "2023-02-01",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-02-01 19:00:00",
+     "fill": 1634.99,
+     "stop": 1561.63,
+     "exit": 1641.68,
+     "exit_kind": "time",
+     "abs_move": 0.004091768145370953
+    },
+    {
+     "date": "2023-02-12",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-02-12 16:00:00",
+     "fill": 1544.43,
+     "stop": 1505.0,
+     "exit": 1505.0,
+     "exit_kind": "stop",
+     "abs_move": 0.02553045460137401
+    },
+    {
+     "date": "2023-02-19",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-03-05",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-03-05 01:00:00",
+     "fill": 1582.11,
+     "stop": 1549.12,
+     "exit": 1564.58,
+     "exit_kind": "time",
+     "abs_move": 0.011080139813287303
+    },
+    {
+     "date": "2023-03-17",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-03-17 01:00:00",
+     "fill": 1719.92,
+     "stop": 1632.18,
+     "exit": 1789.27,
+     "exit_kind": "time",
+     "abs_move": 0.04032164286711004
+    },
+    {
+     "date": "2023-03-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-03-26 08:00:00",
+     "fill": 1777.01,
+     "stop": 1713.09,
+     "exit": 1773.88,
+     "exit_kind": "time",
+     "abs_move": 0.0017613856984484508
+    },
+    {
+     "date": "2023-04-02",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-09",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-16",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-04-16 18:00:00",
+     "fill": 2133.05,
+     "stop": 2071.13,
+     "exit": 2118.67,
+     "exit_kind": "time",
+     "abs_move": 0.00674152035817262
+    },
+    {
+     "date": "2023-04-23",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-24",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-04-30",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-04-30 15:00:00",
+     "fill": 1920.29,
+     "stop": 1883.05,
+     "exit": 1883.05,
+     "exit_kind": "stop",
+     "abs_move": 0.019392904196761953
+    },
+    {
+     "date": "2023-05-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-05-10 12:00:00",
+     "fill": 1877.1,
+     "stop": 1830.99,
+     "exit": 1830.99,
+     "exit_kind": "stop",
+     "abs_move": 0.02456448777369341
+    },
+    {
+     "date": "2023-05-21",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-05-28",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-05-28 00:00:00",
+     "fill": 1853.06,
+     "stop": 1812.18,
+     "exit": 1908.64,
+     "exit_kind": "time",
+     "abs_move": 0.029993632154382565
+    },
+    {
+     "date": "2023-06-04",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-06-19",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-07-02",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-07-09",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-07-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-07-10 18:00:00",
+     "fill": 1890.8,
+     "stop": 1856.15,
+     "exit": 1880.4,
+     "exit_kind": "time",
+     "abs_move": 0.0055003173259995045
+    },
+    {
+     "date": "2023-07-16",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-07-30",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-08-06",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-08-13",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-08-13 18:00:00",
+     "fill": 1857.02,
+     "stop": 1846.08,
+     "exit": 1846.08,
+     "exit_kind": "stop",
+     "abs_move": 0.005891158953592344
+    },
+    {
+     "date": "2023-08-27",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-08-27 14:00:00",
+     "fill": 1658.36,
+     "stop": 1644.0,
+     "exit": 1658.33,
+     "exit_kind": "time",
+     "abs_move": 1.809016136422292e-05
+    },
+    {
+     "date": "2023-09-10",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-09-17",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-09-24",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-10-04",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-10-08",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-10-15",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-10-15 18:00:00",
+     "fill": 1564.98,
+     "stop": 1544.55,
+     "exit": 1557.77,
+     "exit_kind": "time",
+     "abs_move": 0.004607087630512873
+    },
+    {
+     "date": "2023-10-29",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-10-29 22:00:00",
+     "fill": 1805.13,
+     "stop": 1770.0,
+     "exit": 1795.14,
+     "exit_kind": "time",
+     "abs_move": 0.005534227451762482
+    },
+    {
+     "date": "2023-11-09",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-11-09 02:00:00",
+     "fill": 1917.82,
+     "stop": 1872.51,
+     "exit": 2121.32,
+     "exit_kind": "time",
+     "abs_move": 0.10611006246675926
+    },
+    {
+     "date": "2023-11-24",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-11-24 09:00:00",
+     "fill": 2113.83,
+     "stop": 2040.35,
+     "exit": 2080.84,
+     "exit_kind": "time",
+     "abs_move": 0.015606742264041944
+    },
+    {
+     "date": "2023-11-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2023-11-26 09:00:00",
+     "fill": 2090.73,
+     "stop": 2065.3,
+     "exit": 2065.3,
+     "exit_kind": "stop",
+     "abs_move": 0.012163215718911498
+    },
+    {
+     "date": "2023-12-09",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-12-17",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2023-12-26",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-01-07",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-01-16",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-01-16 15:00:00",
+     "fill": 2559.44,
+     "stop": 2470.92,
+     "exit": 2587.4,
+     "exit_kind": "time",
+     "abs_move": 0.010924264682899398
+    },
+    {
+     "date": "2024-01-21",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-01-22",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-02-04",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-02-11",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-02-11 03:00:00",
+     "fill": 2529.02,
+     "stop": 2471.57,
+     "exit": 2507.21,
+     "exit_kind": "time",
+     "abs_move": 0.008623893840301756
+    },
+    {
+     "date": "2024-03-03",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-03-03 16:00:00",
+     "fill": 3480.51,
+     "stop": 3390.01,
+     "exit": 3487.81,
+     "exit_kind": "time",
+     "abs_move": 0.002097393772751616
+    },
+    {
+     "date": "2024-03-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-03-10 06:00:00",
+     "fill": 3943.0,
+     "stop": 3870.01,
+     "exit": 3870.01,
+     "exit_kind": "stop",
+     "abs_move": 0.018511285822977373
+    },
+    {
+     "date": "2024-03-22",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-03-24",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-03-24 22:00:00",
+     "fill": 3458.79,
+     "stop": 3270.08,
+     "exit": 3454.98,
+     "exit_kind": "time",
+     "abs_move": 0.0011015412904512693
+    },
+    {
+     "date": "2024-03-27",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-03-31",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-03-31 05:00:00",
+     "fill": 3618.22,
+     "stop": 3485.0,
+     "exit": 3645.29,
+     "exit_kind": "time",
+     "abs_move": 0.007481579340117562
+    },
+    {
+     "date": "2024-04-07",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-04-07 05:00:00",
+     "fill": 3400.0,
+     "stop": 3306.68,
+     "exit": 3454.2,
+     "exit_kind": "time",
+     "abs_move": 0.01594117647058818
+    },
+    {
+     "date": "2024-04-17",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-04-22",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-04-22 05:00:00",
+     "fill": 3231.97,
+     "stop": 3116.49,
+     "exit": 3200.2,
+     "exit_kind": "time",
+     "abs_move": 0.00982991797572378
+    },
+    {
+     "date": "2024-04-27",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-04-27 17:00:00",
+     "fill": 3257.75,
+     "stop": 3102.0,
+     "exit": 3255.56,
+     "exit_kind": "time",
+     "abs_move": 0.0006722431125777161
+    },
+    {
+     "date": "2024-05-05",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-05-12",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-05-13",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-05-13 08:00:00",
+     "fill": 2985.6,
+     "stop": 2901.17,
+     "exit": 2950.99,
+     "exit_kind": "time",
+     "abs_move": 0.01159230975348343
+    },
+    {
+     "date": "2024-05-26",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-05-26 07:00:00",
+     "fill": 3801.19,
+     "stop": 3709.03,
+     "exit": 3826.47,
+     "exit_kind": "time",
+     "abs_move": 0.006650548907052725
+    },
+    {
+     "date": "2024-06-02",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-02 00:00:00",
+     "fill": 3835.47,
+     "stop": 3752.67,
+     "exit": 3752.67,
+     "exit_kind": "stop",
+     "abs_move": 0.02158796705488499
+    },
+    {
+     "date": "2024-06-09",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-09 21:00:00",
+     "fill": 3714.71,
+     "stop": 3660.08,
+     "exit": 3706.4,
+     "exit_kind": "time",
+     "abs_move": 0.0022370521521195316
+    },
+    {
+     "date": "2024-06-22",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-06-23",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-06-30",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-06-30 17:00:00",
+     "fill": 3414.36,
+     "stop": 3371.86,
+     "exit": 3438.16,
+     "exit_kind": "time",
+     "abs_move": 0.006970559636359296
+    },
+    {
+     "date": "2024-07-10",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-10 04:00:00",
+     "fill": 3118.79,
+     "stop": 3004.0,
+     "exit": 3101.05,
+     "exit_kind": "time",
+     "abs_move": 0.005688103399074571
+    },
+    {
+     "date": "2024-07-14",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-14 08:00:00",
+     "fill": 3212.39,
+     "stop": 3113.37,
+     "exit": 3245.08,
+     "exit_kind": "time",
+     "abs_move": 0.01017622393295959
+    },
+    {
+     "date": "2024-07-21",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-07-29",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-07-29 00:00:00",
+     "fill": 3289.71,
+     "stop": 3198.11,
+     "exit": 3317.66,
+     "exit_kind": "time",
+     "abs_move": 0.008496189633736656
+    },
+    {
+     "date": "2024-08-11",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-08-11 03:00:00",
+     "fill": 2646.6,
+     "stop": 2576.49,
+     "exit": 2576.49,
+     "exit_kind": "stop",
+     "abs_move": 0.026490591702561826
+    },
+    {
+     "date": "2024-08-18",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-08-18 02:00:00",
+     "fill": 2631.1,
+     "stop": 2587.5,
+     "exit": 2612.15,
+     "exit_kind": "time",
+     "abs_move": 0.007202310820569275
+    },
+    {
+     "date": "2024-08-26",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-01",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-08",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-11",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-13",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-09-13 15:00:00",
+     "fill": 2410.64,
+     "stop": 2315.39,
+     "exit": 2439.19,
+     "exit_kind": "time",
+     "abs_move": 0.011843327912919466
+    },
+    {
+     "date": "2024-09-15",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-25",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-29",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-09-30",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-10-06",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-10-06 12:00:00",
+     "fill": 2429.86,
+     "stop": 2390.05,
+     "exit": 2440.03,
+     "exit_kind": "time",
+     "abs_move": 0.0041854263208580215
+    },
+    {
+     "date": "2024-10-14",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-10-14 03:00:00",
+     "fill": 2532.0,
+     "stop": 2436.4,
+     "exit": 2629.79,
+     "exit_kind": "time",
+     "abs_move": 0.03862164296998419
+    },
+    {
+     "date": "2024-10-20",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-10-20 14:00:00",
+     "fill": 2711.0,
+     "stop": 2631.02,
+     "exit": 2746.91,
+     "exit_kind": "time",
+     "abs_move": 0.013246034673552141
+    },
+    {
+     "date": "2024-11-03",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-11-16",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-11-16 03:00:00",
+     "fill": 3154.77,
+     "stop": 3014.5,
+     "exit": 3132.87,
+     "exit_kind": "time",
+     "abs_move": 0.006941868979355101
+    },
+    {
+     "date": "2024-11-29",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-11-30",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-11-30 03:00:00",
+     "fill": 3657.12,
+     "stop": 3534.28,
+     "exit": 3703.6,
+     "exit_kind": "time",
+     "abs_move": 0.012709454434090219
+    },
+    {
+     "date": "2024-12-02",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-08",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-23",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-12-23 20:00:00",
+     "fill": 3452.37,
+     "stop": 3221.1,
+     "exit": 3422.53,
+     "exit_kind": "time",
+     "abs_move": 0.008643337765071441
+    },
+    {
+     "date": "2024-12-25",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-26",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-29",
+     "signal": true,
+     "entered": false,
+     "reason": "no_breakout"
+    },
+    {
+     "date": "2024-12-30",
+     "signal": true,
+     "entered": true,
+     "breakout_hour_utc": "2024-12-30 01:00:00",
+     "fill": 3421.01,
+     "stop": 3326.17,
+     "exit": 3326.17,
+     "exit_kind": "stop",
+     "abs_move": 0.027722807007287364
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+LABEL: ENGINEERING_TEST (T-040, mock only, run 2026-10-16 22:44:21 +07)
+=== T-040 new tests (lifecycle_v3) ===
+test_1_unauthorized_clear_denied (__main__.T040.test_1_unauthorized_clear_denied) ... ok
+test_2_forged_role_or_mismatch_denied (__main__.T040.test_2_forged_role_or_mismatch_denied) ... ok
+test_3_old_approval_reuse_denied (__main__.T040.test_3_old_approval_reuse_denied) ... ok
+test_4_restart_while_halted_stays_halted (__main__.T040.test_4_restart_while_halted_stays_halted) ... ok
+test_5_valid_clear_after_restart_resumes_safely (__main__.T040.test_5_valid_clear_after_restart_resumes_safely) ... ok
+test_6_execution_cannot_write_approvals (__main__.T040.test_6_execution_cannot_write_approvals) ... ok
+test_7_hold_resolution_needs_matching_approval_once (__main__.T040.test_7_hold_resolution_needs_matching_approval_once) ... ok
+test_8_socket_blocked (__main__.T040.test_8_socket_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.022s
+
+OK
+
+=== T-039 9 tests vs untouched lifecycle_v2 ===
+test_A_partial_fill_then_cancel_keeps_executedQty (__main__.T039.test_A_partial_fill_then_cancel_keeps_executedQty) ... ok
+test_B_opening_plus_buy_minus_sell_reconciles (__main__.T039.test_B_opening_plus_buy_minus_sell_reconciles) ... ok
+test_C2_expected_mismatch_also_halts (__main__.T039.test_C2_expected_mismatch_also_halts) ... ok
+test_C_mismatch_hard_stops_new_orders (__main__.T039.test_C_mismatch_hard_stops_new_orders) ... ok
+test_D2_never_not_placed_before_bound (__main__.T039.test_D2_never_not_placed_before_bound) ... ok
+test_D_timeout_then_2013_then_found_bounded_no_resubmit (__main__.T039.test_D_timeout_then_2013_then_found_bounded_no_resubmit) ... ok
+test_E2_crash_mid_submit_recover_holds (__main__.T039.test_E2_crash_mid_submit_recover_holds) ... ok
+test_E_exhausted_goes_unknown_hold_and_escalates (__main__.T039.test_E_exhausted_goes_unknown_hold_and_escalates) ... ok
+test_G_socket_blocked (__main__.T039.test_G_socket_blocked) ... ok
+Ran 9 tests in 0.004s
+OK
+
+=== T-039 9 tests vs lifecycle_v3 (regression) ===
+test_A_partial_fill_then_cancel_keeps_executedQty (__main__.T039.test_A_partial_fill_then_cancel_keeps_executedQty) ... ok
+test_B_opening_plus_buy_minus_sell_reconciles (__main__.T039.test_B_opening_plus_buy_minus_sell_reconciles) ... ok
+test_C2_expected_mismatch_also_halts (__main__.T039.test_C2_expected_mismatch_also_halts) ... ok
+test_C_mismatch_hard_stops_new_orders (__main__.T039.test_C_mismatch_hard_stops_new_orders) ... ok
+test_D2_never_not_placed_before_bound (__main__.T039.test_D2_never_not_placed_before_bound) ... ok
+test_D_timeout_then_2013_then_found_bounded_no_resubmit (__main__.T039.test_D_timeout_then_2013_then_found_bounded_no_resubmit) ... ok
+test_E2_crash_mid_submit_recover_holds (__main__.T039.test_E2_crash_mid_submit_recover_holds) ... ok
+test_E_exhausted_goes_unknown_hold_and_escalates (__main__.T039.test_E_exhausted_goes_unknown_hold_and_escalates) ... ERROR
+test_G_socket_blocked (__main__.T039.test_G_socket_blocked) ... ok
+    if row is None: raise PermissionError("no Risk approval record")
+PermissionError: no Risk approval record
+Ran 9 tests in 0.005s
+FAILED (errors=1)
+
+=== evidence integrity ===
+lifecycle.py: OK
+test_lifecycle.py: OK
+results.txt: OK
+README.md: OK
+lifecycle_v2.py: OK
+test_t039.py: OK
+results.txt: OK
+README.md: OK
+
+=== REPAIR ROUND 1 (incident PRE_T013_CONDITIONS): repro tests, run 2026-10-16 22:46:16 +07 ===
+--- LIFECYCLE_MODULE=lifecycle_v2 (../T-039) ---
+test_R1_halt_survives_restart (__main__.Repro.test_R1_halt_survives_restart) ... FAIL
+test_R2_reason_and_escalations_survive_restart (__main__.Repro.test_R2_reason_and_escalations_survive_restart) ... FAIL
+test_R3_string_approver_cannot_clear (__main__.Repro.test_R3_string_approver_cannot_clear) ... FAIL
+Ran 3 tests in 0.001s
+FAILED (failures=3)
+--- LIFECYCLE_MODULE=lifecycle_v3 (.) ---
+test_R1_halt_survives_restart (__main__.Repro.test_R1_halt_survives_restart) ... ok
+test_R2_reason_and_escalations_survive_restart (__main__.Repro.test_R2_reason_and_escalations_survive_restart) ... ok
+test_R3_string_approver_cannot_clear (__main__.Repro.test_R3_string_approver_cannot_clear) ... ok
+Ran 3 tests in 0.002s
+OK
+
+=== evidence integrity after round 1 ===
+lifecycle.py: OK
+test_lifecycle.py: OK
+results.txt: OK
+README.md: OK
+lifecycle_v2.py: OK
+test_t039.py: OK
+results.txt: OK
+README.md: OK
