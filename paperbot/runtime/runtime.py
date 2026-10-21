@@ -148,7 +148,7 @@ class Runtime:
         if self.risk_cfg.get("stop_min_pct") != self.risk_cfg.get("stop_max_pct"):
             raise RefuseStart("stop must be fixed (H2): stop_min_pct != stop_max_pct")
         try:
-            self.r3_digest = verify_risk_config()                            # r3 constants incl. AGG_RISK_CAP 0.66
+            self.r3_digest = verify_risk_config(symbols=self.cfg["allowed_symbols"])   # Futures limits + ETH only + core integrity
         except RiskConfigError as e:
             raise RefuseStart("verify_risk_config failed: %s" % e)
         self.entry_start, self.entry_end = hhmm(self.strat["entry_start_utc"]), hhmm(self.strat["entry_end_utc"])

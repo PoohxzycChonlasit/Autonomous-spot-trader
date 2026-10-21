@@ -1,10 +1,12 @@
-"""Risk wrapper over virtual_ledger_r3. Bounds are r3's, unchanged; the limit set is checksummed and
-compared with r3's constants at startup (fail closed on any mismatch)."""
+"""Risk wrapper over virtual_ledger_r3.
+Binding trading limits: futures/risk_config.json (sha-locked) within FUTURES_BOUNDS, ETHUSDT only, 1 position.
+RISK_LIMITS below mirror the r3 core constants and are checked only as a CORE-FILE INTEGRITY CHECK
+(verify_core_integrity), not as trading limits. Fail closed on any mismatch."""
 import hashlib, json, os
 from decimal import Decimal as D, ROUND_UP
 from .core import virtual_ledger_r3 as R3
 
-RISK_LIMITS = {
+RISK_LIMITS = {   # r3 core constants (integrity reference only; NOT the binding trading limits)
     "min_notional": "20", "max_notional_cap": "27.00", "min_stop_pct": "0.01", "max_stop_pct": "0.017",
     "max_open_positions": 1, "agg_risk_cap": "0.66", "max_loss_per_position": "0.50",
     "sizing_fees_rt": "0.0060", "sizing_slippage": "0.002",
@@ -63,19 +65,36 @@ def r3_limits():
             "sizing_slippage": str(R3.SIZING_SLIPPAGE)}
 
 
-def verify_risk_config(limits=None, futures_config=FUTURES_CONFIG):
-    """Binding check = Futures limits (verify_futures_config). The r3 limit-set digest / constant comparison is kept
-    as an integrity check of the byte-locked core copy (r3 constants are not the binding trading limits)."""
+ALLOWED_SYMBOLS = ("ETHUSDT",)   # Risk: ETHUSDT only (BTCUSDT infeasible under the $0.50 cap, H13)
+
+
+def verify_symbols(symbols):
+    syms = list(symbols)
+    if not syms or any(x not in ALLOWED_SYMBOLS for x in syms):
+        raise RiskConfigError("symbol not allowed (ETHUSDT only): %s" % syms)
+
+
+def verify_core_integrity(limits):
+    """CORE-FILE INTEGRITY CHECK (not a trading limit): the r3 limit-set digest and the constants of the byte-locked
+    paperbot/core/virtual_ledger_r3.py copy must match what was approved. The binding trading limits are the Futures
+    limits checked by verify_futures_config()."""
+    d = limits_digest(limits)
+    if d != RISK_LIMITS_SHA256:
+        raise RiskConfigError("core-file integrity: r3 limit-set checksum mismatch %s != %s" % (d, RISK_LIMITS_SHA256))
+    if limits != r3_limits():
+        raise RiskConfigError("core-file integrity: limit set differs from virtual_ledger_r3 constants")
+    return d
+
+
+def verify_risk_config(limits=None, futures_config=FUTURES_CONFIG, symbols=ALLOWED_SYMBOLS):
+    """Binding trading limits = Futures limits (verify_futures_config) + ETHUSDT-only symbols + single position.
+    Then the r3 core-file integrity check (verify_core_integrity), which is NOT a trading limit."""
     verify_futures_config(futures_config)
+    verify_symbols(symbols)
     limits = RISK_LIMITS if limits is None else limits
     if limits.get("max_open_positions") != FUTURES_BOUNDS["max_open_positions"]:
         raise RiskConfigError("max_open_positions must be 1 (single ETH position)")
-    d = limits_digest(limits)
-    if d != RISK_LIMITS_SHA256:
-        raise RiskConfigError("risk config checksum mismatch %s != %s" % (d, RISK_LIMITS_SHA256))
-    if limits != r3_limits():
-        raise RiskConfigError("risk config differs from virtual_ledger_r3 constants")
-    return d
+    return verify_core_integrity(limits)
 
 
 def approve(ledger, symbol, entry, stop_pct=DEFAULT_STOP_PCT):
