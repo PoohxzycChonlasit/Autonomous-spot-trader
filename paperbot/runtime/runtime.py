@@ -246,8 +246,8 @@ class Runtime:
         notional = p["qty"] * mark
         amount = -notional * rate * SIDE[p["side"]] if mode == "actual" else -notional * rate
         self._ev("FUNDING", {"cid": p["cid"], "funding_ts": fts, "rate": rate, "mode": mode, "notional": notional,
-                             "amount": amount, "day": str(self.today())}, event_id="funding:%s:%d" % (p["cid"], fts))
-        self._daily_check()
+                             "amount": amount, "day": str(fts // 86400)}, event_id="funding:%s:%d" % (p["cid"], fts))
+        self._daily_check(fts // 86400)                                  # attributed to the funding timestamp's UTC day
 
     def on_funding(self, rate, funding_ts=None):
         """Actual funding print (e.g. replayed fundingRate file). rate>0: LONG pays, SHORT receives."""
@@ -340,6 +340,7 @@ class Runtime:
 
     def on_bar(self, bar, backlog=False):
         now = self.clock.now()
+        self._assumed_funding()             # missed funding times first, so each lands on its own UTC day before roll
         self._roll()
         prev = self.prev
         if prev is not None and bar["open_time"] <= prev["open_time"]:
@@ -460,15 +461,15 @@ class Runtime:
         r = self.j.db.execute("SELECT payload FROM chain WHERE event_id=?", ("fill:%s:close" % cid,)).fetchone()
         return json.loads(r[0])["fee"] if r else 0.0
 
-    def _daily_check(self):
-        d = str(self.today())
+    def _daily_check(self, day=None):
+        day = self.today() if day is None else int(day); d = str(day)
         if self.state["day_net"].get(d, 0.0) <= -float(self.cfg["daily_loss_usd"]) + 1e-12:
             if not self.flags["daily_loss_halt_enabled"]:                  # owner decision: record only
                 self._ev("DECISION", {"kind": "g4_disabled_would_close", "day": d,
                                       "day_net": self.state["day_net"][d]}, event_id="g4cf:" + d)
                 return
             self._halt("G4", "daily_net_loss_ge_%.2f" % self.cfg["daily_loss_usd"], clearable="day_roll",
-                       day=self.today(), halt_id="G4:%s" % d)
+                       day=day, halt_id="G4:%s" % d)
 
     def _risk_checks(self):
         eq = self.equity()
