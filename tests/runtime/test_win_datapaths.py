@@ -1,6 +1,6 @@
 """(6) funding paths are data-root relative; ONLY those two values changed in both configs (all other bytes identical
 to fe45897); data root = PAPERBOT_DATA_ROOT / --data-root, default /workspace (Linux) or <work folder>\\data (Windows)."""
-import difflib, json, ntpath, os, subprocess, unittest
+import difflib, json, ntpath, os, shutil, subprocess, sys, unittest
 from unittest import mock
 from paperbot.runtime import funding_vision as F
 
@@ -20,6 +20,7 @@ class D(unittest.TestCase):
             c = json.load(open(os.path.join(REPO, p)))
             self.assertEqual({k: c.get(k) for k in NEW}, NEW, p)
 
+    @unittest.skipIf(sys.platform == "win32" and not shutil.which("git"), "WINDOWS_SKIP: needs git (git show fe45897); kit host has no git")
     def test_D2_only_two_lines_changed(self):
         for p in CFGS:
             a, b = old(p).splitlines(), open(os.path.join(REPO, p)).read().splitlines()

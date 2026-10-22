@@ -1,5 +1,5 @@
 """(5) atomic_write: directory fsync skipped on Windows ONLY; file fsync + os.replace kept on both."""
-import os, shutil, tempfile, unittest
+import os, shutil, sys, tempfile, unittest
 from unittest import mock
 from paperbot.runtime import journal as J
 
@@ -35,6 +35,7 @@ class F(unittest.TestCase):
         self.assertFalse(os.path.exists(self.p + ".tmp"))
         return calls
 
+    @unittest.skipIf(sys.platform == "win32", "WINDOWS_SKIP: opens a directory with os.open (impossible on Windows); F2 covers Windows")
     def test_F1_linux_keeps_dir_fsync(self):
         self.assertEqual(self.run_with(False), {"fsync": 2, "replace": 1, "dir_open": 1})
 

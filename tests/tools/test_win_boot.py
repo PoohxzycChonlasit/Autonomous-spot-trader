@@ -1,6 +1,6 @@
 """(1) boot identifier: Linux keeps /proc boot_id; Windows = boot instant (now - GetTickCount64), via injected
 platform/tick/now. (2) verifier FAILs when boot_id is None or changes (Windows ids compared with 120 s tolerance)."""
-import inspect, json, os, unittest
+import inspect, json, os, sys, unittest
 import tools.soak_replay as m
 import tools.soak_verify as V
 from tests.tools import test_soak_replay as R
@@ -12,6 +12,7 @@ class Boot(unittest.TestCase):
             self.fail("read_boot_id has no platform/tick/now injection")
         return m.read_boot_id(**kw)
 
+    @unittest.skipIf(sys.platform == "win32", "WINDOWS_SKIP: reads /proc (Linux-only); Windows path covered by B2-B4 + B5")
     def test_B1_linux_proc_boot_id(self):
         self.assertEqual(self.call(platform="linux"), open("/proc/sys/kernel/random/boot_id").read().strip())
 
@@ -27,6 +28,10 @@ class Boot(unittest.TestCase):
 
     def test_B4_windows_tick_failure_is_none(self):
         self.assertIsNone(self.call(platform="win32", tick_ms=None, now=1790553600.0))
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows-only live check")
+    def test_B5_windows_live_boot_id(self):
+        b = m.read_boot_id(); self.assertTrue(b and b.startswith("win-boot:"), b)
 
 
 class VerifyBoot(unittest.TestCase):

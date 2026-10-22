@@ -1,5 +1,5 @@
 """(8) git_head falls back to <repo>/COMMIT (40 hex) when git is missing or not a git checkout."""
-import inspect, os, shutil, subprocess, tempfile, unittest
+import inspect, os, shutil, subprocess, sys, tempfile, unittest
 from unittest import mock
 import tools.soak_replay as m
 
@@ -19,6 +19,7 @@ class H(unittest.TestCase):
         with mock.patch.object(m.subprocess, "run", side_effect=FileNotFoundError("git")):
             self.assertEqual(m.git_head(repo=self.d), SHA)
 
+    @unittest.skipIf(sys.platform == "win32" and not shutil.which("git"), "WINDOWS_SKIP: needs a git binary")
     def test_H2_not_a_checkout_uses_commit_file(self):
         open(os.path.join(self.d, "COMMIT"), "w").write(SHA)
         self.assertEqual(m.git_head(repo=self.d), SHA)             # real git: exits 128 -> empty stdout
@@ -28,6 +29,7 @@ class H(unittest.TestCase):
         with mock.patch.object(m.subprocess, "run", side_effect=FileNotFoundError("git")):
             self.assertIsNone(m.git_head(repo=self.d))
 
+    @unittest.skipIf(sys.platform == "win32" and not shutil.which("git"), "WINDOWS_SKIP: needs git + .git checkout (kit is git-archive)")
     def test_H4_real_checkout_prefers_git(self):
         self.assertEqual(m.git_head(repo=m.REPO), subprocess.run(["git", "-C", m.REPO, "rev-parse", "HEAD"],
                                                                  capture_output=True, text=True).stdout.strip())

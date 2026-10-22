@@ -1,5 +1,5 @@
 """(A) network/spawn guard: REAL attempts (connect, DNS, subprocess spawn) are blocked AND counted; restored after."""
-import os, socket, subprocess, unittest
+import os, socket, subprocess, sys, unittest
 import tools.soak_replay as m
 
 
@@ -33,17 +33,17 @@ class A(unittest.TestCase):
         self.blocked(lambda: socket.gethostbyname_ex("localhost"), "dns")
 
     def test_A6_subprocess_run(self):
-        self.blocked(lambda: subprocess.run(["true"]), "spawn")
+        self.blocked(lambda: subprocess.run([sys.executable, "-c", "0"]), "spawn")
 
     def test_A7_subprocess_popen(self):
-        self.blocked(lambda: subprocess.Popen(["true"]), "spawn")
+        self.blocked(lambda: subprocess.Popen([sys.executable, "-c", "0"]), "spawn")
 
     def test_A8_os_system(self):
-        self.blocked(lambda: os.system("true"), "spawn")
+        self.blocked(lambda: os.system('"%s" -c 0' % sys.executable), "spawn")
 
     def test_A9_restored_after_uninstall(self):
         self.g.uninstall()
-        self.assertEqual(subprocess.run(["true"]).returncode, 0)
+        self.assertEqual(subprocess.run([sys.executable, "-c", "0"]).returncode, 0)
         self.assertTrue(socket.getaddrinfo("localhost", 80))
 
 
