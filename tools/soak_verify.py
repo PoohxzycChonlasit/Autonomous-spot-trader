@@ -13,6 +13,22 @@ LIM = {"notional": 25.6, "stop_pct": 0.01, "risk_usd": 0.50, "leverage": 1.0, "s
 EPS = 1e-9
 
 
+WIN_BOOT_TOL_S = 120
+
+
+def same_boot(a, b):
+    """True iff both ids are known and denote the same boot. Windows ids ('win-boot:<epoch s>') are derived from
+    now - uptime and may jitter by a few seconds: equal within WIN_BOOT_TOL_S. Others: exact match."""
+    if a is None or b is None:
+        return False
+    if str(a).startswith("win-boot:") and str(b).startswith("win-boot:"):
+        try:
+            return abs(int(a.split(":", 1)[1]) - int(b.split(":", 1)[1])) <= WIN_BOOT_TOL_S
+        except ValueError:
+            return False
+    return a == b
+
+
 def check_limits(events, symbol):
     """events: [(kind, payload)] from the journal. Returns failure strings."""
     f, open_n = [], 0
@@ -96,7 +112,9 @@ def verify(run_dir, min_hours=24.0):
     boots = {start["boot_id"], end["boot_id"]} | {h["boot_id"] for h in hb}
     if len(pids) != 1:
         fail.append("pid changed: %s" % sorted(pids))
-    if len(boots) != 1:
+    if None in boots:
+        fail.append("boot id unavailable (None): restart evidence missing")
+    elif not all(same_boot(start["boot_id"], b) for b in boots):
         fail.append("boot id changed (restart): %s" % sorted(map(str, boots)))
     if start.get("heavy_jobs_lock_present") is not False or start.get("confirm_no_heavy_jobs") is not True:
         fail.append("heavy-jobs gate not recorded as clear (lock_present=%r, confirm=%r)"
