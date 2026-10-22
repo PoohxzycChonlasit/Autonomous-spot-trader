@@ -7,10 +7,10 @@ heartbeats. It is NOT strategy or performance evidence.
 
 ## 1. Scope and hard constraints
 - Mode `REPLAY` only (`Runtime(mode="REPLAY")`); `LiveSource` never constructed; no network, no proxy, no fapi.
-- Code under test: repo HEAD `74bf7f27ed44721faabcc91a6b60e8c09fb36e28` + only the prerequisite commits of sec 2.
+- Code under test: branch `soak-windows`, code at `3b9078f7b95f0685b1b405331e57e0bd6f3c5ef2` (loader header fix; the plan/SHA256SUMS commits follow it).
 - Data: local, read-only, pre-2026-10 only.
-  - Bars: `/workspace/h6-nr7bo/data/ETHUSDT-15m-2026-09.zip` (Binance Vision USD-M klines, 2,880 rows, 16-digit
-    microsecond timestamps -> handled by `paperbot/data.py` unit check). sha256 `88bb25ae0989bc335a1a1eb0e661a32b3984369ff94b6e8db888a82e916b4b1f`
+  - Bars: `/workspace/artifacts/T-065-cksum/ETHUSDT-15m-2026-09.zip` (Binance Vision USD-M FUTURES klines, 2,880 rows + 1 header row,
+    13-digit millisecond timestamps; header skipped by `paperbot/data.py`). sha256 `1dc572ea53979b37c55d950b2a8ad337eb3846cdcfd85864a609c70c526d934a`. The earlier file 88bb25ae (h6-nr7bo) is SPOT data and must not be used.
     (re-verified at launch). No 1m ETHUSDT bars exist locally; 15m is the finest full-day source. Interval = 900 s.
   - Funding: `funding_source=actual_vision` from `/workspace/artifacts/T-061` (SHA256SUMS sha `8c68f0c7...70b3`, loader-verified).
   - Any row with open_time >= 2026-10-01T00:00Z is rejected by the runner (assert) and by the funding loader cutoff.
@@ -60,7 +60,7 @@ heartbeats. It is NOT strategy or performance evidence.
 ## 5. Launch (only after GO)
 - cwd: `/workspace/paperbot-repo`; state dir: `/workspace/soak/run_<UTCSTAMP>/` (outside repo).
 - Command (detached, no tty, no stdin):
-  `setsid nohup python3 -W ignore tools/soak_replay.py --state /workspace/soak/run_<STAMP> --window-start 2026-09-27T22:00:00Z --hours 28 --bars /workspace/h6-nr7bo/data/ETHUSDT-15m-2026-09.zip < /dev/null > /workspace/soak/run_<STAMP>/stdout.log 2> /workspace/soak/run_<STAMP>/stderr.log &`
+  `setsid nohup python3 -W ignore tools/soak_replay.py --state /workspace/soak/run_<STAMP> --window-start 2026-09-27T22:00:00Z --hours 28 --bars /workspace/artifacts/T-065-cksum/ETHUSDT-15m-2026-09.zip < /dev/null > /workspace/soak/run_<STAMP>/stdout.log 2> /workspace/soak/run_<STAMP>/stderr.log &`
 - Limits: `ulimit -v 2097152` (2 GiB), `nice -n 10`; abort if disk free < 5 GiB or state dir > 1 GiB
   (expected: journal ~10-20 MB, heartbeats ~1,700 lines ~1.5 MB).
 - At start the runner writes `soak/START.json` once: pid, ppid, boot_id, wall start UTC+ICT, argv, `isatty(0/1/2)`
