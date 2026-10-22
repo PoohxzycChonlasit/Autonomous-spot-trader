@@ -47,7 +47,10 @@ class D(unittest.TestCase):
             os.environ.pop("PAPERBOT_DATA_ROOT", None)
             if not hasattr(F, "resolve_data_path"):
                 self.fail("no resolve_data_path")
-            self.assertEqual(F.resolve_data_path(NEW["funding_vision_dir"]), "/workspace/artifacts/T-061/raw")
+            got = F.resolve_data_path(NEW["funding_vision_dir"])
+            self.assertEqual(got, os.path.join(F.default_data_root(), NEW["funding_vision_dir"]))
+            if not sys.platform.startswith("win"):
+                self.assertEqual(got, "/workspace/artifacts/T-061/raw")
 
 
 if __name__ == "__main__":

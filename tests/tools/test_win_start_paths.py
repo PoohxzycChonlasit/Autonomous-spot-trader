@@ -26,7 +26,7 @@ class P(unittest.TestCase):
         self.assertEqual(s.get("funding_vision_dir_resolved"), os.path.join(F.default_data_root(), "artifacts/T-061/raw"))
 
     def test_P2_cli_data_root_recorded(self):
-        root = "/workspace"                                     # same files, explicit flag
+        root = F.default_data_root()                            # same files, explicit flag (platform default root)
         with mock.patch.dict(os.environ, {}):
             os.environ.pop("PAPERBOT_DATA_ROOT", None)
             self.assertEqual(self.run_(["--confirm-no-heavy-jobs", "--data-root", root]), 0)
