@@ -34,7 +34,9 @@ class SocketGuard:
            (socket, "create_connection")]
     DNS = [(socket, "getaddrinfo"), (socket, "gethostbyname"), (socket, "gethostbyname_ex"), (socket, "gethostbyaddr")]
     SPAWN = [(subprocess, "Popen"), (os, "system"), (os, "posix_spawn"), (os, "posix_spawnp"), (os, "execv"),
-             (os, "execve"), (os, "execvp"), (os, "execvpe")]
+             (os, "execve"), (os, "execvp"), (os, "execvpe"), (os, "startfile"),
+             (os, "spawnl"), (os, "spawnle"), (os, "spawnlp"), (os, "spawnlpe"),
+             (os, "spawnv"), (os, "spawnve"), (os, "spawnvp"), (os, "spawnvpe")]   # absent names are skipped
 
     def __init__(self):
         self.attempts = 0; self.by_kind = {}; self.saved = []
