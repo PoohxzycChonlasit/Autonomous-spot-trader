@@ -35,12 +35,12 @@ class P(unittest.TestCase):
 
     def test_P3_verifier_fails_if_missing(self):
         self.assertEqual(self.run_(["--confirm-no-heavy-jobs"]), 0)
-        p = os.path.join(self.out, "START.json")
+        p = os.path.join(self.out, "START.json"); orig = open(p).read()
         for k in ("heavy_jobs_lock_path", "data_root"):
-            s = self.start(); s.pop(k, None); json.dump(s, open(p, "w"))
+            s = json.loads(orig); s.pop(k, None); json.dump(s, open(p, "w"))
             f = V.verify(self.out, min_hours=0.5)["failures"]
             self.assertTrue(any(k in x for x in f), (k, f))
-            os.remove(p); self.tearDown(); self.setUp(); self.assertEqual(self.run_(["--confirm-no-heavy-jobs"]), 0)
+            open(p, "w").write(orig)
 
 
 if __name__ == "__main__":
