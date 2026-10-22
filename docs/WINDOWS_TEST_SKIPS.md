@@ -3,7 +3,7 @@
 Rule: a test may be skipped on Windows only if it exercises a Linux-only mechanism or needs a tool absent from the
 git-archive kit (git). Verifier, guard, risk, limits and G-gate tests are NEVER skipped (enforced by
 tests/test_windows_skips.py::test_S2_forbidden_categories_never_skipped). Each skip carries the marker
-`WINDOWS_SKIP` in its reason. First Windows run (1a95194): skipped=3 = B1, F1, K5 (H2 ran: git was on PATH, so D2/H4 were not skipped and failed).
+`WINDOWS_SKIP` in its reason. First Windows run (1a95194): skipped=3 = B1, F1, K5 (K5 no longer skips; H2 ran: git was on PATH, so D2/H4 were not skipped and failed).
 Any other Windows failure is a finding to report, not a reason to add a skip.
 
 | test | condition | reason | coverage kept |
@@ -14,7 +14,7 @@ Any other Windows failure is a finding to report, not a reason to add a skip.
 | tests/tools/test_win_githead.py::test_H2_not_a_checkout_uses_commit_file | win32 and no git | needs a git binary to prove the non-checkout fallback | H1/H3 (git missing -> COMMIT file) |
 | tests/tools/test_win_githead.py::test_H4_real_checkout_prefers_git | git binary missing OR repo root has no .git (any OS; always true for the git-archive kit) | needs git + a .git checkout; the kit is a git-archive | H1/H3 + H5/H6 (real subprocess, no .git -> COMMIT file / None; never skipped) |
 
-Conditional skips without the marker (host data, not Windows-specific):
+Host-data tests (no marker, not Windows-specific):
 - tests/test_legacy_suites.py::test_63_legacy_tests_pass_on_copied_core skips only when a required input is missing;
   the reason names every missing path. Inputs: tests/legacy/T-040,T-041,T-043/*.py (in the repo) and the banned
   T-041 ledgers under ARTIFACTS = PAPERBOT_ARTIFACTS, else /workspace/autonomous-ai-trading-team/artifacts (POSIX) or
@@ -23,11 +23,12 @@ Conditional skips without the marker (host data, not Windows-specific):
   in the repo: tests/test_banned_imports.py forbids them). With them present, #63 RUNS on Windows (not a skip).
   The previous Windows failure was an ImportError: the embeddable Python ignores PYTHONPATH and cwd (._pth); the
   suites now put the temp dir on sys.path explicitly.
-- tests/test_kline_header.py::test_K5_real_usdm_file_in_runner_window (skipUnless /workspace/artifacts/T-065-cksum/ETHUSDT-15m-2026-09.zip exists):
-  always skips on Windows (pre-existing; one of the three skips in the first Windows run).
+- tests/test_kline_header.py::test_K5_real_usdm_file_in_runner_window is NOT skipped anywhere: it looks for
+  ETHUSDT-15m-2026-09.zip (sha256 1dc572ea53979b37c55d950b2a8ad337eb3846cdcfd85864a609c70c526d934a) at
+  <data root>/bars/ then <data root>/artifacts/T-065-cksum/ (data root = PAPERBOT_DATA_ROOT, else the default:
+  /workspace on Linux, <work folder>\data on Windows); missing file or sha mismatch FAILS. Kit v5 must place the
+  zip at data\bars\ETHUSDT-15m-2026-09.zip.
 
-Expected Windows result on the owner host (git on PATH, kit not a checkout, T-041 ledgers in data\artifacts\T-041):
-exactly 5 skips = B1, F1, D2, H4, K5 (kline_header). H2 additionally skips only if git is NOT on PATH (6).
-Any other skip, failure or error = STOP.
-
-Not skipped, changed to be portable: tests/tools/test_soak_guard.py spawns `sys.executable -c 0` instead of `true`.
+Expected Windows result on the owner host (git on PATH, kit not a checkout, T-041 ledgers in data\artifacts\T-041,
+T-065 zip in data\bars): skip list fixed at exactly 4 = B1, F1, D2, H4. K5 and test_63 must RUN.
+(If git is NOT on PATH, H2 also skips; that host state is outside this expectation.) Any other skip, failure or error = STOP.
