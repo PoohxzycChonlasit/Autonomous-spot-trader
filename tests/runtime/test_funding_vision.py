@@ -33,7 +33,7 @@ class TestLoader(unittest.TestCase):
         c = json.load(open(RUNTIME_CONFIG))
         self.assertEqual(c.get("funding_source"), "actual_vision")
         self.assertEqual(c.get("funding_fallback"), "assumed_replay_labelled")
-        self.assertEqual(c.get("funding_vision_dir"), "/workspace/artifacts/T-061/raw")
+        self.assertEqual(c.get("funding_vision_dir"), "artifacts/T-061/raw")   # data-root relative (win 6)
         self.assertEqual(c.get("funding_vision_sha256sums_sha256"),
                          "8c68f0c7ec56d2856a5807f333c245ddc031248977a6a0a1ef6ec34acfdf70b3")
         self.assertEqual(c.get("funding_vision_end_exclusive"), END)
