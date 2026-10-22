@@ -4,7 +4,16 @@ import calendar, os, shutil, tempfile, unittest
 from paperbot.data import read_klines, klines_to_bars, KlineUnitError
 
 HDR = "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore"
-FUT = "/workspace/artifacts/T-065-cksum/ETHUSDT-15m-2026-09.zip"
+FUT_NAME = "ETHUSDT-15m-2026-09.zip"
+
+
+def fut_candidates():
+    """Data-root relative (same root as P2 / --data-root: PAPERBOT_DATA_ROOT, else F.default_data_root()):
+    1) <root>/bars/<zip>  (kit layout; Windows default <work folder>\\data\\bars\\<zip>)
+    2) <root>/artifacts/T-065-cksum/<zip>  (box layout; Linux root /workspace)."""
+    from paperbot.runtime.funding_vision import default_data_root
+    root = os.environ.get("PAPERBOT_DATA_ROOT") or default_data_root()
+    return [os.path.join(root, "bars", FUT_NAME), os.path.join(root, "artifacts", "T-065-cksum", FUT_NAME)]
 FUT_SHA = "1dc572ea53979b37c55d950b2a8ad337eb3846cdcfd85864a609c70c526d934a"
 
 
@@ -38,9 +47,11 @@ class K(unittest.TestCase):
         with self.assertRaises(KlineUnitError):
             read_klines(self.w([HDR, HDR, row(1788220800)]))
 
-    @unittest.skipUnless(os.path.exists(FUT), "T-065 futures zip not on this host")
-    def test_K5_real_usdm_file_in_runner_window(self):
+    def test_K5_real_usdm_file_in_runner_window(self):            # never skipped: missing file or bad sha FAILS
         import hashlib, tools.soak_replay as m
+        found = [p for p in fut_candidates() if os.path.isfile(p)]
+        self.assertTrue(found, "T-065 USD-M futures zip missing; looked in: " + ", ".join(fut_candidates()))
+        FUT = found[0]
         self.assertEqual(hashlib.sha256(open(FUT, "rb").read()).hexdigest(), FUT_SHA)
         ws = calendar.timegm((2026, 9, 27, 22, 0, 0)); d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
         try:
