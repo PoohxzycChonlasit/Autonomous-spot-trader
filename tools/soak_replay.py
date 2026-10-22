@@ -88,15 +88,16 @@ def sha_file(p):
 
 
 def manifest(extra=()):
+    """Keys: repo-relative POSIX paths ('/') on every OS; paths outside the repo stay absolute as given."""
     out = {}
     for d in MANIFEST_DIRS:
         for root, dirs, files in os.walk(os.path.join(REPO, d)):
             dirs[:] = sorted(x for x in dirs if x != "__pycache__")
             for fn in sorted(files):
                 if not fn.endswith(".pyc"):
-                    p = os.path.join(root, fn); out[os.path.relpath(p, REPO)] = sha_file(p)
+                    p = os.path.join(root, fn); out[os.path.relpath(p, REPO).replace(os.sep, "/")] = sha_file(p)
     for p in (PLAN,) + tuple(extra):
-        out[os.path.relpath(p, REPO) if p.startswith(REPO) else p] = sha_file(p)
+        out[os.path.relpath(p, REPO).replace(os.sep, "/") if p.startswith(REPO) else p] = sha_file(p)
     return out
 
 
