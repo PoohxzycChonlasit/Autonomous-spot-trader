@@ -3,7 +3,7 @@ Each suite runs in a subprocess in a temp dir holding the paperbot/core copies +
 files (tests/legacy/). T-041's suites also need the BANNED virtual_ledger r1/r2: those are copied read-only
 from the artifacts dir into the temp dir only (never into paperbot/); they remain banned for the bot.
 Skipped (before running anything) if any required banned artifact is missing; the reason names every missing path.
-ARTIFACTS = PAPERBOT_ARTIFACTS, else /workspace/autonomous-ai-trading-team/artifacts (POSIX) or <data root>\\legacy_artifacts
+ARTIFACTS = PAPERBOT_ARTIFACTS, else /workspace/autonomous-ai-trading-team/artifacts (POSIX) or <data root>\\artifacts
 (Windows). The suites run via a bootstrap that puts the temp dir on sys.path explicitly: the Python embeddable
 distribution ignores PYTHONPATH and does not add the cwd (python3X._pth), which caused the Windows ImportError."""
 import hashlib, os, re, shutil, subprocess, sys, tempfile, unittest
