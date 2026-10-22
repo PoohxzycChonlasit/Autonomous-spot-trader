@@ -55,14 +55,23 @@ def _unit_of(raw, where):
     return n
 
 
+BINANCE_KLINE_HEADER = ["open_time", "open", "high", "low", "close", "volume", "close_time", "quote_volume", "count",
+                        "taker_buy_volume", "taker_buy_quote_volume", "ignore"]   # USD-M futures files carry this row
+
+
 def read_klines(path):
-    """Headerless Binance Vision kline CSV. Unit detected per file from digit count; every open_time and
-    close_time in the file must share it. Returns Klines with times normalised to epoch ms."""
-    unit, out = None, []
+    """Binance Vision kline CSV, headerless (spot) or with exactly one BINANCE_KLINE_HEADER row as the first
+    non-empty row (USD-M futures). Any other non-integer row fails closed. Unit detected per file from digit
+    count; every open_time and close_time in the file must share it. Returns Klines with times normalised to ms."""
+    unit, out, first = None, [], True
     with open(path, newline="") as f:
         for i, r in enumerate(csv.reader(f), 1):
             if not r:
                 continue
+            if first:
+                first = False
+                if [c.strip() for c in r] == BINANCE_KLINE_HEADER:
+                    continue
             where = "%s line %d" % (path, i)
             for raw in (r[0], r[6]):
                 u = _unit_of(raw, where)
