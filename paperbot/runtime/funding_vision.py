@@ -21,7 +21,29 @@ def parse_rows(lines, end_exclusive):
     return out
 
 
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def default_data_root(platform=None, repo=REPO):
+    """Linux: /workspace (so relative config paths resolve to the original /workspace/artifacts/...).
+    Windows: <work folder>\\data, the work folder being the parent of the repo."""
+    import sys
+    platform = sys.platform if platform is None else platform
+    if platform.startswith("win"):
+        import ntpath
+        return ntpath.join(ntpath.dirname(ntpath.normpath(repo)), "data")
+    return "/workspace"
+
+
+def resolve_data_path(p):
+    """Absolute paths unchanged; relative ones are joined to PAPERBOT_DATA_ROOT (set by --data-root) or the default."""
+    if os.path.isabs(p):
+        return p
+    return os.path.join(os.environ.get("PAPERBOT_DATA_ROOT") or default_data_root(), p)
+
+
 def load_vision_funding(raw_dir, sums_path, sums_sha256, end_exclusive):
+    raw_dir, sums_path = resolve_data_path(raw_dir), resolve_data_path(sums_path)
     raw = open(sums_path, "rb").read()
     if hashlib.sha256(raw).hexdigest() != sums_sha256:
         raise ValueError("funding SHA256SUMS digest mismatch")

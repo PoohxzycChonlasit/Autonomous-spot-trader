@@ -100,11 +100,20 @@ def manifest(extra=()):
     return out
 
 
-def git_head():
+def git_head(repo=REPO):
+    """git rev-parse HEAD; if git is missing or repo is not a checkout (git-archive kit), read <repo>/COMMIT
+    (must be 40 hex chars). None if neither works."""
     try:
-        return subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip()
+        out = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.strip()
     except Exception:
+        pass
+    try:
+        c = open(os.path.join(repo, "COMMIT"), encoding="ascii").read().strip().lower()
+    except (OSError, UnicodeDecodeError):
         return None
+    return c if len(c) == 40 and all(ch in "0123456789abcdef" for ch in c) else None
 
 
 _UNSET = object()
@@ -188,7 +197,10 @@ def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatt
     ap.add_argument("--hours", type=float, default=28.0); ap.add_argument("--bars", required=True)
     ap.add_argument("--lock", default=None); ap.add_argument("--confirm-no-heavy-jobs", action="store_true")
     ap.add_argument("--heartbeat-s", type=float, default=60.0)
+    ap.add_argument("--data-root", default=None, help="root for data-root-relative config paths (PAPERBOT_DATA_ROOT)")
     a = ap.parse_args(argv)
+    if a.data_root:
+        os.environ["PAPERBOT_DATA_ROOT"] = os.path.abspath(a.data_root)
     a.lock = a.lock or default_lock()
     tty = {n: bool(isatty(fd)) for n, fd in (("stdin", 0), ("stdout", 1), ("stderr", 2))}
     try:
