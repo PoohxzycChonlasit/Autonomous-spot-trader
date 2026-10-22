@@ -6,7 +6,7 @@ Skipped (before running anything) if any required banned artifact is missing; th
 ARTIFACTS = PAPERBOT_ARTIFACTS, else /workspace/autonomous-ai-trading-team/artifacts (POSIX) or <data root>\\legacy_artifacts
 (Windows). The suites run via a bootstrap that puts the temp dir on sys.path explicitly: the Python embeddable
 distribution ignores PYTHONPATH and does not add the cwd (python3X._pth), which caused the Windows ImportError."""
-import os, re, shutil, subprocess, sys, tempfile, unittest
+import hashlib, os, re, shutil, subprocess, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -15,9 +15,12 @@ if os.environ.get("PAPERBOT_ARTIFACTS"):
     ART = os.environ["PAPERBOT_ARTIFACTS"]
 elif sys.platform.startswith("win"):
     from paperbot.runtime.funding_vision import default_data_root
-    ART = os.path.join(default_data_root(), "legacy_artifacts")
+    ART = os.path.join(default_data_root(), "artifacts")
 else:
     ART = "/workspace/autonomous-ai-trading-team/artifacts"
+# pinned = the T-041 SHA256SUMS / SHA256SUMS_r2 entries; a present-but-different file FAILS (never skips)
+PIN = {"virtual_ledger.py": "d5b4b0081f36ecadfb8c2ade73ae04f1ac9e6d939b463803552321b427d21365",
+       "virtual_ledger_r2.py": "afde06e082d4837a406b31aa531a8e9eb57eec55e31253a24b59706908889ec9"}
 BOOT = "import sys; sys.path.insert(0, sys.argv.pop(1)); import unittest; unittest.main(module=None)"
 SUITES = [("T-040", "lifecycle_v3", ["test_repro", "test_t040"], [], 11),
           ("T-041", "lifecycle_v4", ["test_repro", "test_t041", "test_t041_r2"],
@@ -42,6 +45,7 @@ class TestLegacySuites(unittest.TestCase):
                     shutil.copy(os.path.join(HERE, "legacy", art, f), d)
                 for f in banned:
                     p = os.path.join(ART, art, f)
+                    self.assertEqual(hashlib.sha256(open(p, "rb").read()).hexdigest(), PIN[f], p)
                     shutil.copy(p, d)
                 env = dict(os.environ, LIFECYCLE_MODULE=lc, LEDGER_MODULE="virtual_ledger_r3",
                            PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=d)
