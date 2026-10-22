@@ -29,10 +29,18 @@ class H(unittest.TestCase):
         with mock.patch.object(m.subprocess, "run", side_effect=FileNotFoundError("git")):
             self.assertIsNone(m.git_head(repo=self.d))
 
-    @unittest.skipIf(sys.platform == "win32" and not shutil.which("git"), "WINDOWS_SKIP: needs git + .git checkout (kit is git-archive)")
+    @unittest.skipIf(not (shutil.which("git") and os.path.exists(os.path.join(m.REPO, ".git"))), "WINDOWS_SKIP: needs git binary AND a .git checkout (kit is git-archive)")
     def test_H4_real_checkout_prefers_git(self):
         self.assertEqual(m.git_head(repo=m.REPO), subprocess.run(["git", "-C", m.REPO, "rev-parse", "HEAD"],
                                                                  capture_output=True, text=True).stdout.strip())
+
+    def test_H5_no_checkout_commit_file_real_subprocess(self):
+        # never skipped: whether or not git is installed, a dir without .git must fall back to COMMIT
+        open(os.path.join(self.d, "COMMIT"), "w").write(SHA + "\n")
+        self.assertEqual(m.git_head(repo=self.d), SHA)
+
+    def test_H6_no_checkout_no_commit_file_is_none(self):
+        self.assertIsNone(m.git_head(repo=self.d))
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ class D(unittest.TestCase):
             c = json.load(open(os.path.join(REPO, p)))
             self.assertEqual({k: c.get(k) for k in NEW}, NEW, p)
 
-    @unittest.skipIf(sys.platform == "win32" and not shutil.which("git"), "WINDOWS_SKIP: needs git (git show fe45897); kit host has no git")
+    @unittest.skipIf(not (shutil.which("git") and os.path.exists(os.path.join(REPO, ".git"))), "WINDOWS_SKIP: needs git binary AND a .git checkout (git show fe45897); git-archive kit has no .git")
     def test_D2_only_two_lines_changed(self):
         for p in CFGS:
             a, b = old(p).splitlines(), open(os.path.join(REPO, p)).read().splitlines()
