@@ -28,11 +28,16 @@ def iso_utc(ts):
     return "%04d-%02d-%02dT%02d:%02d:%02dZ" % (y, m, d, rem // 3600, rem % 3600 // 60, rem % 60)
 
 
+IS_WINDOWS = os.name == "nt"     # directories cannot be opened/fsynced on Windows; NTFS rename is metadata-journaled
+
+
 def atomic_write(path, text):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(text); f.flush(); os.fsync(f.fileno())
     os.replace(tmp, path)
+    if IS_WINDOWS:
+        return
     fd = os.open(os.path.dirname(os.path.abspath(path)), os.O_RDONLY)
     try:
         os.fsync(fd)
