@@ -13,7 +13,23 @@ from paperbot.runtime.journal import iso_utc                              # noqa
 from tools.soak_heartbeat import SoakHeartbeat, iso                       # noqa: E402
 
 PLAN = os.path.join(REPO, "docs", "SOAK_PLAN_REPLAY_24h.md")
-DEFAULT_LOCK = "/workspace/.heavy_jobs.lock"
+LINUX_LOCK = "/workspace/.heavy_jobs.lock"
+
+
+def default_lock(platform=None, repo=REPO):
+    """PAPERBOT_HEAVY_LOCK env wins; Linux: /workspace/.heavy_jobs.lock (unchanged); Windows: <work folder>\\.heavy_jobs.lock
+    where the work folder is the parent of the repo (e.g. %USERPROFILE%\\paperbot-soak). --lock overrides all."""
+    env = os.environ.get("PAPERBOT_HEAVY_LOCK")
+    if env:
+        return env
+    platform = sys.platform if platform is None else platform
+    if platform.startswith("win"):
+        import ntpath
+        return ntpath.join(ntpath.dirname(ntpath.normpath(repo)), ".heavy_jobs.lock")
+    return LINUX_LOCK
+
+
+DEFAULT_LOCK = LINUX_LOCK      # kept for back-compat; main() uses default_lock()
 CUTOFF = calendar.timegm((2026, 10, 1, 0, 0, 0))
 INTERVAL = 900
 MANIFEST_DIRS = ("paperbot", "futures", "tools")
@@ -170,9 +186,10 @@ def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatt
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", required=True); ap.add_argument("--window-start", required=True)
     ap.add_argument("--hours", type=float, default=28.0); ap.add_argument("--bars", required=True)
-    ap.add_argument("--lock", default=DEFAULT_LOCK); ap.add_argument("--confirm-no-heavy-jobs", action="store_true")
+    ap.add_argument("--lock", default=None); ap.add_argument("--confirm-no-heavy-jobs", action="store_true")
     ap.add_argument("--heartbeat-s", type=float, default=60.0)
     a = ap.parse_args(argv)
+    a.lock = a.lock or default_lock()
     tty = {n: bool(isatty(fd)) for n, fd in (("stdin", 0), ("stdout", 1), ("stderr", 2))}
     try:
         if not a.confirm_no_heavy_jobs:
