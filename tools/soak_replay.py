@@ -89,7 +89,28 @@ def git_head():
         return None
 
 
-def read_boot_id():
+_UNSET = object()
+
+
+def _win_tick_ms():
+    import ctypes
+    k = ctypes.windll.kernel32; k.GetTickCount64.restype = ctypes.c_ulonglong
+    return int(k.GetTickCount64())          # ms since boot, counts through sleep/hibernate
+
+
+def read_boot_id(platform=None, tick_ms=_UNSET, now=None):
+    """Linux: /proc/sys/kernel/random/boot_id. Windows: 'win-boot:<epoch s>' = wall now - GetTickCount64 (whole
+    seconds; jitter of a few seconds is tolerated by soak_verify.same_boot). None if unavailable (verifier FAILs)."""
+    platform = sys.platform if platform is None else platform
+    if platform.startswith("win"):
+        try:
+            t = _win_tick_ms() if tick_ms is _UNSET else tick_ms
+        except Exception:
+            t = None
+        if t is None:
+            return None
+        now = time.time() if now is None else now
+        return "win-boot:%d" % int(now - t / 1000.0)
     try:
         return open("/proc/sys/kernel/random/boot_id").read().strip()
     except OSError:
