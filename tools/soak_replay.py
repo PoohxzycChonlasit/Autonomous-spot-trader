@@ -184,6 +184,18 @@ def soak_config(outdir):
     return p, pin
 
 
+def _data_root():
+    from paperbot.runtime.funding_vision import default_data_root
+    env = os.environ.get("PAPERBOT_DATA_ROOT")
+    return (env, "--data-root" if getattr(_data_root, "cli", False) else "PAPERBOT_DATA_ROOT") if env \
+        else (default_data_root(), "default")
+
+
+def _resolved_funding_dir(cfgp):
+    from paperbot.runtime.funding_vision import resolve_data_path
+    return resolve_data_path(json.load(open(cfgp))["funding_vision_dir"])
+
+
 def wjson(p, o):
     tmp = p + ".tmp"
     with open(tmp, "w") as f:
@@ -200,7 +212,9 @@ def main(argv=None, wall=time.time, mono=time.monotonic, sleep=time.sleep, isatt
     ap.add_argument("--data-root", default=None, help="root for data-root-relative config paths (PAPERBOT_DATA_ROOT)")
     a = ap.parse_args(argv)
     if a.data_root:
-        os.environ["PAPERBOT_DATA_ROOT"] = os.path.abspath(a.data_root)
+        os.environ["PAPERBOT_DATA_ROOT"] = os.path.abspath(a.data_root); _data_root.cli = True
+    else:
+        _data_root.cli = False
     a.lock = a.lock or default_lock()
     tty = {n: bool(isatty(fd)) for n, fd in (("stdin", 0), ("stdout", 1), ("stderr", 2))}
     try:
@@ -240,6 +254,8 @@ def _run(a, ws, we, bars, tty, guard, wall, mono, sleep, boot_fn):
                  window_end_utc=iso_utc(we), soak_config=cfgp, soak_config_sha256=sha_file(cfgp),
                  soak_config_pinned_sha256=a.cfg_pin,
                  heavy_jobs_lock_present=os.path.exists(a.lock), heavy_jobs_lock_path=a.lock,
+                 data_root=_data_root()[0], data_root_source=_data_root()[1],
+                 funding_vision_dir_resolved=_resolved_funding_dir(cfgp),
                  confirm_no_heavy_jobs=bool(a.confirm_no_heavy_jobs),
                  heavy_jobs_attestation=("operator self-attests via --confirm-no-heavy-jobs that no other heavy job runs; "
                                          "only the lock file absence was checked at launch; not independently verified"), cwd=os.getcwd())

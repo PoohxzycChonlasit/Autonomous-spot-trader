@@ -116,6 +116,9 @@ def verify(run_dir, min_hours=24.0):
         fail.append("boot id unavailable (None): restart evidence missing")
     elif not all(same_boot(start["boot_id"], b) for b in boots):
         fail.append("boot id changed (restart): %s" % sorted(map(str, boots)))
+    for k in ("heavy_jobs_lock_path", "data_root"):
+        if not start.get(k):
+            fail.append("START.json %s missing" % k)
     if start.get("heavy_jobs_lock_present") is not False or start.get("confirm_no_heavy_jobs") is not True:
         fail.append("heavy-jobs gate not recorded as clear (lock_present=%r, confirm=%r)"
                     % (start.get("heavy_jobs_lock_present"), start.get("confirm_no_heavy_jobs")))
