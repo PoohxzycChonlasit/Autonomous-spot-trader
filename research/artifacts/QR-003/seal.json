@@ -1,0 +1,14 @@
+{
+  "L": 32,
+  "bootstrap_seed": 1700100316,
+  "capture_start_utc": "2026-11-11T04:10:49Z",
+  "n_min": 960,
+  "observations_at_seal": 0,
+  "protocol_file": "protocol_QR-003S_v1.md",
+  "protocol_id": "QR-003-OFI-15m",
+  "protocol_sha256": "e609181ea26aa285da8667f890d90335925f529bc46732d7c623d3fe4171f8a3",
+  "protocol_version": "QR-003S-v1",
+  "random_sign_seed": 1700100315,
+  "seal_timestamp_utc": "2026-11-10T04:10:49Z",
+  "status": "SEALED_PROSPECTIVE_NOT_CAPTURED"
+}
