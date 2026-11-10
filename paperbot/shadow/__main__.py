@@ -10,11 +10,14 @@ import json
 import os
 import sys
 
+import time
+
 from paperbot.clock import ManualClock
 from research.qr004.synthetic_collector import Blocked
 
+from .pace import WallClock, run_paced
 from .permits import BLOCKER, LiveIngestionDisabled
-from .session import JournalHalt, ShadowSession
+from .session import JournalHalt, ShadowSession, ShadowStopped
 from .transport import load_jsonl
 
 
@@ -65,6 +68,38 @@ def run_command(args):
     return 0
 
 
+def pace_command(args):
+    try:
+        from .permits import resolve_permit
+        resolve_permit(args.source)
+        events = load_jsonl(args.events)
+    except (LiveIngestionDisabled, Blocked, OSError, json.JSONDecodeError, ValueError) as exc:
+        _print({"status": "REFUSED", "reason": str(exc), "blocker": BLOCKER})
+        return 2
+    session = ShadowSession(
+        args.state_dir, WallClock(), args.source,
+        seal_root=args.seal_root or os.path.join(_repo_root(), "research", "artifacts", "QR-003"),
+    )
+    try:
+        health = run_paced(
+            session, events,
+            heartbeat_s=float(args.heartbeat_s),
+            now=time.time,
+            sleep=time.sleep,
+            max_runtime_s=float(args.max_runtime_s),
+        )
+    except (ValueError, ShadowStopped) as exc:
+        if not session.state["stopped"]:
+            session.stop()
+        health = {"status": "REFUSED", "reason": str(exc)}
+        session.close()
+        _print(health)
+        return 2
+    session.close()
+    _print({"status": "STOPPED", "infrastructure": health})
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Forward shadow paper. Live ingestion is disabled.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -79,6 +114,13 @@ def main(argv=None):
     status = sub.add_parser("status")
     status.add_argument("--state-dir", required=True)
     status.add_argument("--source", default="offline-fake")
+    pace = sub.add_parser("pace")
+    pace.add_argument("--source", required=True)
+    pace.add_argument("--events", required=True)
+    pace.add_argument("--state-dir", required=True)
+    pace.add_argument("--seal-root", default=None)
+    pace.add_argument("--heartbeat-s", type=float, default=1.0)
+    pace.add_argument("--max-runtime-s", type=float, default=2.0)
     args = parser.parse_args(argv)
     if args.command == "status":
         path = os.path.join(args.state_dir, "shadow_status.json")
@@ -88,6 +130,8 @@ def main(argv=None):
         with open(path, encoding="utf-8") as handle:
             print(handle.read())
         return 0
+    if args.command == "pace":
+        return pace_command(args)
     try:
         return run_command(args)
     except (LiveIngestionDisabled, JournalHalt) as exc:

@@ -49,6 +49,7 @@ def _public(state):
         "seals": {str(key): value for key, value in sorted(state["seals"].items())},
         "heartbeat_count": state["heartbeat_count"],
         "last_source_ts": state["last_source_ts"],
+        "last_receipt_ts": state["last_receipt_ts"],
         "last_strategy_sha": state["last_strategy_sha"],
     }
 
@@ -65,8 +66,12 @@ def _empty(source_id):
         "seals": {},
         "heartbeat_count": 0,
         "last_source_ts": None,
+        "last_receipt_ts": None,
         "last_strategy_sha": None,
         "quotes": [],
+        "invalid_quotes": [],
+        "gap_intervals": [],
+        "fault_intervals": [],
         "rows_by_id": {},
     }
 
@@ -83,13 +88,25 @@ def _fold(source_id, rows):
             state["rows_by_id"][event_id] = body
             state["quotes"].append(body["quote"])
             state["last_source_ts"] = body["source_ts_ms"]
+            state["last_receipt_ts"] = body["receipt_ts_ms"]
         elif kind == "INVALID":
             state["invalid_ids"].append(event_id)
             state["rows_by_id"][event_id] = body
+            if body.get("include_quote"):
+                state["invalid_quotes"].append(body["quote"])
+            if body.get("coverage_r_lo") is not None:
+                state["fault_intervals"].append({
+                    "r_lo": int(body["coverage_r_lo"]),
+                    "r_hi": int(body["coverage_r_hi"]),
+                })
         elif kind == "DUPLICATE":
             state["duplicate_count"] += 1
         elif kind == "GAP":
             state["gap_ids"].append(event_id)
+            state["gap_intervals"].append({
+                "r_lo": int(body["r_lo"]),
+                "r_hi": int(body["r_hi"]),
+            })
         elif kind == "FEATURE_SEAL":
             state["seals"][int(body["te_ms"])] = int(body["seal_ts_ms"])
         elif kind == "HEARTBEAT":
@@ -99,6 +116,45 @@ def _fold(source_id, rows):
         elif kind == "SHADOW_STOP":
             state["stopped"] = True
     return state
+
+
+def _without_hash(record):
+    return {key: value for key, value in record.items() if key != "payload_sha256"}
+
+
+def _coverage_span(source_ts, receipt_ts, quote):
+    points = [int(source_ts), int(receipt_ts)]
+    if isinstance(quote, dict):
+        for key in ("T", "R"):
+            try:
+                points.append(int(quote[key]))
+            except (KeyError, TypeError, ValueError):
+                continue
+    lo, hi = min(points), max(points)
+    if lo == hi:
+        return lo - 1, hi + 1
+    return lo, hi
+
+
+def _outer_defect(event, source_ts, receipt_ts):
+    """Outer timestamps and st must agree with the quote. Empty means no integrity defect."""
+    quote = event.get("quote")
+    if not isinstance(quote, dict):
+        return "malformed_quote"
+    try:
+        if int(quote["T"]) != source_ts or int(quote["R"]) != receipt_ts:
+            return "timestamp_mismatch"
+    except (KeyError, TypeError, ValueError):
+        return "malformed_quote"
+    st = quote["st"] if "st" in quote else event.get("st")
+    if st is None:
+        return ""
+    try:
+        if int(st) != 1:
+            return "st"
+    except (TypeError, ValueError):
+        return "st"
+    return ""
 
 
 def _money(value):
@@ -156,11 +212,15 @@ def strategy_view(result):
     else:
         coverage = "UNKNOWN"
         unknown.append("coverage_ratio")
+    if result.role != "SLICE":
+        raise RuntimeError("shadow evaluation left SLICE mode")
     report = {
         "role": result.role,
+        "final_study": False,
         "acceptance_label": result.acceptance_label,
         "alpha_evidence": False,
-        "note": "shadow slice of the sealed harness; not alpha evidence",
+        "note": "shadow slice of the sealed harness; not alpha evidence and not final acceptance",
+        "diagnoses": {str(te): status for te, status in sorted(result.diagnoses.items())},
         "signals": signals,
         "skipped": skipped,
         "hypothetical_fills": len(scored),
@@ -240,15 +300,32 @@ class ShadowSession:
         self.state = _fold(self.permit["source_id"], self.j.rows())
         self._write_index()
 
+    def _reject(self, event_id, record, defect, include_quote):
+        record["defect"] = defect
+        record["include_quote"] = bool(include_quote)
+        lo, hi = _coverage_span(record["source_ts_ms"], record["receipt_ts_ms"], record.get("quote"))
+        record["coverage_r_lo"] = lo
+        record["coverage_r_hi"] = hi
+        record["payload_sha256"] = sha(canonical(_without_hash(record)))
+        self._append("INVALID", record, event_id=event_id)
+        self._touch()
+        return "invalid"
+
     def ingest(self, event):
         """Record one event. A repeated event_id does not append a second observation."""
         if self.state["stopped"]:
             raise ShadowStopped("shadow session is stopped")
         event_id = str(event["event_id"])
-        source_ts = int(event["source_ts_ms"])
-        receipt_ts = int(event["receipt_ts_ms"])
+        try:
+            source_ts = int(event["source_ts_ms"])
+            receipt_ts = int(event["receipt_ts_ms"])
+        except (KeyError, TypeError, ValueError):
+            source_ts = receipt_ts = None
         seal_ts = event.get("seal_ts_ms")
-        seal_value = None if seal_ts is None else int(seal_ts)
+        try:
+            seal_value = None if seal_ts is None else int(seal_ts)
+        except (TypeError, ValueError):
+            seal_value = seal_ts
         if self.j.has(event_id):
             self._append("DUPLICATE", {"event_id": event_id}, event_id="dup:%s:%d" % (
                 event_id, self.state["duplicate_count"] + 1))
@@ -262,30 +339,39 @@ class ShadowSession:
             "seal_ts_ms": seal_value,
             "quote": event.get("quote"),
         }
-        record["payload_sha256"] = sha(canonical(record))
-        defect = ""
-        quote = event.get("quote")
+        if source_ts is None or receipt_ts is None or not isinstance(seal_value, (int, type(None))):
+            record["source_ts_ms"] = source_ts if isinstance(source_ts, int) else 0
+            record["receipt_ts_ms"] = receipt_ts if isinstance(receipt_ts, int) else 0
+            return self._reject(event_id, record, "malformed_event", False)
+        defect = _outer_defect(event, source_ts, receipt_ts)
+        if defect:
+            return self._reject(event_id, record, defect, False)
+        include_quote = False
         try:
-            parsed = parse_quote(quote)
+            parsed = parse_quote(event.get("quote"))
             defect = quote_defect(parsed)
+            include_quote = bool(defect)
         except (TypeError, KeyError, ValueError) as exc:
             defect = "unparsed:%s" % type(exc).__name__
         if defect:
-            record["defect"] = defect
-            self._append("INVALID", record, event_id=event_id)
-            self._touch()
-            return "invalid"
+            return self._reject(event_id, record, defect, include_quote)
         previous = self.state["last_source_ts"]
-        if previous is not None and source_ts < previous:
-            record["defect"] = "source_time_reversal"
-            self._append("INVALID", record, event_id=event_id)
-            self._touch()
-            return "invalid"
-        if previous is not None and source_ts - previous > self.max_source_gap_ms:
+        previous_receipt = self.state["last_receipt_ts"]
+        if previous is not None and (source_ts < previous or receipt_ts < previous_receipt):
+            return self._reject(event_id, record, "time_reversal", False)
+        if previous is not None and (
+            source_ts - previous > self.max_source_gap_ms
+            or receipt_ts - previous_receipt > self.max_source_gap_ms
+        ):
             self._append("GAP", {
                 "from_source_ts_ms": previous,
                 "to_source_ts_ms": source_ts,
+                "from_receipt_ts_ms": previous_receipt,
+                "to_receipt_ts_ms": receipt_ts,
+                "r_lo": min(previous, previous_receipt),
+                "r_hi": max(source_ts, receipt_ts),
             }, event_id="gap:%d:%d" % (previous, source_ts))
+        record["payload_sha256"] = sha(canonical(record))
         self._append("OBSERVATION", record, event_id=event_id)
         self._touch()
         return "recorded"
@@ -340,13 +426,17 @@ class ShadowSession:
         """Score recorded quotes with the sealed harness. Does not open a study."""
         if self.state["stopped"]:
             raise ShadowStopped("shadow session is stopped")
+        quotes = list(self.state["quotes"]) + list(self.state["invalid_quotes"])
+        gaps = [dict(item) for item in disconnects]
+        gaps.extend(self.state["gap_intervals"])
+        gaps.extend(self.state["fault_intervals"])
         result = run_slice(
             self.seal_root,
-            self.state["quotes"],
+            quotes,
             decision_times,
             funding_rows=funding_rows,
             predictions=predictions,
-            disconnects=disconnects,
+            disconnects=gaps,
             seal_at=self.state["seals"],
             window_start=window_start,
             window_end=window_end,
