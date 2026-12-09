@@ -1,5 +1,8 @@
 # paperbot — M-PAPER-001 paper-only vertical slice (task T-045)
 
+**At a glance:** This checkpoint demonstrates offline replay and simulated order handling with a local SQLite journal. It does not establish strategy performance or venue readiness.
+
+
 ENGINEERING TEST ONLY. No strategy exists. Nothing here is strategy or performance evidence.
 Modes: REPLAY and PAPER only. TESTNET raises (not implemented); LIVE has no code path. No network code,
 no keys, no signed requests, no exchange endpoints (enforced by `tests/test_live_unreachable.py`).
